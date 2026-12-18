@@ -172,7 +172,7 @@ export const organizationSchema = () => ({
   email: SITE.email,
   slogan: SITE.tagline,
   description:
-    "An AI biographer that calls your parents, and the whole family adds their part. A Story keeps what they tell in a private family archive, with their own words, photographs and everyone’s version, and optional printed books.",
+    "An AI biographer that calls your parents, and the whole family adds their part. A Story keeps what they tell in a private family archive, with their own words, photographs and everyone’s version, and a book of their life as a free PDF.",
   logo: `${SITE.url}/logo.png`,
   memberOf: PROGRAMS.memberships.map((m) => ({
     "@type": "ProgramMembership",

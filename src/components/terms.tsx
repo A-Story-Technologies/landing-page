@@ -9,7 +9,6 @@ import {
   organizationSchema,
   websiteSchema,
 } from "../lib/seo";
-import { OFFER_TERMS } from "../lib/founding";
 import {
   CardView,
   Label,
@@ -71,7 +70,7 @@ const sections: SectionData[] = [
     content: (
       <Paragraph>
         You must be at least 13 years old and able to enter into a binding
-        contract to create an account or purchase the service. By using the
+        contract to create an account. By using the
         service, you represent that you meet these requirements.
       </Paragraph>
     ),
@@ -83,12 +82,12 @@ const sections: SectionData[] = [
     content: (
       <Paragraph>
         A Story is a memory-keeping service for families: guided conversations
-        with A Story, a daily call that rings like a phone call, calls between
-        relatives, written memories, a shared family tree, questions family
-        send each other, sealed letters, a private archive, and, when you
-        choose, a printed memory book. The specific features available, the
-        plans we offer, and the details of any printed book order are described
-        at the time of purchase and form part of these Terms.
+        with A Story, a daily call that rings like a phone call, written
+        memories, voice recordings and photographs, a shared family tree,
+        questions family send each other, sealed letters, a private archive,
+        and the book of a life, which you can read in the app or receive as a
+        free PDF by email. Features may change over time; the app shows what is
+        available to you.
       </Paragraph>
     ),
   },
@@ -100,8 +99,7 @@ const sections: SectionData[] = [
       <>
         <Paragraph>
           You can make an account with your email address, or sign in with
-          Apple, Google or Facebook. Somebody invited onto a single family call
-          can join from a link without an account. You are responsible for the
+          Apple. You are responsible for the
           accuracy of the information you provide, for keeping your sign-in
           secure, and for activity that occurs under your account.
         </Paragraph>
@@ -125,14 +123,14 @@ const sections: SectionData[] = [
         The storyteller and their family own their memories, recordings,
         transcripts, photographs, and stories ("Your Content").{" "}
         <Bold>
-          Paying for A Story does not give the buyer ownership of, or a right of
-          access to, the content another person records.
+          Setting up A Story for someone, or inviting them, does not give you
+          ownership of, or a right of access to, the content they record.
         </Bold>{" "}
         Access is granted by the storyteller and can be withdrawn by them at any
-        time, including from the person who gave them the gift. You grant A
-        Story a limited, non-exclusive license to use Your Content solely to
-        provide the service - to conduct interviews, build and host your
-        archive, produce your book, and support you. We will not sell Your
+        time, including from the person who invited them. You grant A Story a
+        limited, non-exclusive license to use Your Content solely to provide
+        the service: to hold conversations, build and host your archive, make
+        your book, and support you. We will not sell Your
         Content, show it to advertisers, or use it to train outside
         artificial-intelligence models. The storyteller controls with whom Your
         Content is shared.
@@ -148,9 +146,9 @@ const sections: SectionData[] = [
         <Paragraph>
           Consent comes from the person speaking. Before recording begins, the
           storyteller is shown what is being captured, who will be able to see
-          it, and how to stop - and nothing is recorded until they agree.
-          Buying the gift does not consent on their behalf, and neither does
-          handing them the link.
+          it, and how to stop, and nothing is recorded until they agree.
+          Setting A Story up for them does not consent on their behalf, and
+          neither does handing them the phone.
         </Paragraph>
         <Paragraph>
           You confirm that you have the right to share any photographs and
@@ -165,82 +163,53 @@ const sections: SectionData[] = [
   {
     num: 8,
     id: "s8",
-    title: "Promotions",
+    title: "What it costs",
     content: (
-      <Paragraph>
-        From time to time we offer promotions, trials or introductory pricing.
-        Each promotion is subject to its own official rules, which are made
-        available at the time of the promotion and which control in the event of
-        any conflict with these Terms. Promotions may be modified or withdrawn
-        where permitted by law.
-      </Paragraph>
+      <>
+        <Paragraph>
+          A Story is free in this version, with no purchases: every question,
+          unlimited writing and photos, the family tree, the free PDF of the
+          book, and up to 150 minutes a month of conversation with A Story.
+          There are no subscriptions, no trial and nothing to buy in the app,
+          and we do not ask for a card.
+        </Paragraph>
+        <Paragraph>
+          The 150 minutes are counted per account and start again each month.
+          When they run out, only the conversation with A Story pauses until
+          the next month; everything else keeps working.
+        </Paragraph>
+        <Paragraph>
+          If we ever offer something paid, we will tell you before it starts,
+          show the price before you agree to anything, and update these Terms
+          first. Nothing you have already recorded will be placed behind a
+          payment.
+        </Paragraph>
+      </>
     ),
   },
   {
     num: 9,
     id: "s9",
-    title: "Plans, payments, and refunds",
+    title: "Your archive does not expire",
     content: (
       <>
         <Paragraph>
-          A Story is free to use at its Free tier, and offers paid plans that
-          lift the limit on AI-guided conversations. Individual and Family are
-          annual subscriptions and Monthly is a monthly subscription, each
-          renewing at the price shown until canceled; Express is a one-time
-          purchase covering thirty days and does not renew. Every account
-          begins on the Free tier, at no charge and without a card; there is no
-          free trial of the paid plans. The Individual, Family and
-          Express plans include a printed book as described on the Pricing page,
-          with shipping charged separately; on other plans a printed book is
-          purchased separately.
+          Your archive does not expire. You keep the ability to read, search,
+          add to and export it, and everyone the storyteller has invited keeps
+          their access, for as long as we operate the service. We will not
+          delete an archive, restrict access to material already recorded, or
+          place any of it behind a later payment.
         </Paragraph>
         <Paragraph>
-          <Bold>Buying in the app.</Bold> Plans bought in the iPhone app are
-          paid to Apple and charged to your Apple account. A subscription
-          renews automatically unless you turn renewal off at least 24 hours
-          before the end of the current period, in your Apple account's
-          subscription settings; deleting the app does not cancel it. Refunds
-          for App Store purchases are decided by Apple under its own policies,
-          and we will help you ask for one. Restore purchases, on the Plans
-          screen, brings a plan back on a new phone.
-        </Paragraph>
-        <Paragraph>{OFFER_TERMS}</Paragraph>
-        <Paragraph>
-          <Bold>What continues if you cancel or stop paying.</Bold> Your account
-          returns to the Free tier and your archive does not expire. You keep
-          the ability to read, search, add to and export it; everyone the
-          storyteller has invited keeps their access; and you may go on
-          recording, writing and uploading photos, and using the question bank,
-          at no further charge, for as long as we operate the service. The only
-          thing that stops when a package's period ends is the AI-guided
-          conversation. We will not delete an archive, restrict access to
-          material already recorded, or place any of it behind a later payment
-          because a package has ended.
-        </Paragraph>
-        <Paragraph>
-          <Bold>Gifts that go unused.</Bold> If you bought A Story on our
-          website for someone who does not use it, write to us at{" "}
+          <Bold>If you started under an earlier offer.</Bold> If you began
+          using A Story under different terms, those terms continue to apply
+          to your
+          archive. We will not close an archive because the offer it was
+          created under has ended. Questions about an earlier offer:{" "}
           <LegalLink href="mailto:contact@astoryapp.com">
             contact@astoryapp.com
-          </LegalLink>{" "}
-          and we will refund you. We would rather return the money than have a
-          gift sit there unopened, and we do not put a deadline on this. For a
-          gift bought through the App Store, we will help you ask Apple.
-        </Paragraph>
-        <Paragraph>
-          <Bold>If you started under an earlier offer.</Bold> Where you began
-          using A Story under different terms - including while it was
-          free during early access - those terms continue to apply to your
-          archive for as long as you keep it, whatever we charge afterwards. We
-          will not move you onto new pricing, and we will not close an archive
-          because the offer it was created under has ended. Printed books are
-          charged at the price current when each book is ordered.
-        </Paragraph>
-        <Paragraph>
-          Printed books are produced to order. Once printing has begun a book
-          order cannot be canceled, except where required by law or where a book
-          arrives damaged or defective - in which case we replace it.
-          Additional copies are priced separately and charged when ordered.
+          </LegalLink>
+          .
         </Paragraph>
       </>
     ),
@@ -359,7 +328,8 @@ const sections: SectionData[] = [
     content: (
       <Paragraph>
         You can stop using A Story at any time, and delete your account in the
-        app (Menu, then Account, then Delete account) or by writing to us; the
+        app (tap your picture at the top of Home, then Delete account) or by
+        writing to us; the
         Privacy Policy says what is deleted and when. Ask for an export first
         if you want a copy. We may suspend or close an account that breaks
         these Terms, after telling you why where we can, and if we ever close
@@ -388,8 +358,9 @@ const sections: SectionData[] = [
     title: "Third-party services",
     content: (
       <Paragraph>
-        We rely on third parties to operate the service - for example,
-        hosting, printing, and payment providers. We are not responsible for the
+        We rely on third parties to operate the service, for example hosting,
+        artificial-intelligence and email providers; the Privacy Policy names
+        them. We are not responsible for the
         acts or omissions of these third parties, and their services may be
         subject to their own terms.
       </Paragraph>
@@ -554,7 +525,7 @@ const Terms = () => {
           <HeroTitle>Terms of Service</HeroTitle>
           <HeroSub>The agreement between you and A Story.</HeroSub>
           <LegalMeta>
-            Last updated: October 18, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 18, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
@@ -569,19 +540,23 @@ const Terms = () => {
             </Notice>
 
             <PlainSummary
-              intro="Most of A Story is bought by one person as a gift and used by another. That split is the reason several of these clauses exist, so here is the plain version first."
+              intro="Often one person sets A Story up and another tells the stories. That split is the reason several of these clauses exist, so here is the plain version first."
               points={[
                 {
-                  label: "Buying it does not make it yours.",
-                  text: "The person telling the stories owns them and controls access - including whether the buyer ever sees them.",
+                  label: "It’s free in this version.",
+                  text: "No purchases and no subscriptions. Writing and photos have no limit; conversation with A Story is up to 150 minutes a month.",
                 },
                 {
-                  label: "Cancel and you keep it all.",
-                  text: "Stopping ends the AI calls and drops you to Free. Nothing is deleted or locked.",
+                  label: "Setting it up does not make it yours.",
+                  text: "The person telling the stories owns them and controls access, including whether the person who set it up ever sees them.",
                 },
                 {
-                  label: "If the gift misses, tell us.",
-                  text: "We would rather refund a gift that went unused than argue about it.",
+                  label: "Your archive does not expire.",
+                  text: "Nothing you recorded is deleted or locked behind a payment.",
+                },
+                {
+                  label: "AI can get things wrong.",
+                  text: "You see what A Story wrote before it is kept, and you can change it.",
                 },
                 {
                   label: "Everybody recorded gets a say.",

@@ -375,12 +375,13 @@ export default function Proof() {
                 <i aria-hidden="true">3</i>The book you can turn
               </small>
               <h3 id="proof-book">
-                A printed book is <em>Volume I.</em>
+                The book is <em>Volume I.</em>
               </h3>
               <p className="cap">
-                The archive goes on after it is printed. The family asks the
+                The archive goes on after the book is made. The family asks the
                 next question, somebody answers, and the next edition has more
-                pages. Print it again whenever you like.
+                pages. The PDF is free, to read or print anywhere, as often as
+                you like.
               </p>
               <p className="cap">
                 Three sample books are here to turn, page by page.

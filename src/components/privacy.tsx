@@ -42,7 +42,7 @@ const sections = [
   { id: "s11", title: "Your privacy rights" },
   { id: "s12", title: "Children" },
   { id: "s13", title: "Where your information is stored" },
-  { id: "s14", title: "If someone gave this to you as a gift" },
+  { id: "s14", title: "If someone set this up for you" },
   { id: "s15", title: "What your family adds about you, and letters" },
   { id: "s16", title: "Email we send" },
   { id: "s17", title: "Changes to this policy" },
@@ -78,7 +78,7 @@ const Privacy = () => {
             The most precious things a family owns. We treat them that way.
           </HeroSub>
           <LegalMeta>
-            Last updated: October 18, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 18, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
@@ -91,7 +91,7 @@ const Privacy = () => {
               points={[
                 {
                   label: "The storyteller owns it.",
-                  text: "Not the person who paid for the gift. They decide who can see, hear or download anything.",
+                  text: "Not the person who set it up. They decide who can see, hear or download anything.",
                 },
                 {
                   label: "Only your family sees it. Not even us.",
@@ -107,7 +107,7 @@ const Privacy = () => {
                 },
                 {
                   label: "Everyone recorded is asked first.",
-                  text: "Consent is captured from the person speaking, not assumed from the person who bought the gift.",
+                  text: "Consent is captured from the person speaking, not assumed from the person who set it up.",
                 },
                 {
                   label: "You can take it all with you.",
@@ -136,7 +136,7 @@ const Privacy = () => {
                   </Paragraph>
                   <Paragraph>
                     This policy covers the A Story app for iPhone, our
-                    website at astoryapp.com, and the emails and printed books
+                    website at astoryapp.com, and the emails and PDF books
                     that come from them.
                   </Paragraph>
                 </Section>
@@ -150,12 +150,10 @@ const Privacy = () => {
                   <List>
                     <ListItem>
                       <Bold>Your account.</Bold> Your name, email address and
-                      password, or, if you sign in with Apple, Google or
-                      Facebook, the name and email address that service shares
-                      with us (Apple may give us a private relay address
-                      instead of your real one). We never receive your
-                      password for those services, and we never post anything
-                      to them. You may also add a photo, your birth year and
+                      password, or, if you sign in with Apple, the name and
+                      email address Apple shares with us (Apple may give us a
+                      private relay address instead of your real one). We
+                      never receive your Apple password. You may also add a photo, your birth year and
                       other details about yourself, and a phone number if you
                       choose to.
                     </ListItem>
@@ -174,26 +172,27 @@ const Privacy = () => {
                       people you invite.
                     </ListItem>
                     <ListItem>
-                      <Bold>Calls.</Bold> When you talk with A Story or with
-                      family through the app, the audio of the call and its
-                      transcript, and when and how long the call was.
+                      <Bold>Conversations.</Bold> When you talk with A Story,
+                      what you said and what A Story wrote down from it, and
+                      when and how long the conversation was, which is also
+                      how we count the monthly minutes.
                     </ListItem>
                     <ListItem>
                       <Bold>Your phone.</Bold> The tokens Apple gives us so the
                       daily call can ring and a question from family can reach
                       you, a random identifier the app makes for each install,
                       your time zone (so a call rings at the hour you chose),
-                      the app version and the kind of phone. We do not collect
-                      your location, your contacts or the advertising
-                      identifier.
+                      the app version and the kind of phone. So we can fix a
+                      daily call that did not ring, the app also tells us when
+                      a call reached the phone, rang, was refused by the phone
+                      or ended, with any error code; never what was said. We
+                      do not collect your location, your contacts or the
+                      advertising identifier.
                     </ListItem>
                     <ListItem>
-                      <Bold>Purchases.</Bold> Plans bought in the app are paid
-                      to Apple; we receive which plan you have and when it
-                      renews, never your card. Printed books bought on our
-                      website are paid through Stripe, and we receive your name,
-                      email and the address the book is shipped to. We do not
-                      collect or store full payment card numbers.
+                      <Bold>No payment information.</Bold> A Story is free in
+                      this version and sells nothing, so we do not collect
+                      card numbers, billing addresses or purchase history.
                     </ListItem>
                     <ListItem>
                       <Bold>Usage information.</Bold> The app sends us a record
@@ -230,9 +229,9 @@ const Privacy = () => {
                     We use your information to run A Story: to hold the
                     conversations, build the memory cards, family tree and
                     life timeline, ring the daily call, tell you when family
-                    asks you something, produce and ship your printed book,
-                    and host your archive. We also use it to communicate with
-                    you, take payments, provide support, keep the service safe
+                    asks you something, make the PDF of your book and email it
+                    when you ask, and host your archive. We also use it to
+                    communicate with you, provide support, keep the service safe
                     and working, act on reports, and meet our legal
                     obligations. We use usage counts and crash reports to find
                     what is broken and what is used. We do not sell your
@@ -273,11 +272,9 @@ const Privacy = () => {
                     A Story uses artificial intelligence to hold guided
                     conversations and to help shape what is shared into a
                     readable story. The company whose AI does this is OpenAI.
-                    When you talk with A Story, dictate a memory, ask it to
-                    tidy your words, or have the book retold, your voice, your
-                    words and any photos you share in that conversation are
-                    sent to OpenAI through our own server, so that they can be
-                    transcribed and answered. OpenAI receives only what the
+                    When you talk with A Story or dictate a memory, your voice
+                    and your words are sent to OpenAI through our own server,
+                    so that they can be transcribed and answered. OpenAI receives only what the
                     feature you are using needs, at the moment you use it: it
                     is not given your archive, your family tree or your
                     letters, and it keeps nothing as an archive of its own. The app asks your permission
@@ -312,19 +309,10 @@ const Privacy = () => {
                     to being recorded.
                   </Paragraph>
                   <Paragraph>
-                    <Bold>Calls between family.</Bold> When two or more
-                    relatives talk through A Story, both sides of the call are
-                    transcribed, and the transcript is kept on the call, where
-                    only the people who were on it can read it. Each person is
-                    told that A Story is listening before they join, agrees to
-                    it, and can pause listening at any moment without ending
-                    the call. Somebody who joins by a link, without the app,
-                    sees the same notice before joining and can decline.
-                  </Paragraph>
-                  <Paragraph>
                     <Bold>Recording in the room.</Bold> When one phone is set
-                    down to listen to several people in a room, the audio and
-                    its transcript are kept and everyone present is recorded.
+                    down to record several people in a room, the recording is
+                    kept in the family’s story and everyone present is
+                    recorded.
                     The person starting it confirms that everyone there knows
                     A Story is listening and agrees to be recorded, and is
                     responsible for that being true.
@@ -358,26 +346,16 @@ const Privacy = () => {
                       conversations and helps write memories (section 5).
                     </ListItem>
                     <ListItem>
-                      <Bold>Apple</Bold> takes in-app payments, delivers
-                      notifications and calls to your iPhone, and provides
-                      Sign in with Apple. <Bold>Google</Bold> and{" "}
-                      <Bold>Facebook</Bold> provide sign-in, if you choose them.
+                      <Bold>Amazon Web Services</Bold> runs our own server,
+                      which passes conversations to OpenAI.
                     </ListItem>
                     <ListItem>
-                      <Bold>RevenueCat</Bold> keeps track of which plan an
-                      account has bought through the App Store.
-                    </ListItem>
-                    <ListItem>
-                      <Bold>Stripe</Bold> takes payment for printed books on
-                      our website.
-                    </ListItem>
-                    <ListItem>
-                      <Bold>Our printing and shipping partners</Bold> receive
-                      the book itself and the name and address it ships to.
+                      <Bold>Apple</Bold> delivers notifications and the daily
+                      call to your iPhone, and provides Sign in with Apple.
                     </ListItem>
                     <ListItem>
                       <Bold>Resend</Bold> sends our email (invitations, the
-                      Sunday note, account email).
+                      Sunday note, account email, and the PDF of your book).
                     </ListItem>
                     <ListItem>
                       <Bold>Sentry</Bold> receives crash reports (section 2).
@@ -417,13 +395,12 @@ const Privacy = () => {
                     Because A Story is built to keep memories for the long
                     term, we keep your content for as long as your account or
                     archive is active. You can delete your whole account
-                    yourself in the app (Menu, then Account, then Delete
-                    account), or ask us at <Mail />, and we will delete it
-                    within thirty (30) days. That includes accounts made with
-                    Apple, Google or Facebook sign-in, and removes what those
-                    services shared with us. We keep only what we must to
-                    complete a transaction, resolve a dispute or meet a legal
-                    obligation (for example, records of payments), and copies
+                    yourself in the app (tap your picture at the top of Home,
+                    then Delete account), or ask us at <Mail />, and we will
+                    delete it within thirty (30) days. That includes accounts
+                    made with Sign in with Apple, and removes what Apple
+                    shared with us. We keep only what we must to resolve a
+                    dispute or meet a legal obligation, and copies
                     in our backups are erased as those backups expire.
                   </Paragraph>
                   <Paragraph>
@@ -433,12 +410,11 @@ const Privacy = () => {
                     you ask.
                   </Paragraph>
                   <Paragraph>
-                    Your archive does not expire when you stop paying.
-                    Canceling a plan, or letting a one-time purchase lapse,
-                    returns the account to the Free tier: the guided AI
-                    conversations stop, and everything else keeps working. We
-                    will not delete an archive or restrict access to material
-                    already recorded because a plan ended.
+                    Your archive does not expire. When the month’s
+                    conversation minutes run out, only the conversation with A
+                    Story pauses until the next month; everything else keeps
+                    working, and nothing already recorded is deleted or
+                    locked.
                   </Paragraph>
                 </Section>
 
@@ -511,7 +487,7 @@ const Privacy = () => {
                     A Story accounts are for people aged 13 and older, and we
                     do not knowingly collect personal information directly
                     from children under 13. Families naturally talk about
-                    their children, and a child may be heard on a family call
+                    their children, and a child may be heard in a recording
                     or added to the family tree; that content is part of the
                     family's archive, protected under this policy, and added by
                     the adult responsible for it. If you believe a child under
@@ -536,36 +512,26 @@ const Privacy = () => {
                 <Section id="s14">
                   <SectionNum>14</SectionNum>
                   <SectionTitle>
-                    If someone gave this to you as a gift
+                    If someone set this up for you
                   </SectionTitle>
                   <Paragraph>
-                    Many A Story archives are paid for by one person and filled
+                    Many A Story archives are set up by one person and filled
                     by another. When that happens, the two of you are treated as
-                    separate people with separate rights, and the money does not
-                    decide who gets what.
-                  </Paragraph>
-                  <Paragraph>
-                    The person who bought the gift gives us their name, email
-                    and payment details, which we use to take the payment, send
-                    them the gift, and keep them updated on the book. That is
-                    all we hold about them as a buyer, and none of it gives
-                    them access to anything you record.
+                    separate people with separate rights, and setting it up
+                    does not decide who gets what.
                   </Paragraph>
                   <Paragraph>
                     <Bold>You control your archive.</Bold> You decide whether
-                    the person who gave you the gift can read, hear or download
-                    any of it, and you can change your mind at any time. We may
-                    tell them the gift was opened and, if you order one, that
-                    the book is on its way; nothing about what you said.
+                    the person who invited you can read, hear or download any
+                    of it, and you can change your mind at any time. We may
+                    tell them you joined; nothing about what you said.
                   </Paragraph>
                   <Paragraph>
-                    <Bold>Content you bring in from other services.</Bold> You
-                    can bring posts, journal entries and photos into your
-                    archive from an export file you download yourself from
-                    Facebook, Instagram, X, Day One, Journey, Apple Notes,
-                    Google Keep or a WhatsApp chat. The file is read on your
-                    phone; we never connect to those accounts, never sign in
-                    to them, and never post anything anywhere on your behalf.
+                    <Bold>Content you bring in from a file.</Bold> You can
+                    bring writing and photos into your archive from a file on
+                    your phone. We never connect to or sign in to other
+                    services for this, and never post anything anywhere on
+                    your behalf.
                     Only the entries you confirm are kept, and anything
                     brought across is treated exactly like the rest of your
                     archive: it belongs to the storyteller, it is never sold,
@@ -622,14 +588,12 @@ const Privacy = () => {
                     Once a week, on Sunday, we email the people on a story a
                     short note of what the family added that week: the title
                     of a memory, a few of its lines, and its photo, with a link
-                    to open the app. A family call is mentioned only as the
-                    memory it became, never as a call or a transcript. The
-                    email is on by default for everyone with an account, and
+                    to open the app. The email is on by default for everyone with an account, and
                     one tap at the foot of any copy turns it off, as does the
                     switch in the app under Privacy. Beyond that we send the
                     emails an account needs (confirming your address,
-                    resetting a password, an invitation somebody sent you, a
-                    book order) and nothing else.
+                    resetting a password, an invitation somebody sent you, the
+                    PDF of your book when you ask for it) and nothing else.
                   </Paragraph>
                 </Section>
 

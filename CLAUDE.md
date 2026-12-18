@@ -1,6 +1,6 @@
 # astoryapp.com — the marketing site
 
-This repo (`AStoryAdmin/landing-page`) is the live astoryapp.com. `Desktop/a-story-site` is an old static demo, not this site.
+This repo (`A-Story-Technologies/landing-page`, moved from AStoryAdmin on 18 Dec 2026) is the live astoryapp.com. `Desktop/a-story-site` is an old static demo, not this site.
 
 ## Where things are
 - Code map: `MAP.md`. Design and voice: `docs/START-HERE.md`, `docs/mission.md`, `docs/code-conventions.md`.
