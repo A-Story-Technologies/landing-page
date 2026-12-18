@@ -39,7 +39,6 @@ import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
 import EditorialSeo from "../../components/ui/EditorialSeo";
 import { SCENARIOS } from "../../lib/demoScripts";
-import { BOOK } from "../../lib/pricing";
 import CallStills from "./home/Listen";
 import MemoryCard from "./app/MemoryCard";
 import { ArrowIcon, Invitation, PageOpening, Picture } from "./kit/kit";
@@ -548,7 +547,7 @@ const WAYS = [
   },
   {
     k: "Already written",
-    t: "Bring in the memoir.",
+    t: "Bring in what’s written.",
     d: "A Word or text file becomes one memory per chapter. A Story reads it first, so it never asks again what’s there.",
   },
   {
@@ -797,7 +796,7 @@ export default function HowItWorks() {
               <p className="narrators">{NARRATORS}</p>
             </div>
             <Lead data-rise>
-              Everyone who knows her stories can add their part, and a memoir
+              Everyone who knows her stories can add their part, and a life story
               someone typed years ago comes in as it is.
             </Lead>
           </SplitHead>
@@ -832,23 +831,21 @@ export default function HowItWorks() {
               {/* Two sentences (spec §4A). The plans that include a
                   hardcover are on /pricing. */}
               <p className="price">
-                The stories and photographs, bound as a book. Print it at home
-                free, or order a printed edition from {BOOK.from} once ordering
-                opens.
+                The stories and photographs, as a book. Read it in the app, or
+                have the whole book and its cover emailed to you as a free PDF.
               </p>
               <div className="links">
                 {/* /samples is a page in public/, outside the router: a plain anchor. */}
                 <TextAnchor href="/samples">
                   Flip through three sample books
                 </TextAnchor>
-                <TextLink to="/pricing#book">See book options</TextLink>
               </div>
             </div>
           </div>
         </Frame>
       </Volume>
 
-      <Invitation next={["/samples", "/pricing", "/for-families"]} />
+      <Invitation next={["/samples", "/for-families", "/questions"]} />
     </>
   );
 }

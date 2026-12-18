@@ -32,7 +32,6 @@
 import type { ReactNode } from "react";
 import styled from "styled-components";
 import EditorialSeo from "../../components/ui/EditorialSeo";
-import { PLANS } from "../../lib/pricing";
 import { ArrowIcon, Invitation, PageOpening, Print } from "./kit/kit";
 import Scroller from "./kit/Scroller";
 import { useReveals } from "./kit/reveals";
@@ -316,7 +315,9 @@ const GIFT_STEPS = [
   "Set up the archive for your relative, free.",
   "Choose a good time for the first call.",
 ];
-const GIFT_ONCE = `${PLANS[2].name} is the one-time plan, ${PLANS[2].price}, and nothing renews.`;
+/* App Store build, December 2026: no purchases (phone-app
+   docs/APP-STORE-TEXT.md, "FREE" and "THE FAMILY ADDS THEIR SIDE"). */
+const GIFT_ONCE = "There is nothing to buy. Siblings, cousins and grandchildren join free.";
 /** Questions.tsx:431, word for word. */
 const DANIEL = "Daniel answers every email himself.";
 
@@ -539,7 +540,6 @@ function OccasionsRoom() {
               <TextLink to="/our-story">Our story</TextLink>
             </p>
             <div className="gift-actions">
-              <TextLink to="/pricing">Every plan, side by side</TextLink>
               {/* The film, written for the gift buyer (spec §2.1: in-section
                   links are written for their reader; the /pricing form,
                   Pricing.tsx:1433). 49 s: CHIEF-LOG film table, 49.408 s. */}
@@ -620,9 +620,7 @@ function PhoneRoom() {
             <dt>Yes</dt>
             <dd>
               The calls ring in the A Story app on it, at the hour your family
-              picked.
-              The app is in a private beta, by invite: they install it once,
-              and we help you set it up.
+              picked. They install it once, and we help you set it up.
             </dd>
           </div>
           <div>
@@ -771,7 +769,7 @@ export default function Families() {
       <ReasonsRoom />
 
       <Invitation
-        next={["/how-it-works", "/samples", "/pricing"]}
+        next={["/how-it-works", "/samples", "/questions"]}
         startHref={GIFT_START}
       />
     </>

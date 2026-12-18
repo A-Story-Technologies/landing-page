@@ -1,4 +1,4 @@
-import { BOOK, OTHER_PLANS, PLANS, START } from "../../lib/pricing";
+import { FREE_LINE } from "../../lib/pricing";
 import { CHAPTER_COUNT, QUESTION_COUNT } from "../../lib/product";
 import { WHO_HEARS, WHO_OWNS } from "../../lib/hears";
 
@@ -67,11 +67,11 @@ export const groups = [
            relatives add a different version?". The old answer sent
            strangers to make an account in the browser. */
         q: "How do I start?",
-        a: "A Story starts with the A Story iPhone app, which is in a private beta. Ask for an invite, and we help you set it up. Once your family is in, everyone reads and adds through the family’s code or link, in any browser, with no card.",
+        a: "A Story starts with the A Story iPhone app, and we help you set it up. Once your family is in, everyone reads and adds through the family’s code or link, in any browser.",
       },
       {
         q: "Does my family member need to install an app?",
-        a: "To be called, yes. The calls ring in the A Story iPhone app, which is in a private beta. Your parent installs it once on their iPhone, and we help you set it up. After that, the app rings at the hour your family picked and they answer and talk. To read or add to the archive, no app is needed: any browser works, through the family’s link.",
+        a: "To be called, yes. The calls ring in the A Story iPhone app. Your parent installs it once on their iPhone, and we help you set it up. After that, the app rings at the hour your family picked and they answer and talk. To read or add to the archive, no app is needed: any browser works, through the family’s link.",
       },
       {
         q: "Can I use A Story on a computer?",
@@ -97,32 +97,22 @@ export const groups = [
     ],
   },
   {
-    title: "Pricing, gifts & books",
+    title: "Cost, gifts & books",
     items: [
+      /* App Store build, December 2026: no purchases. Every line here is
+         from the store description (phone-app docs/APP-STORE-TEXT.md,
+         "FREE", "A BOOK OF HER LIFE", "THE FAMILY ADDS THEIR SIDE"). */
       {
         q: "What does it cost?",
-        a: `Individual is ${PLANS[0].price} ${PLANS[0].period}; Family is ${PLANS[1].price} ${PLANS[1].period}. Express is ${PLANS[2].price}, ${PLANS[2].period}. Monthly is ${OTHER_PLANS[0].price}, and Free is free. Individual, Family and Express include a Classic Hardcover; on Free and Monthly you can print at home free or order from ${BOOK.from}. The Pricing page lists call minutes.`,
+        a: FREE_LINE,
       },
       {
-        q: "Is there a free trial?",
-        a: `No. Free never runs out. ${START.detail}`,
+        q: "Can I have the book?",
+        a: "Yes. Turn it into a book whenever you’re ready. Read it in the app, or have the whole book and its cover emailed to you as a free PDF.",
       },
-      {
-        q: "How much is the printed book?",
-        a: `Printing the whole book at home is free. Printed editions run from a ${BOOK.from} Softcover to a $149 Heirloom Edition, and a $499 Full-Service Legacy Edition with an editor of ours; the print-ready Digital Edition is $19. ${BOOK.members} ${BOOK.allowance}, with no page limit. ${BOOK.ships}. ${BOOK.opens}`,
-      },
-      /* Round 3 (B2): the gift buyer's answer, from these lines only: the
-         old answer (set up the archive for your relative, choose the hour;
-         nothing to redeem), pricing.ts Express ($79, one time, nothing
-         renews). The $1 reservation sentence left on 2026-11-03. No date is
-         promised. */
       {
         q: "How does giving A Story work?",
-        /* Round 3 (B2, Tuan and Harold): "no code" here sat beside "a
-           six-letter code" on /for-families. One rule now: nothing to redeem,
-           and the relative comes in through the family's code or the link
-           that carries it (lib/app.ts:17, index.html:80-81). */
-        a: `You ask for an invite to the A Story iPhone app, set up the archive for your relative, free, and choose a good time for the first call. There is nothing to redeem and no gift card: your relative comes in through the family's six-letter code, or the link that carries it. ${PLANS[2].name} is the one-time plan, ${PLANS[2].price}, and nothing renews; the annual and monthly plans renew.`,
+        a: "You set up the archive for your relative and choose a good time for the first call. There is nothing to buy or redeem: your relative comes in through the family’s six-letter code, or the link that carries it. Siblings, cousins and grandchildren join free.",
       },
     ],
   },

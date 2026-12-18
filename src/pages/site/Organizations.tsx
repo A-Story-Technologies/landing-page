@@ -161,7 +161,7 @@ const NEED: readonly [string, string][] = [
     "They agree first, and can stop at any time.",
   ],
   [
-    "Pricing, quoted on the demo.",
+    "Shaped together on the demo.",
     "For the program you describe. Relatives who read and add pay nothing.",
   ],
 ];
@@ -178,7 +178,7 @@ const STEPS = [
   [
     "A Story makes the calls.",
     /* The iPhone requirement is said once, in "What you need" above. */
-    "Guided conversations in the A Story iPhone app, now in a private beta, at the hour each person picks.",
+    "Guided conversations in the A Story iPhone app, at the hour each person picks.",
   ],
   [
     "You keep the archive.",

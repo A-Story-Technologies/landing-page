@@ -35,7 +35,6 @@ import {
   Chapter,
   Frame,
   PrimaryAnchor,
-  SecondaryLink,
   SplitHead,
   Statement,
   TextLink,
@@ -149,7 +148,7 @@ export default function Compare() {
   return (
     <>
       <EditorialSeo
-        title={`${ROUTES["/compare"].label} A Story - more than a memoir`}
+        title={`${ROUTES["/compare"].label} A Story - every version of the family story`}
         path="/compare"
         description="A Story beside Storyworth, Remento, Storii, Meminto, Spomen and Heirloom: calls that follow up, every family member's version, an archive that keeps growing."
       />
@@ -187,7 +186,6 @@ export default function Compare() {
             <PrimaryAnchor href={START_HREF}>
               {START_LABEL} <ArrowIcon />
             </PrimaryAnchor>
-            <SecondaryLink to="/pricing">See pricing</SecondaryLink>
           </Actions>
           {/* Round 3 (B2): who hears the recordings, by the action
               (lib/hears.ts, from the privacy summary). */}
@@ -228,7 +226,7 @@ export default function Compare() {
         </Frame>
       </Moment>
 
-      <Invitation next={["/pricing", "/samples", "/how-it-works"]} />
+      <Invitation next={["/samples", "/how-it-works", "/questions"]} />
     </>
   );
 }

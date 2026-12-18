@@ -92,7 +92,7 @@ const forSomeone = (search: string) =>
 /* The create-account lead for the gift buyer opens with the second half of
    the usual lead (AppDoor.tsx:94 before round 3 fix 1), unchanged. */
 const FOR_SOMEONE_LEAD =
-  "Setting it up for a parent? A Story starts with the A Story iPhone app, by invite. You choose a good time for the first call; their story belongs to them.";
+  "Setting it up for a parent? A Story starts with the A Story iPhone app. You choose a good time for the first call; their story belongs to them.";
 
 const WORDS: Record<Door, { title: string; lead: string; action: string; seo: string }> = {
   join: {
@@ -120,7 +120,7 @@ const WORDS: Record<Door, { title: string; lead: string; action: string; seo: st
        (faqData.ts:40). The page's own actions point a stranger to the
        site's one action and a relative to /join (Leaving below). */
     title: "A Story starts on iPhone.",
-    lead: "A Story starts with the A Story iPhone app, by invite. Joining your family? Their six-letter code or link brings you in.",
+    lead: "A Story starts with the A Story iPhone app. Joining your family? Their six-letter code or link brings you in.",
     action: "Open A Story",
     seo: "Begin with A Story",
   },

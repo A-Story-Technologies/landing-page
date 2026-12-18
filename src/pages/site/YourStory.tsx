@@ -29,7 +29,7 @@
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import EditorialSeo from "../../components/ui/EditorialSeo";
-import { FREE_TIER } from "../../lib/pricing";
+import { FREE_LINE } from "../../lib/pricing";
 import MemoryCard from "./app/MemoryCard";
 import { ArrowIcon, Invitation, PageOpening, Picture, Print } from "./kit/kit";
 import { useReveals } from "./kit/reveals";
@@ -40,7 +40,6 @@ import {
   PrimaryLink,
   SecondaryLink,
   Statement,
-  TextLink,
 } from "./kit/kit.styles";
 import { START_HREF, START_LABEL } from "../../lib/app";
 import { color, display, font, media, type } from "../../styles/theme";
@@ -253,7 +252,6 @@ const WAYS: [string, string][] = [
   ],
 ];
 
-const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 
 function KeptRoom() {
   const ref = useReveals<HTMLElement>();
@@ -302,11 +300,7 @@ function KeptRoom() {
               {/* Phone-first plan task 4: the free part is what you have once
                   you are in, not the way in (pricing.ts FREE_TIER; the calls:
                   lib/today.ts:13, plan :16). */}
-              <b>Once you’re in, free:</b> {lower(FREE_TIER.includes[1])},{" "}
-              {lower(FREE_TIER.includes[2])} and the whole family invited. The
-              calls ring in the A Story iPhone app, by invite.
-              <br />
-              <TextLink to="/pricing">What Free includes</TextLink>
+              {FREE_LINE} The calls ring in the A Story iPhone app.
             </p>
           </div>
         </div>
@@ -423,7 +417,7 @@ export default function YourStory() {
 
       <KeptRoom />
 
-      <Invitation next={["/how-it-works", "/samples", "/pricing"]} />
+      <Invitation next={["/how-it-works", "/samples", "/questions"]} />
     </>
   );
 }

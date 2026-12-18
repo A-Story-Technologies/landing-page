@@ -58,7 +58,7 @@ const DOORS = [
      (lib/app.ts START_*; private beta: lib/today.ts:13). */
   [
     START_LABEL,
-    "Calls ring in the A Story iPhone app, in a private beta.",
+    "Calls ring in the A Story iPhone app.",
     START_HREF,
   ],
   [

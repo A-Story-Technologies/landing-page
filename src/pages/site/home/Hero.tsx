@@ -203,8 +203,7 @@ export default function Hero() {
           </PrimaryLink>
         </div>
         <p className="hero-small">
-          The calls ring in the A Story app on your parent’s iPhone, in a
-          private beta. The family reads and adds in any browser.
+          The calls ring in the A Story app on your parent’s iPhone. The family reads and adds in any browser.
         </p>
       </Frame>
     </Scene>

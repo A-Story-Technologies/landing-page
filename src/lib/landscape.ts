@@ -423,7 +423,7 @@ export const COMPARE_ROWS: Row[] = [
 export const SWITCH = [
   {
     title: "You want everyone’s version, not just one.",
-    body: "A memoir tells it one way. A Story keeps Mom’s version, her brother’s, and the photograph - side by side, each in their own name.",
+    body: "One telling keeps one version. A Story keeps Mom’s version, her brother’s, and the photograph - side by side, each in their own name.",
   },
   {
     title: "Your parent would rather talk than type.",

@@ -35,9 +35,11 @@ export const ROUTES = {
   },
   /* Source: lib/pricing.ts:183. The old hint ("Only calls are paid for.")
      was false and is not used anywhere. */
+  /* App Store build, December 2026: no purchases. Kept as a route so the
+     old address answers; out of the bar and the footer. */
   "/pricing": {
-    label: "Pricing",
-    hint: "Writing and reading never cost extra.",
+    label: "Free in this version",
+    hint: "No purchases in this version of A Story.",
   },
   "/our-story": { label: "Our story", hint: "Why we started, in our own words." },
   "/for-families": {
@@ -93,7 +95,7 @@ export const ROUTES = {
      private beta"), shortened. */
   "/get-the-app": {
     label: "Get the iPhone app",
-    hint: "The calls ring in the A Story iPhone app, in a private beta.",
+    hint: "The calls ring in the A Story iPhone app.",
   },
 } as const satisfies Record<string, RouteInfo>;
 
@@ -138,7 +140,6 @@ const tab = (path: RoutePath, label?: string, also: string[] = []): Tab => {
 export const TABS: Tab[] = [
   tab("/how-it-works"),
   tab("/samples"),
-  tab("/pricing"),
   tab("/organizations", ORG_TAB_LABEL, ["/care-communities"]),
 ];
 
@@ -148,7 +149,7 @@ export const TABS: Tab[] = [
 export const FOOTER_GROUPS: { title: string; rooms: RoutePath[] }[] = [
   {
     title: "The product",
-    rooms: ["/how-it-works", "/samples", "/pricing", "/compare", "/get-the-app"],
+    rooms: ["/how-it-works", "/samples", "/compare", "/get-the-app"],
   },
   {
     title: "Who it’s for",
