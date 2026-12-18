@@ -718,7 +718,6 @@ const ROOM_ORDER: RoutePath[] = [
   "/how-it-works",
   "/samples",
   "/for-families",
-  "/pricing",
   "/compare",
   "/questions",
   "/our-story",
@@ -790,7 +789,7 @@ const DEFAULT_CLOSER = (
  */
 export function Invitation({
   /* Phone-first plan (2026-11-04): faqData.ts:69 and lib/pricing.ts:183. */
-  line = "The calls ring in the A Story iPhone app, which is in a private beta. Inviting family, writing and reading never cost extra.",
+  line = "The calls ring in the A Story iPhone app. A Story is free in this version, and inviting family is free.",
   title,
   next,
   startHref = START_HREF,

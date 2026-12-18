@@ -79,9 +79,9 @@ export default function Home() {
            link for institutions, labelled with lib/nav.ts ORG_TAB_LABEL. */
         line={
           <>
-            The calls ring in the A Story app on your parent’s iPhone, by
-            invite in a private beta. Inviting family, writing and reading
-            never cost extra. <Link to="/pricing">See pricing</Link>
+            The calls ring in the A Story app on your parent’s iPhone. A Story
+            is free in this version, with no purchases.{" "}
+            <Link to="/questions">Questions &amp; answers</Link>
             <br />
             Running a program or a care community?{" "}
             <Link to="/organizations">{ORG_TAB_LABEL}</Link>

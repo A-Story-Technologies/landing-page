@@ -462,7 +462,7 @@ export default function GetTheApp() {
         <Frame className="row">
           <div>
             <p className="kicker">
-              {gift ? "A gift, by invite" : "Private beta, by invite"}
+              {gift ? "A gift, on iPhone" : "On iPhone"}
             </p>
             <h1 id="page-title">
               Get the A Story <em>iPhone app.</em>

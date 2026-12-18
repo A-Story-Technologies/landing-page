@@ -51,12 +51,12 @@
   },
   {
     "path": "/pricing",
-    "name": "Pricing",
-    "og": "pricing",
+    "name": "Free in this version",
+    "og": "home",
     "photo": "38",
     "phrase": [
-      "Everyone starts free.",
-      "Only the calls are metered."
+      "A Story is free",
+      "in this version."
     ]
   },
   {

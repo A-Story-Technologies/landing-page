@@ -161,7 +161,7 @@ export const ORG_GROUP = {
          not expire when you stop paying ... the guided AI conversations
          stop, and everything else keeps working." Put in the positive
          (round-3 copy rule: nothing framed around an ending or expiry). */
-      a: "For as long as the account or archive is active. Deleting the account in the app, or asking us, removes it within thirty days. The archive stays for as long as the account does, with or without a paid plan; a plan covers the guided calls, and everything already recorded keeps working.",
+      a: "For as long as the account or archive is active. Deleting the account in the app, or asking us, removes it within thirty days. The archive stays for as long as the account does, and everything already recorded keeps working.",
     },
     {
       q: "Can we export it?",

@@ -24,8 +24,8 @@ import type { Ground } from "./kit/kit.styles";
 const TODAY_ROWS: { k: string; when: string; d: string }[] = [
   {
     k: "The calls",
-    when: "By invite",
-    d: "A Story rings in its iPhone app, in a private beta. Ask for an invite, and we help you set it up.",
+    when: "On iPhone",
+    d: "A Story rings in its iPhone app, at the hour you choose, and we help you set it up.",
   },
   {
     k: "The family",
@@ -35,7 +35,7 @@ const TODAY_ROWS: { k: string; when: string; d: string }[] = [
   {
     k: "The book",
     when: "Works now",
-    d: "Print it at home, free, every page. Printed editions come once ordering opens.",
+    d: "Read it in the app, or have the whole book and its cover emailed to you as a free PDF.",
   },
 ];
 
@@ -120,7 +120,7 @@ export default function TodayNow({
       <Frame className="today">
         <div>
           <h2 id="today-title">Where A Story is today</h2>
-          <p>The calls are the part that comes by invite. The rest works now.</p>
+          <p>A Story is free in this version, with no purchases.</p>
           {action && (
             <p className="act">
               <TextAnchor href={START_HREF}>{START_LABEL}</TextAnchor>

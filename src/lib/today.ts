@@ -11,4 +11,4 @@
  * it would contradict "once ordering opens" on /pricing and /reserve.
  */
 export const TODAY_NOTE =
-  "Today the calls ring in the A Story iPhone app, in a private beta. Writing and the family archive work in any browser.";
+  "Today the calls ring in the A Story iPhone app. Writing and the family archive work in any browser.";

@@ -470,7 +470,7 @@ export default function Questions() {
             </Title>
             <Lead className="lead" data-rise>
               What people ask before the first conversation - about calls,
-              privacy, the family, plans and the book.
+              privacy, the family and the book.
             </Lead>
             <nav className="jump" aria-label="Jump to a group of answers">
               <ul>
@@ -611,7 +611,7 @@ export default function Questions() {
         </Frame>
       </Answers>
 
-      <Invitation next={["/pricing", "/how-it-works", "/contact"]} />
+      <Invitation next={["/how-it-works", "/samples", "/contact"]} />
     </>
   );
 }

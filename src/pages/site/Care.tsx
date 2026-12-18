@@ -656,7 +656,7 @@ const NEED: readonly [string, string][] = [
        fix 2 moved lib/today.ts TODAY_NOTE's first sentence here); the
        label says what the body says, and adds no claim. */
     "An iPhone for the calls, today.",
-    "Where a resident has none, a staff member starts a conversation together with them. We help install the app. Today the calls ring in the A Story iPhone app, in a private beta.",
+    "Where a resident has none, a staff member starts a conversation together with them. We help install the app. Today the calls ring in the A Story iPhone app.",
   ],
   ["An agreed hour.", "The app rings then, and they answer and talk."],
   [
@@ -677,7 +677,7 @@ const NEED: readonly [string, string][] = [
     "Agreed with them, together with who may read or contribute. If someone sets A Story up on a resident’s behalf, they make sure the resident understands and agrees. How that works for a resident who cannot decide alone, we go through on the demo.",
   ],
   [
-    "Pricing, quoted on the demo.",
+    "Shaped together on the demo.",
     "For the program you describe. Relatives who read and add pay nothing.",
   ],
 ];

@@ -350,3 +350,9 @@ export const FOREVER = {
         'that pauses. You keep writing and the family keeps adding. Switch it back on whenever ' +
         'there is more you want to ask.',
 } as const;
+
+/** The App Store build (December 2026) has no purchases. Word for word from
+    the store description's "FREE" section (phone-app
+    docs/APP-STORE-TEXT.md); change it there first. */
+export const FREE_LINE =
+  "A Story is free in this version, with no purchases: every question, unlimited writing and photos, the family tree, the free PDF of the book, and up to 150 minutes a month of conversation with A Story.";
