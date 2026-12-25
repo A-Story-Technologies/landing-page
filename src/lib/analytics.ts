@@ -211,6 +211,8 @@ let stopped = false;
 let source: Source = "direct";
 let visitId = "";
 let visitor: string | null = null;
+/** The next row is the first of a visit that carries on from another one. */
+let continued = false;
 let queue: object[] = [];
 let timer = 0;
 
@@ -220,6 +222,8 @@ let view: { path: string; ms: number; since: number | null } | null = null;
 const flush = () => {
   clearTimeout(timer);
   timer = 0;
+  /* The signal can be switched on after the page loaded. */
+  if (browserSaysNo()) queue = [];
   if (!queue.length || stopped) return;
   const body = JSON.stringify(queue);
   queue = [];
@@ -244,16 +248,17 @@ const flush = () => {
 };
 
 const record = (event: SiteEvent, path: string, props?: Props) => {
-  if (stopped) return;
+  if (stopped || browserSaysNo()) return;
   queue.push({
     event,
     path,
-    props: cleanProps(props),
+    props: cleanProps(continued ? { continued, ...props } : props),
     visit_id: visitId,
     visitor_id: visitor,
     source,
     device: device(),
   });
+  continued = false;
   timer ||= window.setTimeout(flush, BATCH_MS);
 };
 
@@ -279,12 +284,17 @@ const recordTimeSeen = () => {
  * Follows the cookie, which can change here, on the privacy page or in
  * another tab. A yes and a no each start a new visit_id: what came before a
  * yes is never joined to the visitor's number, nor is what comes after a no.
- * The time already spent on the page goes to the visit it was spent in.
+ * The time already spent on the page goes to the visit it was spent in, and
+ * those rows leave on their own, so that arriving together says nothing. The
+ * new visit's first row is marked "continued", which names no other visit:
+ * without it, one person answering the question would count as two visits.
  */
 const followCookie = () => {
   const now = visitorId();
   if (now === visitor) return;
   if (now) recordTimeSeen();
+  flush();
+  continued = true;
   visitor = now;
   visitId = randomId();
   resumeClock();

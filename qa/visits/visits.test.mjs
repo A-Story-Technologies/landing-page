@@ -162,6 +162,8 @@ await test('A yes and a no each start a new visit, with no extra page view', asy
         ['film_play', undefined, true],
         ['page_left', 5, false], // the page was left after the no
     ]);
+    assert.deepEqual(b.sent.map((e) => e.props.continued), [undefined, undefined, true, true], 'the dashboard must not count it twice');
+    assert.equal(b.requests, 3, 'rows from before and after an answer never travel together');
     assert.equal(before.visit_id, view.visit_id);
     assert.equal(new Set([view.visit_id, film.visit_id, after.visit_id]).size, 3);
 });
@@ -189,6 +191,17 @@ await test('Global Privacy Control and Do Not Track: nothing recorded, never ask
         assert.equal(b.analytics.analyticsEnabled(), false);
         assert.equal(b.requests, 0);
     }
+});
+
+await test('A signal switched on during the visit is followed at once, waiting rows included', async () => {
+    const nav = {};
+    const b = await browser({ nav });
+    b.go('/');
+    navigator.globalPrivacyControl = true;
+    b.go('/pricing');
+    b.analytics.track('film_play');
+    await b.hide();
+    assert.equal(b.requests, 0);
 });
 
 await test('A browser that blocks cookies and storage is asked once', async () => {

@@ -634,8 +634,9 @@ const Privacy = () => {
                     number, lasts 180 days, and is used only to tell a
                     returning visitor from a new one. It is never used for
                     advertising and never follows you to another site. Pages
-                    you opened before saying yes are not joined to it. If you
-                    say no, we still count your visit, without a cookie, and
+                    you opened before saying yes are not joined to it; we note
+                    only that a visit carried on after an answer, so that it
+                    is not counted twice. If you say no, we still count your visit, without a cookie, and
                     your browser remembers only that you said no.
                   </Paragraph>
                   <Paragraph>
