@@ -80,7 +80,7 @@ const Privacy = () => {
             The most precious things a family owns. We treat them that way.
           </HeroSub>
           <LegalMeta>
-            Last updated: December 24, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 25, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
