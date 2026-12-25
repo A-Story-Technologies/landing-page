@@ -78,7 +78,7 @@ const Privacy = () => {
             The most precious things a family owns. We treat them that way.
           </HeroSub>
           <LegalMeta>
-            Last updated: December 18, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 24, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
@@ -167,15 +167,17 @@ const Privacy = () => {
                     </ListItem>
                     <ListItem>
                       <Bold>Your family tree.</Bold> The relatives you add,
-                      with what you know about them (names, relationships,
-                      years, places, photos), and the email addresses of the
-                      people you invite.
+                      with what you know about them (names and other names,
+                      relationships, years, places lived, languages, schools,
+                      work, service, marriages, photos and, if you choose to
+                      add it, faith), and the email addresses of the people
+                      you invite.
                     </ListItem>
                     <ListItem>
                       <Bold>Conversations.</Bold> When you talk with A Story,
                       what you said and what A Story wrote down from it, and
                       when and how long the conversation was, which is also
-                      how we count the monthly minutes.
+                      how we count the day’s minutes.
                     </ListItem>
                     <ListItem>
                       <Bold>Your phone.</Bold> The tokens Apple gives us so the
@@ -248,7 +250,9 @@ const Privacy = () => {
                     private to the storyteller and the people they choose to
                     share them with. The storyteller always decides where a
                     memory goes; nothing is shared without their permission,
-                    and nothing is ever public. We will never sell your
+                    and nothing is public unless the storyteller turns on the
+                    wall, a page friends can see, which they can turn off at
+                    any time. We will never sell your
                     family's stories, show them to advertisers, or use them to
                     train artificial-intelligence models. They are not a
                     product.
@@ -273,10 +277,14 @@ const Privacy = () => {
                     conversations and to help shape what is shared into a
                     readable story. The company whose AI does this is OpenAI.
                     When you talk with A Story or dictate a memory, your voice
-                    and your words are sent to OpenAI through our own server,
-                    so that they can be transcribed and answered. OpenAI receives only what the
-                    feature you are using needs, at the moment you use it: it
-                    is not given your archive, your family tree or your
+                    and your words are sent to OpenAI so that they can be
+                    transcribed and answered. During a spoken conversation
+                    your phone connects to OpenAI directly, with a short-lived
+                    pass from our server. So that A Story does not ask the
+                    same thing twice, it also sends short notes on what you
+                    have already told. OpenAI receives only what the feature
+                    you are using needs, at the moment you use it: it is not
+                    given your whole archive, your family tree or your
                     letters, and it keeps nothing as an archive of its own. The app asks your permission
                     before the first time, and you can say no; nothing is sent
                     until you say yes. Text that A Story writes from what you
@@ -410,9 +418,9 @@ const Privacy = () => {
                     you ask.
                   </Paragraph>
                   <Paragraph>
-                    Your archive does not expire. When the month’s
-                    conversation minutes run out, only the conversation with A
-                    Story pauses until the next month; everything else keeps
+                    Your archive does not expire. When the day’s
+                    conversation minutes are used, only the conversation with A
+                    Story pauses until the next day; everything else keeps
                     working, and nothing already recorded is deleted or
                     locked.
                   </Paragraph>
