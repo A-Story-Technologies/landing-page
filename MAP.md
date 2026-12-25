@@ -35,6 +35,7 @@ The marketing routes are Home, How it works, For families, Care communities, Org
 - `src/lib/checkout.ts`: intentionally unconfigured checkout destinations, carrying selected plans to Start.
 - `src/lib/sampleMemory.ts`: Eleanor, Daniel and Maya; one continuous fictional example.
 - `src/lib/leads.ts` and `src/components/ui/LeadForm.tsx`: validation, phone normalization, duplicate handling, optional email, schema fallback and retries. Email fallbacks now distinguish waitlist, gift and demo intent.
+- `src/lib/analytics.ts`, `src/lib/visitorCookie.ts`, `components/ui/VisitorCookie.tsx`, `supabase/site-events.sql`: visits counted in our own database, and the one cookie, set only after a yes. Privacy policy section 17 describes them; change them together. Test: `npm run test:visits`.
 - `src/lib/supabase.ts`, `.env.example`, `supabase/`: existing service configuration and schema.
 - `src/lib/guides.json`, `src/pages/site/faqData.ts`: guide and FAQ content.
 - `src/components/terms.tsx`, `privacy.tsx`: preserved legal wording.

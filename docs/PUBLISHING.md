@@ -147,6 +147,20 @@ Leave the existing 403/404 error response (which serves `/index.html`) in
 place: it still catches addresses that have no prebuilt page, like `/p/<slug>`
 and `/l`, and lets the app draw them.
 
+## Once: the visits table
+
+The site counts its own visits in Supabase (`src/lib/analytics.ts`). Before
+publishing a build that has it, run `supabase/site-events.sql` in the app's
+Supabase project (SQL Editor → New query → Run). Running it again is
+harmless, and is needed whenever its list of events changes.
+
+- If it prints "pg_cron is off", turn on `pg_cron` (Database → Extensions) and
+  run it again: the privacy policy promises that visits are deleted after 13
+  months, and that job is what deletes them.
+- If the table is missing the site still works; it just counts nothing.
+- There is no analytics setting to fill in. `VITE_ANALYTICS_DOMAIN` and
+  `VITE_ANALYTICS_SRC` are gone; delete them wherever they are set.
+
 ## Every publish
 
 1. **Start from main, up to date.**
