@@ -1,0 +1,276 @@
+/**
+ * What the site may record about a visit, and what it must never record
+ * (src/lib/analytics.ts, src/lib/visitorCookie.ts). Run by `npm run check`.
+ *
+ * Each case loads both modules fresh into a small pretend browser and reads
+ * what was sent. The database's side is site-events-sql.test.mjs.
+ */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
+
+const read = (path) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
+const compile = (source) =>
+    ts.transpileModule(source, {
+        compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
+    }).outputText;
+const dataUrl = (code) => 'data:text/javascript;base64,' + Buffer.from(code).toString('base64');
+const cookieCode = compile(read('src/lib/visitorCookie.ts'));
+const analyticsCode = compile(read('src/lib/analytics.ts')).replaceAll('import.meta.env', 'globalThis.fixtureEnv');
+
+const ENV = { VITE_SUPABASE_URL: 'https://fixture.invalid', VITE_SUPABASE_ANON_KEY: 'anon' };
+const put = (name, value) => Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
+let loads = 0;
+
+async function browser({ at = '/', referrer = '', env = ENV, nav = {}, status = 201, stored = {}, width = 1280, blocked = false } = {}) {
+    const url = new URL(at, 'https://astoryapp.com');
+    const b = { sent: [], jar: new Map(), writes: [], stored, clock: 0, requests: 0 };
+    const document = new EventTarget();
+    Object.assign(document, { referrer, hidden: false });
+    Object.defineProperty(document, 'cookie', {
+        configurable: true,
+        get: () => [...b.jar].map(([k, v]) => `${k}=${v}`).join('; '),
+        set: (line) => {
+            b.writes.push(line);
+            const [, name, value] = line.match(/^([^=]+)=([^;]*)/);
+            if (/Max-Age=0/.test(line)) b.jar.delete(name);
+            else if (!blocked) b.jar.set(name, value);
+        },
+    });
+    const window = new EventTarget();
+    window.setTimeout = () => 1; // batches go out when the test says so
+    put('window', window);
+    put('document', document);
+    put('navigator', { webdriver: false, ...nav });
+    put('location', url);
+    put('innerWidth', width);
+    put('performance', { now: () => b.clock });
+    put('localStorage', {
+        getItem: (k) => { if (blocked) throw new Error('blocked'); return stored[k] ?? null; },
+        setItem: (k, v) => { if (blocked) throw new Error('blocked'); stored[k] = v; },
+        removeItem: (k) => { if (blocked) throw new Error('blocked'); delete stored[k]; },
+    });
+    put('fixtureEnv', env);
+    put('fetch', async (address, init) => {
+        b.requests++;
+        b.address = address;
+        b.init = init;
+        b.sent.push(...JSON.parse(init.body));
+        if (status === 'offline') throw new TypeError('Failed to fetch');
+        return { status };
+    });
+    const cookieUrl = dataUrl(`/* ${++loads} */\n${cookieCode}`);
+    b.cookie = await import(cookieUrl);
+    b.analytics = await import(dataUrl(analyticsCode.replace('"./visitorCookie"', JSON.stringify(cookieUrl))));
+    b.go = (path) => { url.pathname = path; b.analytics.pageViewed(path); };
+    b.hide = async () => {
+        document.hidden = true;
+        document.dispatchEvent(new Event('visibilitychange'));
+        await new Promise((r) => setImmediate(r));
+    };
+    b.show = () => { document.hidden = false; document.dispatchEvent(new Event('visibilitychange')); };
+    b.analytics.initAnalytics();
+    return b;
+}
+const passed = [];
+const test = async (name, run) => {
+    try { await run(); } catch (error) { console.error(`FAIL: ${name}`); throw error; }
+    passed.push(name);
+};
+
+await test('A visit: page views, a step, and only the seconds the tab was visible', async () => {
+    const b = await browser({ at: '/?utm_source=Newsletter&email=rosa@example.invalid', width: 375 });
+    b.go('/');
+    b.clock = 4000;
+    b.go('/how-it-works/');
+    b.analytics.track('film_play', { file: 'a-story-film-720.mp4' });
+    b.clock = 6000;
+    await b.hide();
+    b.clock = 90000;
+    b.show();
+    b.clock = 93000;
+    await b.hide();
+    assert.deepEqual(b.sent.map((e) => [e.event, e.path, e.props]), [
+        ['page_view', '/', {}],
+        ['page_left', '/', { seconds: 4 }],
+        ['page_view', '/how-it-works', {}],
+        ['film_play', '/how-it-works', { file: 'a-story-film-720.mp4' }],
+        ['page_left', '/how-it-works', { seconds: 2 }],
+        ['page_left', '/how-it-works', { seconds: 3 }],
+    ]);
+    assert.equal(b.requests, 2, 'batched');
+    assert.equal(b.address, 'https://fixture.invalid/rest/v1/site_events');
+    assert.equal(b.init.keepalive, true);
+    assert.equal(new Set(b.sent.map((e) => e.visit_id)).size, 1);
+    assert(b.sent.every((e) => e.source === 'newsletter' && e.device === 'phone' && e.visitor_id === null));
+    assert(!JSON.stringify(b.sent).includes('rosa'), 'no query string');
+});
+
+await test('Private family pages send nothing, even for track()', async () => {
+    const b = await browser();
+    for (const path of ['/p/rosa', '/P/rosa', '/contribute/rosa', '/l', '/l/', '/join', '/join/AB12CD', '/c/rosa', '/account', '/__design/a-story-home-vnext']) {
+        b.go(path);
+        b.clock += 5000;
+        b.analytics.track('contact_mailto');
+    }
+    await b.hide();
+    assert.deepEqual(b.sent, []);
+});
+
+await test('An unknown address is /404, and a guide is its route', async () => {
+    const b = await browser();
+    b.go('/rosa-nguyen-secret');
+    b.go('/guides/rosa');
+    await b.hide();
+    assert.deepEqual(b.sent.map((e) => e.path), ['/404', '/guides/:slug']);
+});
+
+await test('No cookie or storage before a yes; the cookie after one; gone when withdrawn', async () => {
+    const b = await browser();
+    b.go('/');
+    await b.hide();
+    assert.deepEqual([b.writes, b.stored, b.cookie.cookieChoice()], [[], {}, 'unasked']);
+
+    b.cookie.chooseCookie(true);
+    assert.match(b.writes.at(-1), /^as_visitor=[a-f0-9]{32}; Max-Age=15552000; Path=\/; SameSite=Lax; Secure$/);
+    assert.deepEqual([b.stored, b.cookie.cookieChoice()], [{}, 'yes']);
+    b.go('/pricing');
+    await b.hide();
+    const known = b.sent.at(-1);
+    assert.equal(known.visitor_id, b.jar.get('as_visitor'));
+
+    b.cookie.chooseCookie(false);
+    b.go('/questions');
+    await b.hide();
+    assert.deepEqual([b.jar.size, b.stored, b.cookie.cookieChoice()], [0, { as_visitor_choice: 'no' }, 'no']);
+    assert.equal(b.sent.at(-1).visitor_id, null);
+    assert.notEqual(b.sent.at(-1).visit_id, known.visit_id, 'a withdrawn yes cannot be joined to what follows');
+});
+
+await test('Global Privacy Control and Do Not Track: never asked, no cookie, an old one removed', async () => {
+    for (const nav of [{ globalPrivacyControl: true }, { doNotTrack: '1' }]) {
+        const b = await browser({ nav });
+        assert.equal(b.cookie.cookieChoice(), 'browser-says-no');
+        b.cookie.chooseCookie(true);
+        assert.equal(b.jar.size, 0);
+        b.jar.set('as_visitor', 'a'.repeat(32));
+        b.go('/');
+        await b.hide();
+        assert.equal(b.jar.size, 0);
+        assert.equal(b.sent[0].visitor_id, null);
+    }
+});
+
+await test('A browser that blocks cookies and storage is asked once', async () => {
+    for (const yes of [true, false]) {
+        const b = await browser({ blocked: true });
+        b.cookie.chooseCookie(yes);
+        assert.equal(b.cookie.cookieChoice(), 'no');
+    }
+});
+
+await test('Props: numbers, flags and short labels only', async () => {
+    const b = await browser();
+    b.go('/contact');
+    b.analytics.track('contact_sent', {
+        topic: 'A question', ok: true, n: 2,
+        email: 'rosa@example.invalid', note: 'My mother was born in Hue, and she would like to tell you about it',
+        nested: { a: 1 }, list: ['a'], none: null, nan: NaN, 'Bad key': 1,
+    });
+    b.analytics.track('contact_sent', Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['k' + i, i])));
+    b.analytics.track('not_an_event');
+    await b.hide();
+    const steps = b.sent.filter((e) => e.event !== 'page_view');
+    assert.equal(steps.length, 2);
+    assert.deepEqual(steps[0].props, { topic: 'A question', ok: true, n: 2 });
+    assert.equal(Object.keys(steps[1].props).length, 12);
+});
+
+await test('Sources and screens', async () => {
+    const cases = [
+        ['', '', 'direct'],
+        ['', 'https://www.google.co.uk/', 'google'],
+        ['', 'https://l.facebook.com/l.php?u=secret', 'facebook'],
+        ['', 'https://t.co/abc', 'x'],
+        ['', 'https://chatgpt.com/', 'chatgpt'],
+        ['', 'https://astoryapp.com/samples/', 'site'],
+        ['', 'https://notgoogle.example/rosa', 'other'],
+        ['', 'https://netflix.com/', 'other'],
+        ['?utm_source=rosa@example.invalid', '', 'direct'],
+        ['?utm_source=tet-2027', 'https://www.google.com/', 'tet-2027'],
+    ];
+    for (const [search, referrer, expected] of cases) {
+        const b = await browser({ at: '/' + search, referrer, width: 800 });
+        b.go('/');
+        await b.hide();
+        assert.equal(b.sent[0].source, expected, referrer || search || 'direct');
+        assert.equal(b.sent[0].device, 'tablet');
+    }
+});
+
+await test('A missing or closed table stops sending; a passing error does not', async () => {
+    for (const [status, requests] of [[404, 1], [401, 1], [403, 1], [500, 2], ['offline', 2]]) {
+        const b = await browser({ status });
+        b.go('/');
+        await b.hide();
+        b.show();
+        b.go('/pricing');
+        await b.hide();
+        assert.equal(b.requests, requests, String(status));
+    }
+});
+
+await test('Off without settings, on a dev server and under automation', async () => {
+    for (const options of [{ env: {} }, { env: null }, { env: { ...ENV, DEV: true } }, { nav: { webdriver: true } }]) {
+        const b = await browser(options);
+        assert.equal(b.analytics.analyticsEnabled(), false);
+        b.go('/');
+        b.analytics.track('film_play');
+        await b.hide();
+        assert.equal(b.requests, 0);
+    }
+});
+
+await test('track() never throws', async () => {
+    const b = await browser();
+    b.go('/');
+    put('fetch', () => { throw new Error('blocked'); });
+    b.analytics.track('film_play', null);
+    b.analytics.track();
+    Object.defineProperty(document, 'cookie', { get() { throw new Error('sandboxed'); } });
+    assert.equal(b.cookie.cookieChoice(), 'unasked');
+    b.analytics.track('film_play');
+    b.go('/pricing');
+    await b.hide();
+});
+
+await test('Every route in App.tsx is a page, private, or on its way elsewhere', async () => {
+    const b = await browser();
+    const app = read('src/App.tsx');
+    const routes = [...app.matchAll(/<Route\s+path="([^"]+)"/g)].map((m) => m[1]).filter((p) => p !== '*');
+    assert(routes.length > 25);
+    for (const route of routes) assert.notEqual(b.analytics.pagePattern(route.replace(':slug', 'x').replace(':code', 'x')), '/404', `${route}: add it to PAGES or PRIVATE`);
+});
+
+await test('The SQL list of events is the site’s list', async () => {
+    const list = (text) => [...text.matchAll(/["']([a-z_]+)["']/g)].map((m) => m[1]).sort();
+    const site = read('src/lib/analytics.ts').match(/const EVENTS = \[([\s\S]*?)\] as const/)[1];
+    const sql = read('supabase/site-events.sql').match(/check \(event in \(([\s\S]*?)\)\)/)[1];
+    assert.deepEqual(list(site), list(sql));
+});
+
+await test('Every option a form reports is a label that survives', async () => {
+    for (const [file, name] of [
+        ['src/pages/site/Contact.tsx', 'TOPICS'],
+        ['src/pages/site/CollaborationForm.tsx', 'IDEAS'],
+        ['src/pages/site/DemoBooking.tsx', 'SIZES'],
+        ['src/pages/site/Care.tsx', 'CARE_KINDS'],
+        ['src/lib/demoRequest.ts', 'INSTITUTION_KINDS'],
+    ]) {
+        const options = [...read(file).match(new RegExp(`const ${name} = \\[([\\s\\S]*?)\\]`))[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+        assert(options.length > 2, name);
+        for (const option of options) assert.match(option, /^[A-Za-z0-9 &'_:.,-]{1,40}$/, `${name}: ${option}`);
+    }
+});
+
+console.log(`PASS: ${passed.length} groups\n- ${passed.join('\n- ')}`);

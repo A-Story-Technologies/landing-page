@@ -129,8 +129,10 @@ const LeadForm = ({
     });
     setSending(false);
 
+    /* "start:plan:one+book": analytics labels carry no plus sign. */
+    const from = source.replace("+", "-");
     if (result.ok) {
-      track("lead_submitted", { source, intent });
+      track("lead_submitted", { source: from, intent });
       setAlreadyKnown(result.alreadyKnown);
       setDone(true);
       return;
@@ -138,7 +140,7 @@ const LeadForm = ({
 
     /* The form could not save. Rather than swallow it, hand them the old
            path — losing the lead is worse than an ugly sentence. */
-    track("lead_failed", { source, intent, reason: result.reason });
+    track("lead_failed", { source: from, intent, reason: result.reason });
     setError(result.fallbackMailto);
   };
 
