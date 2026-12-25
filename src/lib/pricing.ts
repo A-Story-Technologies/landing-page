@@ -355,4 +355,4 @@ export const FOREVER = {
     the store description's "FREE" section (phone-app
     docs/APP-STORE-TEXT.md); change it there first. */
 export const FREE_LINE =
-  "A Story is free in this version, with no purchases: every question, unlimited writing and photos, the family tree, the free PDF of the book, and up to 150 minutes a month of conversation with A Story.";
+  "A Story is free in this version, with no purchases: three guided questions a day, unlimited writing, five photos a week, the family tree, the free PDF of the book, and five minutes a day of conversation with A Story.";

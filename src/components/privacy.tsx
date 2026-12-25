@@ -78,7 +78,7 @@ const Privacy = () => {
             The most precious things a family owns. We treat them that way.
           </HeroSub>
           <LegalMeta>
-            Last updated: December 24, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 25, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
@@ -284,11 +284,26 @@ const Privacy = () => {
                     same thing twice, it also sends short notes on what you
                     have already told. OpenAI receives only what the feature
                     you are using needs, at the moment you use it: it is not
-                    given your whole archive, your family tree or your
+                    given your whole archive, your whole family tree or your
                     letters, and it keeps nothing as an archive of its own. The app asks your permission
                     before the first time, and you can say no; nothing is sent
                     until you say yes. Text that A Story writes from what you
                     said is shown to you to read and change before it is kept.
+                  </Paragraph>
+                  <Paragraph>
+                    <Bold>Answers to your family’s questions.</Bold> When a
+                    relative asks A Story about someone in your family, the
+                    question, the memories about that person that the relative
+                    can already read, that person’s first name and their details in the family
+                    tree (such as when they were born, where they grew up and
+                    their work) are sent to OpenAI, which writes a short answer. The answer is marked as A Story’s and
+                    shows the memories it came from. A memory kept private is
+                    never sent. This happens only when the person asking has
+                    allowed A Story’s AI, and memories are used only from a
+                    story whose owner has said yes. Either can change that in
+                    the app. We record that
+                    a question was asked, not the question or the answer,
+                    unless you report an answer to us.
                   </Paragraph>
                   <Paragraph>
                     We use your content only to provide the A Story service to

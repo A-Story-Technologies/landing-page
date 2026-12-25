@@ -167,9 +167,10 @@ const sections: SectionData[] = [
     content: (
       <>
         <Paragraph>
-          A Story is free in this version, with no purchases: every question,
-          unlimited writing and photos, the family tree, the free PDF of the
-          book, and five minutes a day of conversation with A Story.
+          A Story is free in this version, with no purchases: three guided
+          questions a day, unlimited writing, five photos a week, the family
+          tree, the free PDF of the book, and five minutes a day of
+          conversation with A Story.
           There are no subscriptions, no trial and nothing to buy in the app,
           and we do not ask for a card.
         </Paragraph>
@@ -525,7 +526,7 @@ const Terms = () => {
           <HeroTitle>Terms of Service</HeroTitle>
           <HeroSub>The agreement between you and A Story.</HeroSub>
           <LegalMeta>
-            Last updated: December 24, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 25, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
@@ -544,7 +545,7 @@ const Terms = () => {
               points={[
                 {
                   label: "It’s free in this version.",
-                  text: "No purchases and no subscriptions. Writing and photos have no limit; conversation with A Story is five minutes a day.",
+                  text: "No purchases and no subscriptions. Writing has no limit. There are three guided questions and five minutes of conversation a day, and five photos a week.",
                 },
                 {
                   label: "Setting it up does not make it yours.",
