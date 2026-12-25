@@ -23,6 +23,7 @@ import RouteTransition from "./components/ui/RouteTransition";
 import RouteErrorBoundary from "./components/ui/RouteErrorBoundary";
 import Seo from "./components/ui/Seo";
 import StickyStart from "./pages/site/kit/StickyStart";
+import { CookiePrompt } from "./components/ui/VisitorCookie";
 import { initAnalytics, pageViewed } from "./lib/analytics";
 
 /*
@@ -117,6 +118,7 @@ function MarketingLayout() {
   useGroundRing(premium);
   return (
     <PremiumContext.Provider value={premium}>
+      <CookiePrompt />
       <Navbar />
       <Main id="main" data-premium={premium ? "" : undefined}>
         <RouteTransition>
