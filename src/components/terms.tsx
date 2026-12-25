@@ -169,14 +169,14 @@ const sections: SectionData[] = [
         <Paragraph>
           A Story is free in this version, with no purchases: every question,
           unlimited writing and photos, the family tree, the free PDF of the
-          book, and up to 150 minutes a month of conversation with A Story.
+          book, and five minutes a day of conversation with A Story.
           There are no subscriptions, no trial and nothing to buy in the app,
           and we do not ask for a card.
         </Paragraph>
         <Paragraph>
-          The 150 minutes are counted per account and start again each month.
-          When they run out, only the conversation with A Story pauses until
-          the next month; everything else keeps working.
+          The five minutes are counted per account and start again each day.
+          When they are used, only the conversation with A Story pauses until
+          the next day; everything else keeps working.
         </Paragraph>
         <Paragraph>
           If we ever offer something paid, we will tell you before it starts,
@@ -525,7 +525,7 @@ const Terms = () => {
           <HeroTitle>Terms of Service</HeroTitle>
           <HeroSub>The agreement between you and A Story.</HeroSub>
           <LegalMeta>
-            Last updated: December 18, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 24, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
@@ -544,7 +544,7 @@ const Terms = () => {
               points={[
                 {
                   label: "It’s free in this version.",
-                  text: "No purchases and no subscriptions. Writing and photos have no limit; conversation with A Story is up to 150 minutes a month.",
+                  text: "No purchases and no subscriptions. Writing and photos have no limit; conversation with A Story is five minutes a day.",
                 },
                 {
                   label: "Setting it up does not make it yours.",
