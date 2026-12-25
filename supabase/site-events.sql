@@ -139,7 +139,11 @@ create policy "site_events_insert" on public.site_events
   for insert to anon, authenticated with check (true);
 
 -- ── How much may arrive ─────────────────────────────────────────────────────
--- Two limits, because this table lives beside the app's own:
+-- Three limits, because this table lives beside the app's own, and a full
+-- database stops the app from saving anything:
+--   - 50 MB for the whole table, indexes included. Past that, nothing more is
+--     counted, silently, until old rows are deleted and VACUUM FULL has run
+--     (deleting alone does not make the table smaller). About 350,000 rows.
 --   - 600 rows a minute from everybody together (about 150 visits a minute).
 --     Past that, inserts are refused until the minute has moved on.
 --   - 50 rows in one insert. The site sends a handful.
@@ -148,7 +152,7 @@ create policy "site_events_insert" on public.site_events
 -- This stops a script from filling the disk in an afternoon, or sending one
 -- enormous insert. It does NOT tell a real visitor from a script: someone
 -- who keeps the table at its limit crowds out real visits, and can still
--- write some 860,000 rows a day. Inserts landing at the same instant do not
+-- write some 860,000 rows a day, until the 50 MB are full. Inserts landing at the same instant do not
 -- see each other, so the limit is rough. If it is ever abused:
 --   revoke insert on public.site_events from anon, authenticated;
 -- and the site goes on working, uncounted.
@@ -157,6 +161,9 @@ create policy "site_events_insert" on public.site_events
 create or replace function public.site_events_limit()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
+  if pg_total_relation_size('public.site_events') > 50 * 1024 * 1024 then
+    raise exception 'site_events: the table is full' using errcode = 'PT429';
+  end if;
   if (select count(*) from (
         select 1 from public.site_events
         where created_at > now() - interval '1 minute' limit 600

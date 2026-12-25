@@ -130,5 +130,20 @@ await db.exec(`
 `);
 await many(1);
 assert.equal(await count(), 601, 'open again a minute later');
-console.log('PASS: needs pg_cron, refuses another table, constraints, insert-only access, both limits, server time, 13-month clean-up, safe to re-run.');
+
+/* And 50 MB in all, so that visits can never fill the app's own database. */
+await db.exec(`
+  reset role;
+  alter table public.site_events disable trigger user;
+  insert into public.site_events (event, path, visit_id, source, device, created_at)
+    select 'page_view', '/', '${'a'.repeat(32)}', 'direct', 'phone', now() - interval '1 day' from generate_series(1, 450000);
+  alter table public.site_events enable trigger user;
+`);
+const mb = (await db.query("select pg_total_relation_size('public.site_events') / 1048576.0 mb")).rows[0].mb;
+assert.ok(mb > 50, `the test needs a full table, got ${mb} MB`);
+await db.exec('set role anon');
+await assert.rejects(many(1), tooMany('the table is full'));
+await db.exec('reset role; truncate public.site_events; set role anon');
+await many(1);
+console.log('PASS: needs pg_cron, refuses another table, constraints, insert-only access, all three limits, server time, 13-month clean-up, safe to re-run.');
 await db.close();
