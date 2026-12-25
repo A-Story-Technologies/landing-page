@@ -8,8 +8,8 @@
  * ─────────────────────────────────────────────────────────────────────────
  * NO COOKIE BEFORE A YES. The privacy policy (section 17) promises that, and
  * that a browser sending Global Privacy Control or Do Not Track is never
- * asked and never given one. Anything new stored in the browser needs the
- * same yes, and a line in that section.
+ * asked, never given one and never counted (lib/analytics.ts). Anything new
+ * stored in the browser needs the same yes, and a line in that section.
  * ─────────────────────────────────────────────────────────────────────────
  *
  * A yes is remembered by the cookie itself, so when it runs out after 180
@@ -39,7 +39,7 @@ export type CookieChoice =
 let declinedHere = false;
 const listeners = new Set<() => void>();
 
-const browserSaysNo = (): boolean => {
+export const browserSaysNo = (): boolean => {
   const n = navigator as Navigator & { globalPrivacyControl?: boolean };
   return n.globalPrivacyControl === true || n.doNotTrack === "1";
 };
@@ -48,7 +48,8 @@ const write = (value: string, maxAge: number) => {
   document.cookie = `${COOKIE}=${value}; Max-Age=${maxAge}; Path=/; SameSite=Lax; Secure`;
 };
 
-const read = (): string | null => {
+/** The cookie's number, or null for anyone who has not said yes. */
+export const visitorId = (): string | null => {
   try {
     const found = document.cookie
       .split("; ")
@@ -70,20 +71,12 @@ const declined = (): boolean => {
   }
 };
 
-/** The cookie's number, or null for anyone who has not said yes. */
-export const visitorId = (): string | null => {
-  const id = read();
-  if (id && browserSaysNo()) {
-    /* The signal was switched on after a yes: it wins, and the cookie goes. */
-    write("", 0);
-    return null;
-  }
-  return id;
-};
+/** For someone who switched the browser's signal on after a yes: it wins. */
+export const forgetVisitor = (): void => write("", 0);
 
 export const cookieChoice = (): CookieChoice => {
   if (browserSaysNo()) return "browser-says-no";
-  if (read()) return "yes";
+  if (visitorId()) return "yes";
   return declined() ? "no" : "unasked";
 };
 
@@ -91,7 +84,7 @@ export const chooseCookie = (yes: boolean): void => {
   if (browserSaysNo()) return;
   write(yes ? randomId() : "", yes ? DAYS * 24 * 60 * 60 : 0);
   /* A browser that blocks cookies drops the yes; do not ask on every page. */
-  declinedHere = !read();
+  declinedHere = !visitorId();
   try {
     if (yes) localStorage.removeItem(DECLINED);
     else localStorage.setItem(DECLINED, "no");

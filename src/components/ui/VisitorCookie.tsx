@@ -6,9 +6,14 @@
  * harder to find is not a question. The prompt waits at the foot of the
  * window without stopping anyone reading. On a phone it rises above the
  * sticky start button (kit/StickyStart.tsx) while that is showing. It comes
- * first in the page's tab order, so a keyboard reaches it at once.
+ * first in the page's tab order, so a keyboard reaches it at once. The button
+ * pressed goes away with the answer, so focus is moved somewhere useful: to
+ * the page's content from the prompt, to the new state from the setting.
+ *
+ * Every sentence here must agree with the privacy policy, section 17.
  */
-import { useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { useLocation } from "react-router-dom";
 import styled from "styled-components";
 import { SecondaryButton } from "../../pages/site/kit/kit.styles";
@@ -77,17 +82,21 @@ export function CookiePrompt() {
   const choice = useCookieChoice();
   if (!analyticsEnabled() || choice !== "unasked" || !pagePattern(pathname))
     return null;
+  const answer = (yes: boolean) => {
+    chooseCookie(yes);
+    document.getElementById("main")?.focus({ preventScroll: true });
+  };
   return (
     <Card aria-label="A question about one cookie">
       <p>
-        May we keep <a href="/privacy/#s17">one small cookie</a>, so we can
-        tell if you’ve visited before?
+        We count visits without a cookie. May we{" "}
+        <a href="/privacy/#s17">add one</a>, to tell if you’ve been before?
       </p>
       <Choices>
-        <Choice type="button" onClick={() => chooseCookie(true)}>
+        <Choice type="button" onClick={() => answer(true)}>
           Yes, that’s fine
         </Choice>
-        <Choice type="button" onClick={() => chooseCookie(false)}>
+        <Choice type="button" onClick={() => answer(false)}>
           No, thanks
         </Choice>
       </Choices>
@@ -107,28 +116,35 @@ const Setting = styled.div`
 `;
 
 const NOW: Record<CookieChoice, string> = {
-  unasked: "You haven’t chosen yet, so there is no cookie.",
-  yes: "You said yes, so the cookie is on.",
-  no: "You said no, so there is no cookie.",
+  unasked: "You haven’t chosen yet. We count your visit without a cookie.",
+  yes: "You said yes. We count your visit with the cookie.",
+  no: "You said no. We count your visit without a cookie.",
   "browser-says-no":
-    "Your browser asks sites not to track you, so there is no cookie and we won’t ask.",
+    "Your browser asks sites not to track you. We don’t count your visit, and there is no cookie.",
 };
 
 /** The same choice, on the privacy page, where it can be changed. */
 export function CookieSetting() {
   const choice = useCookieChoice();
+  const state = useRef<HTMLParagraphElement>(null);
+  const answer = (yes: boolean) => {
+    flushSync(() => chooseCookie(yes)); // so the new state is what gets read out
+    state.current?.focus();
+  };
   return (
     <Setting>
-      <p role="status">{NOW[choice]}</p>
+      <p ref={state} tabIndex={-1}>
+        {NOW[choice]}
+      </p>
       {choice !== "browser-says-no" && (
         <Choices>
           {choice !== "yes" && (
-            <Choice type="button" onClick={() => chooseCookie(true)}>
+            <Choice type="button" onClick={() => answer(true)}>
               Allow the cookie
             </Choice>
           )}
           {choice !== "no" && (
-            <Choice type="button" onClick={() => chooseCookie(false)}>
+            <Choice type="button" onClick={() => answer(false)}>
               {choice === "yes" ? "Remove the cookie" : "No cookie"}
             </Choice>
           )}

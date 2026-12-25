@@ -22,9 +22,9 @@ const ENV = { VITE_SUPABASE_URL: 'https://fixture.invalid', VITE_SUPABASE_ANON_K
 const put = (name, value) => Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
 let loads = 0;
 
-async function browser({ at = '/', referrer = '', env = ENV, nav = {}, status = 201, stored = {}, width = 1280, blocked = false } = {}) {
-    const url = new URL(at, 'https://astoryapp.com');
-    const b = { sent: [], jar: new Map(), writes: [], stored, clock: 0, requests: 0 };
+async function browser({ at = '/', host = 'astoryapp.com', referrer = '', env = ENV, nav = {}, status = 201, stored = {}, jar = {}, width = 1280, blocked = false } = {}) {
+    const url = new URL(at, `https://${host}`);
+    const b = { sent: [], jar: new Map(Object.entries(jar)), writes: [], stored, clock: 0, requests: 0 };
     const document = new EventTarget();
     Object.assign(document, { referrer, hidden: false });
     Object.defineProperty(document, 'cookie', {
@@ -79,7 +79,7 @@ const test = async (name, run) => {
 };
 
 await test('A visit: page views, a step, and only the seconds the tab was visible', async () => {
-    const b = await browser({ at: '/?utm_source=Newsletter&email=rosa@example.invalid', width: 375 });
+    const b = await browser({ at: '/?utm_source=Email&email=rosa@example.invalid', width: 375 });
     b.go('/');
     b.clock = 4000;
     b.go('/how-it-works/');
@@ -102,7 +102,7 @@ await test('A visit: page views, a step, and only the seconds the tab was visibl
     assert.equal(b.address, 'https://fixture.invalid/rest/v1/site_events');
     assert.equal(b.init.keepalive, true);
     assert.equal(new Set(b.sent.map((e) => e.visit_id)).size, 1);
-    assert(b.sent.every((e) => e.source === 'newsletter' && e.device === 'phone' && e.visitor_id === null));
+    assert(b.sent.every((e) => e.source === 'email' && e.device === 'phone' && e.visitor_id === null));
     assert(!JSON.stringify(b.sent).includes('rosa'), 'no query string');
 });
 
@@ -136,28 +136,58 @@ await test('No cookie or storage before a yes; the cookie after one; gone when w
     assert.deepEqual([b.stored, b.cookie.cookieChoice()], [{}, 'yes']);
     b.go('/pricing');
     await b.hide();
-    const known = b.sent.at(-1);
-    assert.equal(known.visitor_id, b.jar.get('as_visitor'));
+    assert.equal(b.sent.at(-1).visitor_id, b.jar.get('as_visitor'));
 
     b.cookie.chooseCookie(false);
     b.go('/questions');
     await b.hide();
     assert.deepEqual([b.jar.size, b.stored, b.cookie.cookieChoice()], [0, { as_visitor_choice: 'no' }, 'no']);
-    assert.equal(b.sent.at(-1).visitor_id, null);
-    assert.notEqual(b.sent.at(-1).visit_id, known.visit_id, 'a withdrawn yes cannot be joined to what follows');
+    assert.equal(b.sent.at(-1).visitor_id, null, 'a no is still counted, without the cookie');
 });
 
-await test('Global Privacy Control and Do Not Track: never asked, no cookie, an old one removed', async () => {
+await test('A yes and a no each start a new visit, with no extra page view', async () => {
+    const b = await browser();
+    b.go('/');
+    b.clock = 5000;
+    b.cookie.chooseCookie(true);
+    b.clock = 8000;
+    b.analytics.track('film_play');
+    b.cookie.chooseCookie(false);
+    b.clock = 10000;
+    await b.hide();
+    const [view, before, film, after] = b.sent;
+    assert.deepEqual(b.sent.map((e) => [e.event, e.props.seconds, Boolean(e.visitor_id)]), [
+        ['page_view', undefined, false],
+        ['page_left', 5, false], // the time before the yes stays unjoined
+        ['film_play', undefined, true],
+        ['page_left', 5, false], // the page was left after the no
+    ]);
+    assert.equal(before.visit_id, view.visit_id);
+    assert.equal(new Set([view.visit_id, film.visit_id, after.visit_id]).size, 3);
+});
+
+await test('A returning visitor is recognised, and a no in another tab is followed', async () => {
+    const b = await browser({ jar: { as_visitor: 'a'.repeat(32) } });
+    b.go('/');
+    b.jar.delete('as_visitor');
+    b.analytics.track('film_play');
+    await b.hide();
+    assert.deepEqual(b.sent.map((e) => e.visitor_id), ['a'.repeat(32), null]);
+    assert.notEqual(b.sent[0].visit_id, b.sent[1].visit_id);
+});
+
+await test('Global Privacy Control and Do Not Track: nothing recorded, never asked, an old cookie removed', async () => {
     for (const nav of [{ globalPrivacyControl: true }, { doNotTrack: '1' }]) {
-        const b = await browser({ nav });
+        const b = await browser({ nav, jar: { as_visitor: 'a'.repeat(32) } });
+        assert.equal(b.jar.size, 0);
         assert.equal(b.cookie.cookieChoice(), 'browser-says-no');
         b.cookie.chooseCookie(true);
         assert.equal(b.jar.size, 0);
-        b.jar.set('as_visitor', 'a'.repeat(32));
         b.go('/');
+        b.analytics.track('film_play');
         await b.hide();
-        assert.equal(b.jar.size, 0);
-        assert.equal(b.sent[0].visitor_id, null);
+        assert.equal(b.analytics.analyticsEnabled(), false);
+        assert.equal(b.requests, 0);
     }
 });
 
@@ -175,7 +205,7 @@ await test('Props: numbers, flags and short labels only', async () => {
     b.analytics.track('contact_sent', {
         topic: 'A question', ok: true, n: 2,
         email: 'rosa@example.invalid', note: 'My mother was born in Hue, and she would like to tell you about it',
-        nested: { a: 1 }, list: ['a'], none: null, nan: NaN, 'Bad key': 1,
+        nested: { a: 1 }, list: ['a'], none: null, nan: NaN, half: 1.5, phone: 12025550100, 'Bad key': 1,
     });
     b.analytics.track('contact_sent', Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['k' + i, i])));
     b.analytics.track('not_an_event');
@@ -196,8 +226,15 @@ await test('Sources and screens', async () => {
         ['', 'https://astoryapp.com/samples/', 'site'],
         ['', 'https://notgoogle.example/rosa', 'other'],
         ['', 'https://netflix.com/', 'other'],
-        ['?utm_source=rosa@example.invalid', '', 'direct'],
-        ['?utm_source=tet-2027', 'https://www.google.com/', 'tet-2027'],
+        ['', 'https://duckduckgo.com/', 'duckduckgo'],
+        ['', 'https://claude.ai/', 'claude'],
+        ['', 'https://www.perplexity.ai/', 'perplexity'],
+        ['', 'https://mail.google.com/', 'email'],
+        ['?utm_source=', '', 'direct'],
+        ['?utm_source=Facebook', 'https://www.google.com/', 'facebook'],
+        ['?utm_source=chatgpt.com', '', 'chatgpt'],
+        ['?utm_source=rosa-nguyen', 'https://www.google.com/', 'other'],
+        ['?utm_source=12025550100', '', 'other'],
     ];
     for (const [search, referrer, expected] of cases) {
         const b = await browser({ at: '/' + search, referrer, width: 800 });
@@ -209,7 +246,7 @@ await test('Sources and screens', async () => {
 });
 
 await test('A missing or closed table stops sending; a passing error does not', async () => {
-    for (const [status, requests] of [[404, 1], [401, 1], [403, 1], [500, 2], ['offline', 2]]) {
+    for (const [status, requests] of [[404, 1], [401, 1], [403, 1], [429, 2], [500, 2], ['offline', 2]]) {
         const b = await browser({ status });
         b.go('/');
         await b.hide();
@@ -220,8 +257,8 @@ await test('A missing or closed table stops sending; a passing error does not', 
     }
 });
 
-await test('Off without settings, on a dev server and under automation', async () => {
-    for (const options of [{ env: {} }, { env: null }, { env: { ...ENV, DEV: true } }, { nav: { webdriver: true } }]) {
+await test('Off without settings, away from astoryapp.com and under automation', async () => {
+    for (const options of [{ env: {} }, { env: null }, { host: 'localhost:5173' }, { host: 'app.astoryapp.com' }, { host: 'preview.astoryapp.com' }, { host: 'astoryapp.com.example' }, { nav: { webdriver: true } }]) {
         const b = await browser(options);
         assert.equal(b.analytics.analyticsEnabled(), false);
         b.go('/');
@@ -229,6 +266,8 @@ await test('Off without settings, on a dev server and under automation', async (
         await b.hide();
         assert.equal(b.requests, 0);
     }
+    const www = await browser({ host: 'www.astoryapp.com' });
+    assert.equal(www.analytics.analyticsEnabled(), true);
 });
 
 await test('track() never throws', async () => {
@@ -252,11 +291,13 @@ await test('Every route in App.tsx is a page, private, or on its way elsewhere',
     for (const route of routes) assert.notEqual(b.analytics.pagePattern(route.replace(':slug', 'x').replace(':code', 'x')), '/404', `${route}: add it to PAGES or PRIVATE`);
 });
 
-await test('The SQL list of events is the site’s list', async () => {
-    const list = (text) => [...text.matchAll(/["']([a-z_]+)["']/g)].map((m) => m[1]).sort();
-    const site = read('src/lib/analytics.ts').match(/const EVENTS = \[([\s\S]*?)\] as const/)[1];
-    const sql = read('supabase/site-events.sql').match(/check \(event in \(([\s\S]*?)\)\)/)[1];
-    assert.deepEqual(list(site), list(sql));
+await test('The SQL lists of events, pages and sources are the site’s lists', async () => {
+    const quoted = (text, quote) => [...text.matchAll(new RegExp(`${quote}([a-z0-9/:_-]+)${quote}`, 'g'))].map((m) => m[1]).sort();
+    const site = (name) => quoted(read('src/lib/analytics.ts').replace(/\/\*[\s\S]*?\*\//g, '').match(new RegExp(`const ${name} = (?:new Set\\()?\\[([\\s\\S]*?)\\]`))[1], '"');
+    const sql = (column) => quoted(read('supabase/site-events.sql').match(new RegExp(`check \\(${column} in \\(([\\s\\S]*?)\\)\\)`))[1], "'");
+    assert.deepEqual(sql('event'), site('EVENTS'));
+    assert.deepEqual(sql('path'), [...site('PAGES'), '/guides/:slug', '/404'].sort());
+    assert.deepEqual(sql('source'), site('SOURCES'));
 });
 
 await test('Every option a form reports is a label that survives', async () => {

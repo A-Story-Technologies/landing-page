@@ -478,8 +478,9 @@ const Privacy = () => {
                   <Paragraph>
                     We do not track you across other companies' apps or
                     websites. If your browser sends a "Do Not Track" or Global
-                    Privacy Control signal, our website never sets its one
-                    cookie and does not ask you about it (section 17).
+                    Privacy Control signal, our website does not count your
+                    visit, sets no cookie and does not ask you about one
+                    (section 17).
                   </Paragraph>
                 </Section>
 
@@ -609,8 +610,8 @@ const Privacy = () => {
                     record the pages opened and how long each was on screen;
                     steps such as playing the film or sending a form, and the
                     options picked on it, never what you typed; whether you
-                    came from a search engine, a social site or a link of
-                    ours; and whether the screen is the size of a phone, a
+                    came from a well-known site, such as Google or Facebook, or
+                    from an email; and whether the screen is the size of a phone, a
                     tablet or a computer. These records hold no name, no email
                     address, no IP address and no location, and we delete them
                     after 13 months.
@@ -621,13 +622,27 @@ const Privacy = () => {
                     opened from a book.
                   </Paragraph>
                   <Paragraph>
-                    <Bold>The cookie.</Bold> If you say yes, we keep one
+                    <Bold>If your browser asks sites not to track you</Bold>{" "}
+                    (a "Do Not Track" or Global Privacy Control signal), we do
+                    not count your visit. There is no cookie, and we do not
+                    ask about one.
+                  </Paragraph>
+                  <Paragraph>
+                    <Bold>The cookie.</Bold> We count your visit without a
+                    cookie unless you say yes to one. If you say yes, we keep one
                     cookie in your browser, named as_visitor. It holds a random
                     number, lasts 180 days, and is used only to tell a
                     returning visitor from a new one. It is never used for
-                    advertising and never follows you to another site. If you
-                    say no, your browser remembers only that you said no. You
-                    can change your mind here at any time:
+                    advertising and never follows you to another site. Pages
+                    you opened before saying yes are not joined to it. If you
+                    say no, we still count your visit, without a cookie, and
+                    your browser remembers only that you said no.
+                  </Paragraph>
+                  <Paragraph>
+                    You can change your mind here at any time. Removing the
+                    cookie deletes it from your browser, and nothing after
+                    that is joined to its number. What we had already recorded
+                    stays until its 13 months are up.
                   </Paragraph>
                   <CookieSetting />
                 </Section>

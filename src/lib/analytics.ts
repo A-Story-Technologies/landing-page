@@ -1,4 +1,10 @@
-import { randomId, visitorId } from "./visitorCookie";
+import {
+  browserSaysNo,
+  forgetVisitor,
+  onCookieChoice,
+  randomId,
+  visitorId,
+} from "./visitorCookie";
 
 /**
  * Visits: which pages people read, where they came from, and how far they
@@ -19,13 +25,19 @@ import { randomId, visitorId } from "./visitorCookie";
  * it on would have broken.
  *
  * What goes wrong, and what happens then:
- *   - No Supabase settings, a dev server, or an automated browser (the
- *     prerender and every QA script): nothing is sent at all.
+ *   - No Supabase settings, any address but astoryapp.com (a local build, a
+ *     preview), an automated browser (the prerender, QA scripts), or a
+ *     browser that sends Global Privacy Control or Do Not Track: nothing is
+ *     recorded at all.
  *   - The table is missing, or refuses us: 404, 401 or 403, and nothing more
  *     is sent until the next page load.
- *   - Offline, a blocker, a server error: that batch is lost. Counting
+ *   - Offline, a blocker, a server error, or the table's limit for the
+ *     minute (429): that batch is lost. Counting
  *     visits is never worth a retry, or an error on somebody's page.
  */
+
+/** The live site. Nothing else may write to the live table. */
+const HOSTS = ["astoryapp.com", "www.astoryapp.com"];
 
 const URL_BASE = import.meta.env?.VITE_SUPABASE_URL as string | undefined;
 const KEY = import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -62,7 +74,8 @@ const EVENTS = [
 ] as const;
 type SiteEvent = (typeof EVENTS)[number];
 
-/** The public pages, as App.tsx registers them. Anything else is "/404". */
+/** The public pages, as App.tsx registers them. Anything else is "/404".
+    supabase/site-events.sql holds the same list. */
 const PAGES = new Set([
   "/",
   "/start",
@@ -102,9 +115,10 @@ export const pagePattern = (pathname: string): string | null => {
 
 type Props = Record<string, string | number | boolean>;
 
-/* The phone app's rule (its lib/analyticsEvents.js): numbers, flags and
-   short labels. Anything longer or odder is dropped, so a sentence somebody
-   typed cannot get through by accident. */
+/* The phone app's rule (its lib/analyticsEvents.js), with whole numbers
+   only: numbers, flags and short labels. Anything longer or odder is
+   dropped, so a sentence somebody typed cannot get through by accident, and
+   the table, which checks the same, never refuses a batch over it. */
 const LABEL = /^[A-Za-z0-9 &'_:.,-]{1,40}$/;
 const MAX_KEYS = 12;
 const cleanProps = (props: Props = {}): Props =>
@@ -114,17 +128,42 @@ const cleanProps = (props: Props = {}): Props =>
         ([key, value]) =>
           /^[a-z][A-Za-z0-9_]{0,30}$/.test(key) &&
           (typeof value === "boolean" ||
-            Number.isFinite(value) ||
+            (Number.isInteger(value) && Math.abs(Number(value)) < 1e7) ||
             (typeof value === "string" && LABEL.test(value))),
       )
       .slice(0, MAX_KEYS),
   );
 
-/** Referring sites worth telling apart, by the end of their hostname. */
-const REFERRERS: [RegExp, string][] = [
+/** Every source a visit can have. supabase/site-events.sql holds the same list. */
+const SOURCES = [
+  "direct",
+  "google",
+  "bing",
+  "duckduckgo",
+  "facebook",
+  "instagram",
+  "tiktok",
+  "youtube",
+  "linkedin",
+  "x",
+  "reddit",
+  "chatgpt",
+  "claude",
+  "perplexity",
+  "email",
+  /** Our own pages: coming back from /samples is not "direct". */
+  "site",
+  "other",
+] as const;
+type Source = (typeof SOURCES)[number];
+
+/** Known sites, by hostname. The first match wins (mail.google.com is email). */
+const HOSTNAMES: [RegExp, Source][] = [
   [/(^|\.)astoryapp\.com$/, "site"],
+  [/^(mail|outlook)\./, "email"],
   [/(^|\.)google\.[a-z.]{2,6}$/, "google"],
   [/(^|\.)bing\.com$/, "bing"],
+  [/(^|\.)duckduckgo\.com$/, "duckduckgo"],
   [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, "facebook"],
   [/(^|\.)instagram\.com$/, "instagram"],
   [/(^|\.)(linkedin\.com|lnkd\.in)$/, "linkedin"],
@@ -133,15 +172,24 @@ const REFERRERS: [RegExp, string][] = [
   [/(^|\.)(x\.com|twitter\.com|t\.co)$/, "x"],
   [/(^|\.)reddit\.com$/, "reddit"],
   [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, "chatgpt"],
+  [/(^|\.)claude\.ai$/, "claude"],
+  [/(^|\.)perplexity\.ai$/, "perplexity"],
 ];
 
-/** Where the visit came from: a campaign's short name, or a known site. */
-const findSource = (search: string, referrer: string): string => {
+/**
+ * Where the visit came from, always one of SOURCES. utm_source is whatever
+ * somebody put in a link, a person's name included, so it is matched and
+ * never stored: by name, or by hostname (ChatGPT sends "chatgpt.com").
+ */
+const findSource = (search: string, referrer: string): Source => {
   const campaign = new URLSearchParams(search).get("utm_source")?.toLowerCase();
-  if (campaign && /^[a-z0-9_-]{1,24}$/.test(campaign)) return campaign;
-  if (!referrer) return "direct";
-  const host = new URL(referrer).hostname;
-  return REFERRERS.find(([pattern]) => pattern.test(host))?.[1] ?? "other";
+  if (!campaign && !referrer) return "direct";
+  const from = campaign || new URL(referrer).hostname;
+  return (
+    SOURCES.find((name) => name === from) ??
+    HOSTNAMES.find(([pattern]) => pattern.test(from))?.[1] ??
+    "other"
+  );
 };
 
 const device = () =>
@@ -150,18 +198,19 @@ const device = () =>
 /** True when this page load may record its visit. */
 export const analyticsEnabled = (): boolean =>
   Boolean(URL_BASE && KEY) &&
-  !import.meta.env?.DEV &&
   typeof window !== "undefined" &&
-  !navigator.webdriver;
+  HOSTS.includes(location.hostname) &&
+  !navigator.webdriver &&
+  !browserSaysNo();
 
 /** How long events wait for company before a batch goes out. */
 const BATCH_MS = 3000;
 
 let started = false;
 let stopped = false;
-let source = "direct";
+let source: Source = "direct";
 let visitId = "";
-let lastVisitor: string | null = null;
+let visitor: string | null = null;
 let queue: object[] = [];
 let timer = 0;
 
@@ -196,11 +245,6 @@ const flush = () => {
 
 const record = (event: SiteEvent, path: string, props?: Props) => {
   if (stopped) return;
-  const visitor = visitorId();
-  /* Someone who takes their yes back starts a new visit, so what follows
-     cannot be joined to the number they just deleted. */
-  if (lastVisitor && !visitor) visitId = randomId();
-  lastVisitor = visitor;
   queue.push({
     event,
     path,
@@ -231,6 +275,21 @@ const recordTimeSeen = () => {
   record("page_left", view.path, { seconds });
 };
 
+/**
+ * Follows the cookie, which can change here, on the privacy page or in
+ * another tab. A yes and a no each start a new visit_id: what came before a
+ * yes is never joined to the visitor's number, nor is what comes after a no.
+ * The time already spent on the page goes to the visit it was spent in.
+ */
+const followCookie = () => {
+  const now = visitorId();
+  if (now === visitor) return;
+  if (now) recordTimeSeen();
+  visitor = now;
+  visitId = randomId();
+  resumeClock();
+};
+
 /** Runs a recording step; counting visits must never be able to break a page. */
 const safely = (step: () => void) => {
   if (!started) return;
@@ -243,16 +302,19 @@ const safely = (step: () => void) => {
 
 /** Once, before the first render, while the landing address is still there. */
 export const initAnalytics = (): void => {
+  if (browserSaysNo() && visitorId()) forgetVisitor();
   if (started || !analyticsEnabled()) return;
   started = true;
   safely(() => {
     visitId = randomId();
+    visitor = visitorId();
     source = findSource(location.search, document.referrer);
   });
   /* A phone may never fire anything after "hidden", so that is when the time
      and the batch go out; coming back starts the clock again. */
   const leave = () =>
     safely(() => {
+      followCookie();
       recordTimeSeen();
       flush();
     });
@@ -261,11 +323,13 @@ export const initAnalytics = (): void => {
   );
   window.addEventListener("pagehide", leave);
   window.addEventListener("pageshow", resumeClock);
+  onCookieChoice(() => safely(followCookie));
 };
 
 /** Called by App.tsx on every route change. */
 export const pageViewed = (pathname: string): void =>
   safely(() => {
+    followCookie();
     recordTimeSeen();
     const path = pagePattern(pathname);
     view = path ? { path, ms: 0, since: null } : null;
@@ -277,5 +341,7 @@ export const pageViewed = (pathname: string): void =>
 export const track = (event: SiteEvent, props?: Props): void =>
   safely(() => {
     const path = pagePattern(location.pathname);
-    if (path && EVENTS.includes(event)) record(event, path, props);
+    if (!path || !EVENTS.includes(event)) return;
+    followCookie();
+    record(event, path, props);
   });

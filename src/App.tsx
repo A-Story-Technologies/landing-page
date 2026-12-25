@@ -96,6 +96,12 @@ const PrivateHome = lazyRoute(
 /** The sticky header remains in normal document flow. */
 const Main = styled.main`
   padding-top: 0;
+  /* It takes focus from the cookie prompt and the skip link; a ring around
+     the whole page would say nothing. */
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
 `;
 
 /** Holds page height steady while a route chunk loads, so nothing jumps. */
@@ -120,7 +126,7 @@ function MarketingLayout() {
     <PremiumContext.Provider value={premium}>
       <CookiePrompt />
       <Navbar />
-      <Main id="main" data-premium={premium ? "" : undefined}>
+      <Main id="main" tabIndex={-1} data-premium={premium ? "" : undefined}>
         <RouteTransition>
           <RouteErrorBoundary key={location.pathname}>
             <Suspense fallback={<RouteFallback />}>
@@ -199,13 +205,15 @@ function Legacy({ to }: { to: string }) {
 }
 initAnalytics();
 
-/** Counts each page once. An old address is on its way to another page, so
-    only the page it lands on counts. */
+/** Counts each page once: "/pricing/" (how S3 serves it) and "/pricing" (how
+    links spell it) are one page. An old address is on its way to another
+    page, so only the page it lands on counts. */
 function Visits() {
   const { pathname } = useLocation();
+  const path = bare(pathname).toLowerCase();
   useEffect(() => {
-    if (!(bare(pathname) in moved)) pageViewed(pathname);
-  }, [pathname]);
+    if (!(path in moved)) pageViewed(path);
+  }, [path]);
   return null;
 }
 
