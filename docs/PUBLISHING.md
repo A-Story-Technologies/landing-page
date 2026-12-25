@@ -151,12 +151,16 @@ and `/l`, and lets the app draw them.
 
 The site counts its own visits in Supabase (`src/lib/analytics.ts`). Before
 publishing a build that has it, run `supabase/site-events.sql` in the app's
-Supabase project (SQL Editor → New query → Run). Running it again is
-harmless, and is needed whenever its list of events changes.
+Supabase project (SQL Editor → New query → Run), with `pg_cron` turned on
+first (Database → Extensions). Running it again is harmless, and is needed
+whenever its list of events, pages or sources changes.
 
-- If it prints "pg_cron is off", turn on `pg_cron` (Database → Extensions) and
-  run it again: the privacy policy promises that visits are deleted after 13
-  months, and that job is what deletes them.
+- It either all happens or none of it does. It stops with an error if
+  `pg_cron` is off (the privacy policy promises that visits are deleted after
+  13 months, and that job is what deletes them), or if a different
+  `site_events` table is already there.
+- Only astoryapp.com and www.astoryapp.com are counted: a local build, a
+  preview or a staging address sends nothing.
 - If the table is missing the site still works; it just counts nothing.
 - There is no analytics setting to fill in. `VITE_ANALYTICS_DOMAIN` and
   `VITE_ANALYTICS_SRC` are gone; delete them wherever they are set.
