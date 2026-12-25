@@ -155,7 +155,7 @@ export default function StickyStart() {
 
   if (!showsOn(pathname)) return null;
   return (
-    <Bar data-shown={shown} aria-hidden={!shown}>
+    <Bar data-sticky-start data-shown={shown} aria-hidden={!shown}>
       {DEMO_ON.has(bare(pathname)) ? (
         <PrimaryAnchor href="#book" tabIndex={shown ? 0 : -1}>
           Book a demo <ArrowIcon />

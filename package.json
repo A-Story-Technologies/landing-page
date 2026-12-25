@@ -19,9 +19,10 @@
     "logo": "node scripts/trace-logo.mjs",
     "social": "node scripts/social-cards.mjs",
     "test:contracts": "node qa/greenfield/lead-contracts.mjs",
+    "test:visits": "node qa/visits/visits.test.mjs",
     "test:routing": "node qa/routing/cloudfront.test.mjs",
     "verify:live": "node scripts/verify-live.mjs",
-    "check": "npm run lint && npm run test:contracts && npm run test:routing && npm run build && node qa/definitive/production-contracts.mjs"
+    "check": "npm run lint && npm run test:contracts && npm run test:visits && npm run test:routing && npm run build && node qa/definitive/production-contracts.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.2",

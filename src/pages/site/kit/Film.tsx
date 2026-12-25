@@ -355,7 +355,7 @@ export default function Film({
       /* Leave the native controls visible; no error copy. */
     });
     v.focus();
-    track("film_play", { src: next.src });
+    track("film_play", { file: next.src.slice(BASE.length + 1) });
   };
 
   const again = () => {

@@ -23,7 +23,8 @@ import RouteTransition from "./components/ui/RouteTransition";
 import RouteErrorBoundary from "./components/ui/RouteErrorBoundary";
 import Seo from "./components/ui/Seo";
 import StickyStart from "./pages/site/kit/StickyStart";
-import { initAnalytics } from "./lib/analytics";
+import { CookiePrompt } from "./components/ui/VisitorCookie";
+import { initAnalytics, pageViewed } from "./lib/analytics";
 
 /*
  * Only the home page ships in the initial bundle. Every other route is a
@@ -95,6 +96,12 @@ const PrivateHome = lazyRoute(
 /** The sticky header remains in normal document flow. */
 const Main = styled.main`
   padding-top: 0;
+  /* It takes focus from the cookie prompt and the skip link; a ring around
+     the whole page would say nothing. */
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
 `;
 
 /** Holds page height steady while a route chunk loads, so nothing jumps. */
@@ -117,8 +124,9 @@ function MarketingLayout() {
   useGroundRing(premium);
   return (
     <PremiumContext.Provider value={premium}>
+      <CookiePrompt />
       <Navbar />
-      <Main id="main" data-premium={premium ? "" : undefined}>
+      <Main id="main" tabIndex={-1} data-premium={premium ? "" : undefined}>
         <RouteTransition>
           <RouteErrorBoundary key={location.pathname}>
             <Suspense fallback={<RouteFallback />}>
@@ -164,6 +172,18 @@ const legacy = {
   /* The $1 reservations (and the $29 founding place, which lived on the same page) stopped on 2 November 2026; the founder asked on 3 November that the page come down. */
   "/reserve": "/pricing",
 };
+/* The spellings people type, the $29-only offer's old address, and the app's
+   legal links as older builds spell them. Kept out of `legacy` above: the
+   contracts count those seven. */
+const spellings = {
+  "/founding": "/pricing",
+  "/signup": "/sign-up",
+  "/signin": "/sign-in",
+  "/login": "/sign-in",
+  "/terms.html": "/terms",
+  "/privacy.html": "/privacy",
+};
+const moved = { ...legacy, ...spellings };
 /** /sign-in and /sign-up: the site's own form only on the way back to /reserve. */
 function AuthDoor({ form }: { form: "sign-in" | "sign-up" }) {
   const { search } = useLocation();
@@ -185,10 +205,23 @@ function Legacy({ to }: { to: string }) {
 }
 initAnalytics();
 
+/** Counts each page once: "/pricing/" (how S3 serves it) and "/pricing" (how
+    links spell it) are one page. An old address is on its way to another
+    page, so only the page it lands on counts. */
+function Visits() {
+  const { pathname } = useLocation();
+  const path = bare(pathname).toLowerCase();
+  useEffect(() => {
+    if (!(path in moved)) pageViewed(path);
+  }, [path]);
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
       <GlobalStyle />
+      <Visits />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -225,7 +258,7 @@ function App() {
           <Route path="/questions" element={<FAQ />} />
           <Route path="/guides" element={<Guides />} />
           <Route path="/guides/:slug" element={<Guide />} />
-          {Object.entries(legacy).map(([path, to]) => (
+          {Object.entries(moved).map(([path, to]) => (
             <Route key={path} path={path} element={<Legacy to={to} />} />
           ))}
           {/* Post-purchase. Stripe redirects here; noindex. */}
@@ -237,15 +270,6 @@ function App() {
           <Route path="/join" element={<AppDoor door="join" path="/join" />} />
           <Route path="/join/:code" element={<AppDoor door="join" path="/join" />} />
           <Route path="/c/:slug" element={<AppDoor door="contribute" path="/c" />} />
-          {/* The spellings people type, and the $29-only offer's old address.
-              Kept out of `legacy` above: the contracts count those seven. */}
-          <Route path="/founding" element={<Legacy to="/pricing" />} />
-          <Route path="/signup" element={<Legacy to="/sign-up" />} />
-          <Route path="/signin" element={<Legacy to="/sign-in" />} />
-          <Route path="/login" element={<Legacy to="/sign-in" />} />
-          {/* The app's legal links, as older builds spell them. */}
-          <Route path="/terms.html" element={<Legacy to="/terms" />} />
-          <Route path="/privacy.html" element={<Legacy to="/privacy" />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

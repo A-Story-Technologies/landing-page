@@ -1,4 +1,5 @@
 import Seo from "./ui/Seo";
+import { CookieSetting } from "./ui/VisitorCookie";
 import {
   LegalLayout,
   PlainSummary,
@@ -45,8 +46,9 @@ const sections = [
   { id: "s14", title: "If someone set this up for you" },
   { id: "s15", title: "What your family adds about you, and letters" },
   { id: "s16", title: "Email we send" },
-  { id: "s17", title: "Changes to this policy" },
-  { id: "s18", title: "Contact us" },
+  { id: "s17", title: "This website, and its one cookie" },
+  { id: "s18", title: "Changes to this policy" },
+  { id: "s19", title: "Contact us" },
 ];
 
 const Mail = () => (
@@ -78,7 +80,7 @@ const Privacy = () => {
             The most precious things a family owns. We treat them that way.
           </HeroSub>
           <LegalMeta>
-            Last updated: December 18, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 25, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
@@ -203,7 +205,7 @@ const Privacy = () => {
                       said, wrote or photographed. They go to our own database,
                       not to an advertising or analytics company. You can turn
                       them off in the app under Privacy ("Help improve A
-                      Story").
+                      Story"). What our website counts is in section 17.
                     </ListItem>
                     <ListItem>
                       <Bold>Crash reports.</Bold> When the app crashes, a
@@ -339,7 +341,8 @@ const Privacy = () => {
                   <List>
                     <ListItem>
                       <Bold>Supabase</Bold> stores accounts, the archive and
-                      its files, in the United States.
+                      its files, and our website’s visit counts, in the
+                      United States.
                     </ListItem>
                     <ListItem>
                       <Bold>OpenAI</Bold> transcribes and answers
@@ -474,9 +477,10 @@ const Privacy = () => {
                   </Paragraph>
                   <Paragraph>
                     We do not track you across other companies' apps or
-                    websites, so there is nothing for "Do Not Track" or Global
-                    Privacy Control signals to switch off; we honor them all
-                    the same.
+                    websites. If your browser sends a "Do Not Track" or Global
+                    Privacy Control signal, our website does not count your
+                    visit, sets no cookie and does not ask you about one
+                    (section 17).
                   </Paragraph>
                 </Section>
 
@@ -599,6 +603,53 @@ const Privacy = () => {
 
                 <Section id="s17">
                   <SectionNum>17</SectionNum>
+                  <SectionTitle>This website, and its one cookie</SectionTitle>
+                  <Paragraph>
+                    We count visits to astoryapp.com ourselves, in our own
+                    database, so we know which pages help. For each visit we
+                    record the pages opened and how long each was on screen;
+                    steps such as playing the film or sending a form, and the
+                    options picked on it, never what you typed; whether you
+                    came from a well-known site, such as Google or Facebook, or
+                    from an email; and whether the screen is the size of a phone, a
+                    tablet or a computer. These records hold no name, no email
+                    address, no IP address and no location, and we delete them
+                    after 13 months.
+                  </Paragraph>
+                  <Paragraph>
+                    We record nothing on the pages families share: a story, an
+                    invitation, a page for adding a memory, or a recording
+                    opened from a book.
+                  </Paragraph>
+                  <Paragraph>
+                    <Bold>If your browser asks sites not to track you</Bold>{" "}
+                    (a "Do Not Track" or Global Privacy Control signal), we do
+                    not count your visit. There is no cookie, and we do not
+                    ask about one.
+                  </Paragraph>
+                  <Paragraph>
+                    <Bold>The cookie.</Bold> We count your visit without a
+                    cookie unless you say yes to one. If you say yes, we keep one
+                    cookie in your browser, named as_visitor. It holds a random
+                    number, lasts 180 days, and is used only to tell a
+                    returning visitor from a new one. It is never used for
+                    advertising and never follows you to another site. Pages
+                    you opened before saying yes are not joined to it; we note
+                    only that a visit carried on after an answer, so that it
+                    is not counted twice. If you say no, we still count your visit, without a cookie, and
+                    your browser remembers only that you said no.
+                  </Paragraph>
+                  <Paragraph>
+                    You can change your mind here at any time. Removing the
+                    cookie deletes it from your browser, and nothing after
+                    that is joined to its number. What we had already recorded
+                    stays until its 13 months are up.
+                  </Paragraph>
+                  <CookieSetting />
+                </Section>
+
+                <Section id="s18">
+                  <SectionNum>18</SectionNum>
                   <SectionTitle>Changes to this policy</SectionTitle>
                   <Paragraph>
                     We may update this policy from time to time. When we do, we
@@ -610,8 +661,8 @@ const Privacy = () => {
                   </Paragraph>
                 </Section>
 
-                <Section id="s18">
-                  <SectionNum>18</SectionNum>
+                <Section id="s19">
+                  <SectionNum>19</SectionNum>
                   <SectionTitle>Contact us</SectionTitle>
                   <Paragraph>
                     If you have any questions about this policy or your
