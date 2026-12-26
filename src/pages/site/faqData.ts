@@ -33,7 +33,7 @@ export const groups = [
     items: [
       {
         q: "Who can see our stories?",
-        a: "Your archive is private by default. You decide who to invite and what to share. Public-story and contribution links are controlled by the family; contributions are reviewed before publication. See the Privacy policy for details.",
+        a: "Your archive is private by default. The storyteller decides who can see it and what is shared. Public-story and contribution links are controlled by the family; contributions are reviewed before publication. See the Privacy policy for details.",
       },
       {
         q: "Can relatives add a different version?",

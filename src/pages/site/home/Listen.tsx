@@ -377,11 +377,10 @@ export default function Listen({
 
   /*
    * The exchange, played in the order it happened, each time a call is
-   * chosen (2026-10-16): the photograph is set down, her words arrive, the
-   * highlighter runs over the words she let slip, and only after that pause
-   * - A Story has heard them - does the follow-up land, from her side of the
-   * table. The CSS keyframes this replaces landed both notes 420ms apart,
-   * which read as a page loading rather than someone listening.
+   * chosen (2026-10-16): the photograph is set down, her words arrive, then
+   * the follow-up, and the highlighter runs over the words she let slip. All
+   * three notes land within half a second since 26 Dec 2026: the reply came
+   * so late that people scrolled past an empty space.
    *
    * First time through it waits for the reader to reach the table; after a
    * choice it plays at once. Under reduced motion nothing runs and the stage
@@ -424,7 +423,9 @@ export default function Listen({
         opacity: 0,
         rotation: "-=2.5",
         duration: 1,
-      }).from(".note.answer", { y: 24, opacity: 0, duration: 0.9 }, 0.3);
+      })
+        .from(".note.answer", { y: 24, opacity: 0, duration: 0.9 }, 0.15)
+        .from(".note.follow", { y: 24, x: 12, opacity: 0, duration: 0.9 }, 0.45);
       if (split?.words.length) {
         tl.fromTo(
           split.words,
@@ -433,11 +434,6 @@ export default function Listen({
           ">-0.35",
         );
       }
-      tl.from(
-        ".note.follow",
-        { y: 24, x: 12, opacity: 0, duration: 0.9 },
-        "+=0.5",
-      );
     }, stage);
     return () => {
       ctx.revert();

@@ -27,7 +27,7 @@ export const WHO_HEARS =
  * even us.") is left for Daniel.
  */
 export const WHO_HEARS_SHORT =
-  "Only your family hears the recordings. Nobody at A Story listens unless you ask us to help, and the AI, from OpenAI, does not train on them.";
+  "Only your family hears the recordings. Nobody at A Story listens, unless you ask us to help or someone reports something. The AI is OpenAI’s, and it does not train on them.";
 
 /** The storyteller owns it (privacy.tsx:93-94), for the gift pages. */
 export const WHO_OWNS =

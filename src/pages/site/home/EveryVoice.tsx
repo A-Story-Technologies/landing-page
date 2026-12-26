@@ -386,7 +386,9 @@ export default function EveryVoice() {
     const tl = gsap.timeline({ paused: true, defaults: { ease: "house-move" } });
     notes.forEach((n, i) => {
       const at = 0.4 + i * 0.6;
-      tl.to(n, { x: delta(n, i, "x"), y: delta(n, i, "y"), scale: 0.4, autoAlpha: 0, rotate: 0, duration: 0.8 }, at)
+      tl.to(n, { x: delta(n, i, "x"), y: delta(n, i, "y"), scale: 0.4, rotate: 0, duration: 0.8 }, at)
+        // Gone before it can cross the words of the memory itself.
+        .to(n, { autoAlpha: 0, duration: 0.3, ease: "none" }, at + 0.05)
         .to(voices[i], { autoAlpha: 1, y: 0, duration: 0.45, ease: "house-out" }, at + 0.6);
     });
     tl.to(review, { autoAlpha: 1, y: 0, duration: 0.45, ease: "house-out" }, 0.4 + notes.length * 0.6 + 0.4);

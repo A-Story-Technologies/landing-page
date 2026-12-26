@@ -180,6 +180,10 @@ const Answers = styled(Chapter)`
     padding: ${space.xs} 0;
     margin-bottom: clamp(${space.xl}, 4vw, ${space.xxxl});
     background: ${color.ivory};
+    /* The bar reaches the header above and clears the words below it. */
+    box-shadow:
+      0 -${space.lg} 0 ${color.ivory},
+      0 ${space.xs} 0 ${color.ivory};
   }
   /* The chips: a scroller (spec §3.9). Each chip takes its own width, and
      the row only scrolls when it is wider than the window. On a wide screen

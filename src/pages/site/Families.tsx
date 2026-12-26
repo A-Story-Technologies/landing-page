@@ -745,7 +745,7 @@ export default function Families() {
               alt="A grandmother unwrapping an A Story book beside her granddaughter"
               sizes="(max-width: 860px) 92vw, 52vw"
               tilt={-1.4}
-              caption="Her birthday, and the first question"
+              caption="Her birthday. The book is a PDF today"
               priority
             />
           }

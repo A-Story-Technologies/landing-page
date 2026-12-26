@@ -548,7 +548,7 @@ export default function GetTheApp() {
                     <legend>
                       {gift
                         ? "Does the person you’re giving it to have an iPhone?"
-                        : "Does the person you’ll call have an iPhone?"}
+                        : "Does the person A Story will call have an iPhone?"}
                     </legend>
                     <div className="chips">
                       {ANSWERS.map(([value, label]) => (

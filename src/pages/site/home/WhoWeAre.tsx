@@ -6,6 +6,7 @@
 import styled from "styled-components";
 import { ArrowIcon } from "../kit/kit";
 import { Frame, Statement, TextLink } from "../kit/kit.styles";
+import { WHO_HEARS_SHORT } from "../../../lib/hears";
 import { color, font, media } from "../../../styles/theme";
 
 const PEOPLE = [
@@ -65,6 +66,12 @@ const Scene = styled.section`
     font-weight: 600;
     color: ${color.primary};
   }
+  .hears {
+    margin-top: 28px;
+    max-width: 62ch;
+    font: 400 18px/1.5 ${font.text};
+    color: ${color.body};
+  }
   ${media.md} {
     padding: 56px 0;
     .people {
@@ -112,6 +119,9 @@ export default function WhoWeAre() {
         <TextLink to="/our-story">
           Read our story <ArrowIcon />
         </TextLink>
+        <p className="hears">
+          {WHO_HEARS_SHORT} <TextLink to="/privacy#legal-short">Privacy, in short</TextLink>
+        </p>
       </Frame>
     </Scene>
   );

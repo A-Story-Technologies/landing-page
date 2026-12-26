@@ -48,14 +48,32 @@ A stranger knows in ten seconds what A Story is, sees the real app, and can ask 
 ## Tasks
 
 - [x] 1. Wrong facts (problems 4, 7, 14), with the legal text from `policy-dec-25`.
-- [ ] 2. December app screens into `public/app-dec/`, with their source written down.
-- [ ] 3. Home: first screen, one call shown in three real screens, the everyday, the family, the book, the founders, where A Story is today.
-- [ ] 4. How it works: six steps on December screens, one sample call, no old film.
-- [ ] 5. One switch, `APP_IN_STORE`, that turns “Ask for an invite” into “Get the iPhone app” on release day.
-- [ ] 6. Invite page, Free page, Families, Questions and organization pages follow the same facts.
-- [ ] 7. Share cards in the site’s own type.
+- [x] 2. December app screens into `public/app-dec/`, with their source written down.
+- [x] 3. Home: first screen, one call shown in three real screens, the everyday, the family, the book, the founders, where A Story is today.
+- [x] 4. How it works: six steps on December screens, one sample call, no old film.
+- [x] 5. One switch, `APP_IN_STORE`, that turns “Ask for an invite” into “Get the iPhone app” on release day.
+- [x] 6. Invite page, Free page, Families, Questions and organization pages follow the same facts.
+- [x] 7. Share cards in the site’s own type.
 - [ ] 8. Speed: the linen no longer holds up the first view.
-- [ ] 9. Checks, fresh reviewer, fixes, side-by-side page.
+- [x] 9. Checks, fresh reviewer, fixes, side-by-side page.
+
+## Result, 26 December 2026 (local only)
+
+| # | Pass or fail | Result |
+|---|---|---|
+| 1 | First screen says what, shows the app, free, by invite, one button | Pass |
+| 2 | Home at most 7 laptop and 9 phone screens | **Miss: 7.9 laptop** (was 8.9), 9.1 phone (was 10.7) |
+| 3 | How it works at most 9 phone screens | Pass: 7.4 (was 14.5) |
+| 4, 5 | No November screen, old film or old claim in any built page | Pass (text search of `dist`) |
+| 6, 7, 8 | Photographs labelled, founders shown, film place reserved | Pass (`FILM_READY` in `src/lib/film.ts`) |
+| 9 | `npm run check`, no sideways scroll, axe | Pass; axe clean on 40 of 40 page views (`qa/site-better/axe-all.mjs`) |
+| 10 | Fresh reviewer, home at 8 or more from all three | **Miss.** First review: buyer 8, YC partner 7, careful visitor 7. Second reviewer, after the fixes: 8, 7.5, 7; their findings were then fixed and not scored again. The partner’s point: no real family shown yet |
+
+Task 8 is half done. On a slow phone the words are readable at about 2.5 s, but the browser still counts the linen as the largest item at 6.2 s on the invite page and 7.8 s on Our story.
+
+A fault found on the way: on a slow phone the home words vanished after about 8 s and replayed their entrance. They now stay still (`alreadyRead` in `src/lib/scrollMotion.ts`).
+
+Old test that no longer fits: `qa/tester-1107/steps.mjs` looks for sections this plan removed. `promises.mjs` still passes.
 
 ## Not in this plan
 

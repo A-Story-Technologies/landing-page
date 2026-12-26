@@ -1156,9 +1156,9 @@ header.top .books{display:flex;flex-direction:column;gap:8px;width:auto;max-widt
 /* The way to start: one wide row on the book's paper. */
 .reserve{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:24px clamp(28px,3vw,64px);padding:clamp(26px,2.4vw,40px) clamp(28px,3vw,56px)}
 .reserve .rv-copy{flex:1 1 0;min-width:240px}
-.reserve .prices{flex:2.2 1 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,2vw,40px)}
-.reserve .prices li,.reserve .prices li:last-child{border:0;border-left:1px solid rgba(74,51,39,.16);padding:4px 0 4px clamp(16px,1.6vw,28px);flex-direction:column;align-items:flex-start;gap:6px}
-.reserve .prices li b{order:-1;font-size:clamp(22px,1.6vw,30px)}
+.reserve .prices{flex:1.4 1 0;display:grid;grid-template-columns:minmax(0,1fr)}
+.reserve .prices li,.reserve .prices li:last-child{border:0;border-left:1px solid rgba(74,51,39,.16);padding:4px 0 4px clamp(16px,1.6vw,28px)}
+.reserve .prices li b{font-size:clamp(22px,1.6vw,30px)}
 .reserve .cta{align-self:center;flex:none;min-height:48px}
 /* The page turn on the house movement curve, 0.6s (it was 0.9s). */
 .book{transition:transform 600ms cubic-bezier(.77,0,.175,1)}
