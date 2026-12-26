@@ -6,10 +6,12 @@
  * Every word is the privacy summary's (components/privacy.tsx:97-98, the
  * point "Only your family sees it. Not even us."). Nothing is added to it,
  * and the clause about reports is kept, so the line never promises more
- * than the policy does.
+ * than the policy does. The AI company is named here too (policy section 5),
+ * so nobody meets it first in the small print (26 Dec 2026).
  */
 export const WHO_HEARS =
-  "Only your family hears the recordings. Nobody at A Story reads, listens to or looks at your memories, unless you ask us to help or someone reports something.";
+  "Only your family hears the recordings. Nobody at A Story reads, listens to or looks at your memories, unless you ask us to help or someone reports something. " +
+  "The AI that asks and writes it down is OpenAI’s. It does not train on what is said, and may keep it for up to 30 days to watch for abuse.";
 
 /**
  * The same point, short, for a hero note on a phone, where the full
@@ -25,8 +27,8 @@ export const WHO_HEARS =
  * even us.") is left for Daniel.
  */
 export const WHO_HEARS_SHORT =
-  "Only your family hears the recordings. Nobody at A Story listens unless you ask us to help.";
+  "Only your family hears the recordings. Nobody at A Story listens unless you ask us to help, and the AI, from OpenAI, does not train on them.";
 
 /** The storyteller owns it (privacy.tsx:93-94), for the gift pages. */
 export const WHO_OWNS =
-  "The storyteller owns it, not the person who paid for the gift.";
+  "The storyteller owns it, not the person who set it up.";

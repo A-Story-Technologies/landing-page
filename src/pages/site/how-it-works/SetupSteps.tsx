@@ -24,7 +24,7 @@ const STEPS: { screen: AppScreenName; line: string; detail: string }[] = [
   {
     screen: "talk",
     line: "They talk.",
-    detail: "One question at a time, out loud. A Story follows what they say, and lets go when they say no.",
+    detail: "Out loud, one question at a time, five minutes a day. The family can talk too: here Jamie is asked about Rose.",
   },
   {
     screen: "memory",

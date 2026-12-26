@@ -57,7 +57,7 @@ export default function Home() {
         }
         line={
           <>
-            {AVAILABLE_LINE} The family reads and adds in any browser.{" "}
+            Five minutes a day, at the hour you choose. {AVAILABLE_LINE}{" "}
             <Link to="/questions">Questions &amp; answers</Link>
             <br />
             Running a program or a care community?{" "}

@@ -770,10 +770,10 @@ export default function Care() {
           object={
             <Call>
               <div className="device">
-                <AppScreen name="talk" sizes="320px" priority />
+                <AppScreen name="call" sizes="320px" priority />
               </div>
               <figcaption>
-                A call in the A Story app: it asks, then listens.
+                A Story calling, with a question from a grandchild.
               </figcaption>
             </Call>
           }

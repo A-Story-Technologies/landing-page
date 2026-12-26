@@ -99,7 +99,7 @@ const Everyday = styled.section`
     align-items: start;
   }
   .moments li:nth-child(2) {
-    margin-top: calc(clamp(24px, 5vw, 120px) * var(--sy));
+    margin-top: calc(clamp(20px, 2.4vw, 48px) * var(--sy));
   }
   .polaroid {
     margin: 0 0 clamp(26px, 2.6vw, 40px);

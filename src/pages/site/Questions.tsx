@@ -83,29 +83,6 @@ const Opening = styled(Chapter)`
   .lead {
     margin-top: ${space.lg};
   }
-  /* Round 3 fix 2 (item 15): one quiet row of jump links, one per group,
-     each a 44px target, 8px apart. */
-  .jump {
-    margin-top: ${space.lg};
-  }
-  .jump ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px ${space.lg};
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .jump a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font: 600 ${type.ui} / 1.3 ${font.ui};
-    color: var(--ink, ${color.primary});
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-  }
   /* A real person to write to: Daniel, on a leaf of the book's paper (jury 1
      #20: his round portrait, not a blurred thumbnail). Flat on the paper. */
   .concierge {
@@ -472,23 +449,6 @@ export default function Questions() {
               What people ask before the first conversation - about calls,
               privacy, the family and the book.
             </Lead>
-            <nav className="jump" aria-label="Jump to a group of answers">
-              <ul>
-                {groups.map((g) => (
-                  <li key={g.title}>
-                    <a
-                      href={`#${anchor(g.title)}`}
-                      onClick={() => {
-                        setTopic(null);
-                        setSearch("");
-                      }}
-                    >
-                      {g.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
           <aside className="concierge" data-rise aria-label="Talk to a person">
             <img

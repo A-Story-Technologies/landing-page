@@ -454,7 +454,7 @@ export default function FamilyBook() {
       <Frame>
         <SplitHead>
           <Statement id="book-title" $size="lg">
-            And then you can <em>hold it.</em>
+            And then it is <em>a book.</em>
           </Statement>
           <p className="lead">
             One spread from a sample family’s book: what Ruth told on a call, and

@@ -143,6 +143,9 @@ export const TABS: Tab[] = [
   tab("/organizations", ORG_TAB_LABEL, ["/care-communities"]),
 ];
 
+/** Quieter rows under the tabs, in the phone drawer only. */
+export const DRAWER_MORE: Tab[] = [tab("/for-families"), tab("/questions"), tab("/our-story")];
+
 /** The footer's four columns: 19 page links, no repeats ("Get the iPhone app" added by the phone-first plan, 2026-11-04; spec §1.3; "Privacy,
     in short" added in panel round 2, CHIEF-LOG B1.3; "Asked to tell your
     story?" above "Your own story" in round 3 fix 2, item 8, Harold). */

@@ -151,8 +151,8 @@ export const SPREADS = [
     date: "June 1952",
     tags: ["Home", "Early days"],
     title: "The porch on Elm Street",
-    photo: "01",
-    alt: "Two people on the porch steps of a new home, 1952",
+    photo: "18",
+    alt: "A woman sitting and a man standing on a front porch, in black and white",
     caption: "Walt & Ruth, Elm Street",
     words:
       "We had one chair and a crate, so we sat on the steps. Every evening that first summer, till the streetlights came on. The neighbors thought we couldn’t afford furniture. We couldn’t.",

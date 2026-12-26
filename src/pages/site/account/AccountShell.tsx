@@ -429,7 +429,7 @@ export default function AccountShell({
           </ol>
         )}
         <p className="motto" data-rise>
-          Not a memoir to finish - <i>A Story</i> to keep, and to carry on.
+          <i>A Story</i> to keep, and to carry on.
         </p>
       </div>
 

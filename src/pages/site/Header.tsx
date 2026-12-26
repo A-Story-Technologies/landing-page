@@ -4,7 +4,8 @@ import { Wordmark } from "./shared";
 import { ArrowIcon } from "./kit/kit";
 import { HeaderShell } from "./chrome.styles";
 import { START_HREF, START_LABEL } from "../../lib/app";
-import { SIGN_IN, TABS, bare, isOrgPage, type Tab } from "../../lib/nav";
+import { SIGN_IN, DRAWER_MORE,
+  TABS, bare, isOrgPage, type Tab } from "../../lib/nav";
 
 /*
  * The bar (phone-first plan, 2026-11-04, Daniel: "utilize our tabs (really)
@@ -171,6 +172,11 @@ export default function Header() {
                 pathname={location.pathname}
                 onClick={close}
               />
+            ))}
+          </div>
+          <div className="gf-nav-more">
+            {DRAWER_MORE.map((t) => (
+              <TabLink key={t.path} t={t} pathname={location.pathname} onClick={close} />
             ))}
           </div>
           {/* The door for people who already have an account, beside the one action. */}

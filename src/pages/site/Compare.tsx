@@ -182,6 +182,10 @@ export default function Compare() {
             From each company’s public pages, {AS_OF}. Features change; we
             update this as they do.
           </p>
+          <p className="note">
+            What A Story does not do yet: ring a phone that is not an iPhone,
+            or sell a printed book.
+          </p>
           <Actions>
             <PrimaryAnchor href={START_HREF}>
               {START_LABEL} <ArrowIcon />

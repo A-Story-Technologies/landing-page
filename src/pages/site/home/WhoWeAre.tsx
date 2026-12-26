@@ -29,7 +29,7 @@ const Scene = styled.section`
   --ink: ${color.primary};
   --mark: ${color.accentText};
   background: ${color.ivory};
-  padding: clamp(64px, 7vw, 120px) 0;
+  padding: clamp(64px, 5.4vw, 96px) 0;
   .people {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

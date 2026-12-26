@@ -1170,7 +1170,7 @@ html.fonts-wait #stageHost,html.fonts-wait .notes,html.fonts-wait .buy{visibilit
 #stageHost,.notes,.buy{transition:opacity 240ms var(--house-out)}
 html.fonts-wait #stageHost,html.fonts-wait .notes,html.fonts-wait .buy{opacity:0}
 .gf-footer{margin-top:0}
-@media (max-width:1500px){
+@media (max-width:1279px){
   .wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"intro swatches" "books books" "bench bench" "notes notes" "buy buy";grid-template-rows:auto;gap:0 32px}
   .bench{grid-row:auto;margin-top:clamp(20px,2vw,28px)}
   .rail .swatches{align-self:end;align-items:flex-end;margin-top:0}
@@ -1222,7 +1222,7 @@ html.fonts-wait #stageHost,html.fonts-wait .notes,html.fonts-wait .buy{opacity:0
 .reserve .cta:focus-visible{outline:2px solid #9E4420;outline-offset:3px;box-shadow:0 0 0 3px #FFFDF8}
 @media (max-width:760px){.reserve .cta{align-self:stretch;width:100%}}
 
-@media (min-width:1501px){
+@media (min-width:1280px){
   .rail .intro,.rail header.top,.rail .swatches,.rail .notes{transform:translateX(var(--rail-shift,0px));transition:transform 600ms cubic-bezier(.77,0,.175,1)}
   .wrap.rail-still .rail .intro,.wrap.rail-still .rail header.top,.wrap.rail-still .rail .swatches,.wrap.rail-still .rail .notes{transition:none}
 }
@@ -1310,7 +1310,7 @@ html.fonts-wait #stageHost,html.fonts-wait .notes,html.fonts-wait .buy{opacity:0
     <div class="reserve">
       <div class="rv-copy"><b>Start your family’s book.</b><span>The calls ring in the A Story app on iPhone. A Story is free in this version, and the family joins free.</span></div>
       <ul class="prices">
-        <li><span>The book<small>The whole book and its cover, emailed to you as a PDF</small></span><b>Free</b></li>
+        <li><span>The book<small>The whole book and its cover, emailed to you as a PDF. Printed copies are not on sale yet.</small></span><b>Free</b></li>
       </ul>
       <a class="cta" href="/get-the-app">Ask for an invite <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
@@ -1727,7 +1727,7 @@ function compileBook(D, forceToc){
     `${pron === 'he' ? 'His' : 'Her'} words as ${pron} said them; the family’s under their own names.`,
     `This book is private to ${tw(D.family)}.`,
     `A sample book. ${tw(name)} and ${poss} family are fictional.`,
-    `Shaped, designed and printed by A Story.`,
+    `Shaped and designed by A Story.`,
     [col.archiveId ? `Archive ${tw(col.archiveId)}` : '', col.edition ? tw(col.edition) : ''].filter(Boolean).join(' · ') + '.',
   ].filter(l => l && l !== '.');
   const colophonFace = {cls:"", t:"Colophon", html:`${grain}<div class="pg colophon"><div class="body">${colLines.map(l=>`<p>${l}</p>`).join('')}</div></div>${folio(2)}`,
@@ -1833,7 +1833,7 @@ function compileBook(D, forceToc){
   <ol class="toc compact${per > 11 ? ' tight' : ''}">${toc.slice(i*per,(i+1)*per).map(tocLi).join('')}</ol></div>${folio(5+i)}`, note:["Contents", "Each chapter, its years, and its page."]});
   if(!forceToc && contentsFaces.some(f => !fits('', f.html))) return compileBook(D, tocFaces + 1);
 
-  const front = {cls:"cover nogutter", t:"Front cover", html:cov.html(D.cover||{}), note:["Front cover", `${D.full}’s book, as the family would hold it.`]};
+  const front = {cls:"cover nogutter", t:"Front cover", html:cov.html(D.cover||{}), note:["Front cover", `${D.full}’s book.`]};
   const faces = [front, {...endpaper, note:["Endpapers","The A Story mark, in the cover colour."]}, {...endpaper}, {...flyleaf, note:["",""]},
     titleFace, colophonFace, dedFace, epiFace, ...contentsFaces, ...body,
     {...endpaper, note:["Endpapers","The book closes the way it opened."]}, {...endpaper},
@@ -1883,15 +1883,18 @@ function readBlocks(root){
   walk(root); return out;
 }
 function readPage(){
-  const list = mode==='single' ? [face] : cur===0 ? [0] : cur===N ? [FACES.length-1] : [2*cur-1, 2*cur];
+  let list = mode==='single' ? [face] : cur===0 ? [0] : cur===N ? [FACES.length-1] : [2*cur-1, 2*cur];
   const d = document.createElement('div');
   d.style.cssText = 'position:absolute;left:-9999px;top:0;width:380px';
   document.body.appendChild(d);
-  const pages = list.map(i => {
+  const read = i => {
     const f = document.createElement('div'); f.innerHTML = FACES[i].html;
     f.querySelectorAll('.qrbtn,svg,img,.folio,.paper-grain,.linen,.bevel').forEach(e=>e.remove());
     d.appendChild(f); return readBlocks(f);
-  });
+  };
+  let pages = list.map(read);
+  /* An endpaper has no words: read the next page that does. */
+  for(let i=list[list.length-1]+1; !pages.some(b=>b.length) && i<FACES.length; i++){ const b = read(i); if(b.length){ list = [i]; pages = [b]; } }
   d.remove();
   /* The pages' top heading level becomes h3, under the sheet's h2, with no level skipped. */
   const lv = pages.flat().filter(b => b[0]==='h').map(b => b[2]), shift = lv.length ? 3 - Math.min(...lv) : 0;
@@ -1971,7 +1974,7 @@ function buildSingle(){
   });
   renderSingle(0);
 }
-/* From 1501px the families and colours sit beside the book. A closed book
+/* From 1280px the families and colours sit beside the book. A closed book
    shows one cover in the middle of the space an open spread needs, which left
    a gap of about 480px between the cover and the panel at 2560 (jury 1 #6).
    While the book is closed the panel moves in beside the cover, and it moves

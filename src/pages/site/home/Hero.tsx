@@ -175,7 +175,8 @@ export default function Hero() {
       ease: "none",
       scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
     });
-    if (alreadyRead()) return;
+    /* On a phone the words stand still from the first frame. */
+    if (alreadyRead() || matchMedia("(max-width: 860px)").matches) return;
     const title = root.querySelector("h1")!;
     gsap.from(".hero-call", { opacity: 0, duration: 1.1, ease: "house-out", delay: 0.15 });
     gsap.fromTo(photo, { scale: 1.12 }, { scale: 1, duration: 2.4, ease: "house-out" });

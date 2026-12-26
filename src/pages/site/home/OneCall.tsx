@@ -11,7 +11,7 @@ import { Frame, Statement } from "../kit/kit.styles";
 import { color, font, media } from "../../../styles/theme";
 
 const LINES: { screen: AppScreenName; title: string; text: string }[] = [
-  { screen: "talk", title: "They talk.", text: "A Story asks one question, listens, and follows what they just said. Nothing to type." },
+  { screen: "talk", title: "They talk.", text: "Five minutes a day, at the hour you choose. The family can talk too: here Jamie is asked about Rose." },
   { screen: "memory", title: "It becomes a memory.", text: "Their voice, the words written down and the photograph, kept together." },
   { screen: "family", title: "The family adds their side.", text: "Siblings, cousins and grandchildren join free, each under their own name." },
   { screen: "book", title: "It becomes a book.", text: "Read it in the app, or have the whole book emailed to you as a free PDF." },
@@ -21,7 +21,7 @@ const Scene = styled.section`
   --ink: ${color.primary};
   --mark: ${color.accentText};
   background: ${color.ivory};
-  padding: clamp(64px, 7vw, 120px) 0;
+  padding: clamp(64px, 5.4vw, 96px) 0;
   .grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);

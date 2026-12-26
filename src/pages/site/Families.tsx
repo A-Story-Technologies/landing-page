@@ -317,7 +317,7 @@ const GIFT_STEPS = [
 ];
 /* App Store build, December 2026: no purchases (phone-app
    docs/APP-STORE-TEXT.md, "FREE" and "THE FAMILY ADDS THEIR SIDE"). */
-const GIFT_ONCE = "There is nothing to buy. Siblings, cousins and grandchildren join free.";
+const GIFT_ONCE = "There is nothing to buy. The book comes as a PDF; printed copies are not on sale yet.";
 /** Questions.tsx:431, word for word. */
 const DANIEL = "Daniel answers every email himself.";
 

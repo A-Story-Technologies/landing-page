@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>astoryapp.com, today and proposed</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=EB+Garamond:wght@400;500&display=swap");
+*{box-sizing:border-box;margin:0}body{background:#F3EBDD;color:#3a2a20;font:400 19px/1.5 "EB Garamond",Georgia,serif;padding:36px 40px 0;height:100vh;display:flex;flex-direction:column}
+h1{font:600 44px/1.05 "Cormorant Garamond",Georgia,serif}
+.bar{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:14px 0 18px}
+button{font:inherit;color:#6B5446;background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;min-height:44px;cursor:pointer}button[aria-pressed=true]{color:#8a3d17;border-color:#8a3d17}
+.gap{flex:1}.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+body.phone .cols{grid-template-columns:390px 390px;justify-content:center;gap:90px}
+section{min-height:0;display:flex;flex-direction:column}h2{font:500 21px/1.3 "EB Garamond",serif;display:flex;justify-content:space-between;padding-bottom:10px}a{color:#8a3d17;text-underline-offset:4px;font-size:18px}
+.view{flex:1;min-height:0;overflow-y:auto;box-shadow:0 10px 40px #3a2a2030}.view img{display:block;width:100%}
+@media(max-width:800px){body{padding:20px 14px 0}h1{font-size:32px}.cols,body.phone .cols{grid-template-columns:1fr 1fr;gap:10px}a{font-size:16px}}
+</style>
+<h1>The website today, and the one proposed</h1>
+<div class="bar" id="pages"></div>
+<div class="cols">
+<section><h2><span id="oldl"></span><a id="olda" target="_blank" rel="noopener">Open astoryapp.com</a></h2><div class="view" tabindex="0" aria-label="Today"><img id="old" alt="The page today"></div></section>
+<section><h2><span id="newl"></span><a id="newa" target="_blank" rel="noopener">Open the new page</a></h2><div class="view" tabindex="0" aria-label="Proposed"><img id="new" alt="The proposed page"></div></section>
+</div>
+<script>
+const P=[["home","Home","/"],["how-it-works","How it works","/how-it-works/"],["get-the-app","Invite","/get-the-app/"],["pricing","Pricing","/pricing/"]],S=[["laptop","Laptop"],["phone","Phone"]];
+let p=0,s=0;const $=i=>document.getElementById(i),V=[...document.querySelectorAll(".view")],bar=$("pages");
+const mk=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{f();draw()};bar.append(b);return b};
+const pb=P.map((x,i)=>mk(x[1],()=>p=i));bar.append(Object.assign(document.createElement("span"),{className:"gap"}));const sb=S.map((x,i)=>mk(x[1],()=>s=i));
+const len=(img,el)=>img.onload=()=>el.textContent=el.dataset.t+", "+(img.naturalHeight/(s?844:900)).toFixed(1)+" screens long";
+function draw(){pb.forEach((b,i)=>b.setAttribute("aria-pressed",i==p));sb.forEach((b,i)=>b.setAttribute("aria-pressed",i==s));document.body.classList.toggle("phone",s==1);
+$("oldl").dataset.t="Today";$("newl").dataset.t="Proposed";len($("old"),$("oldl"));len($("new"),$("newl"));
+const f=P[p][0]+"-"+S[s][0];$("old").src="img/old-"+f+".jpg";$("new").src="img/new-"+f+".jpg";$("olda").href="https://astoryapp.com"+P[p][2];$("newa").href="http://127.0.0.1:4290"+P[p][2];V.forEach(v=>v.scrollTop=0)}
+draw();
+/* Each side scrolls by itself: the pages are not the same length. */
+</script></html>

@@ -46,7 +46,7 @@ const Scene = styled.section`
   --mark: ${color.accentText};
   --label: ${color.accentText};
   background: ${color.ivory};
-  padding: clamp(64px, 7vw, 120px) 0;
+  padding: clamp(64px, 5.4vw, 96px) 0;
   overflow: hidden;
 
   .lead {

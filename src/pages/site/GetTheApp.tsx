@@ -608,10 +608,10 @@ export default function GetTheApp() {
 
           <figure className="shot">
             <div className="device">
-              <AppScreen name="talk" sizes="320px" priority />
+              <AppScreen name="call" sizes="320px" priority />
             </div>
             <figcaption>
-              A call in the A Story app: it asks, then listens.
+              A Story calling, with a question from a grandchild.
             </figcaption>
           </figure>
         </Frame>
