@@ -183,8 +183,6 @@ const SCATTER: [number, number, number, number, number][] = [
   [44, 3, 10, -3, 1.4],
   [14, 76, 11, -8, 0.9],
   [85, 72, 11, 8, 1.2],
-  [56, 36, 9, 10, 1.5],
-  [30, 38, 8, -9, 1.6],
 ];
 
 function EverydayRoom() {
@@ -227,7 +225,7 @@ function EverydayRoom() {
   return (
     <Everyday ref={ref} id="why-a-story" aria-labelledby="everyday-title">
       <div className="collage">
-        {EVERYDAY.map((id, i) => {
+        {EVERYDAY.slice(0, SCATTER.length).map((id, i) => {
           const [left, top, w, tilt, speed] = SCATTER[i];
           const dim = mission[id];
           return (
