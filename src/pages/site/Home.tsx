@@ -6,6 +6,7 @@ import { Invitation } from "./kit/kit";
 import { ORG_TAB_LABEL } from "../../lib/nav";
 import CodeFromFamily from "./home/CodeFromFamily";
 import Hero from "./home/Hero";
+import { HeroBecomes, HeroSpread } from "./home/HeroOptions";
 import OneCall from "./home/OneCall";
 import WhatGetsLost from "./home/WhatGetsLost";
 import WhoWeAre from "./home/WhoWeAre";
@@ -14,6 +15,14 @@ import { FILM_READY } from "../../lib/film";
 import { AVAILABLE_LINE } from "../../lib/app";
 import EveryVoice from "./home/EveryVoice";
 import FamilyBook from "./home/FamilyBook";
+
+/* Which first screen this build shows (HeroOptions.tsx); unset means Hero. */
+const First =
+  import.meta.env.VITE_FIRST === "spread"
+    ? HeroSpread
+    : import.meta.env.VITE_FIRST === "becomes"
+      ? HeroBecomes
+      : Hero;
 
 /**
  * Home, 26 December 2026 (docs/plans/2026-12-26-site-better.md). Each idea once:
@@ -42,7 +51,7 @@ export default function Home() {
       {/* Only when the address carries a family code (?ref=): the code,
           large, and the three steps to use it. */}
       <CodeFromFamily />
-      <Hero />
+      <First />
       <OneCall />
       {FILM_READY && <Film />}
       <WhatGetsLost />
