@@ -550,11 +550,9 @@ const WAYS = [
     t: "Bring in what’s written.",
     d: "A Word or text file becomes one memory per chapter. A Story reads it first, so it never asks again what’s there.",
   },
-  {
-    k: "Together",
-    t: "Call the family together.",
-    d: "Up to four phones on one call in the app. Everyone talks, and A Story keeps what’s said.",
-  },
+  /* "Call the family together" (four phones on one call) left on 26 Dec 2026:
+     the app ships with it off (phone-app src/lib/serverFeatures.js,
+     familyCall: false). It can come back when that flag turns on. */
 ];
 
 /* Under the heading, one line from docs/mission.md "Phrases worth keeping",
@@ -571,7 +569,7 @@ const Ways = styled(Chapter)`
     margin-top: calc(${space.xxl} * var(--sy));
   }
   /* A Scroller on a phone (spec §3.9: one row, the next way peeking). From
-     641px the same list is a grid of four, then of two. */
+     641px the same list is a grid of three. */
   @media (min-width: 641px) {
     .scroller {
       margin-inline: 0;
@@ -580,21 +578,10 @@ const Ways = styled(Chapter)`
     }
     .scroller .scroller-track {
       grid-auto-flow: row;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: ${space.xxl};
       width: auto;
       padding-inline: 0;
-    }
-  }
-  @media (min-width: 641px) and (max-width: 1024px) {
-    .scroller .scroller-track {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  /* Spec §4A cut: three ways in at 390 (the fourth only from 641px). */
-  @media (max-width: 640px) {
-    .scroller li:nth-child(n + 4) {
-      display: none;
     }
   }
   li {

@@ -450,7 +450,7 @@ export default function Questions() {
       <Seo
         title="A Story questions & answers"
         path="/questions"
-        description="Plain answers about conversations, privacy, family participation, plans and books."
+        description="Plain answers about conversations, privacy, family participation, cost and books."
         image="/og/questions.jpg"
         schema={[
           organizationSchema(),

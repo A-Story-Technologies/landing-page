@@ -54,7 +54,7 @@ export const groups = [
     items: [
       {
         q: "What is A Story?",
-        a: "A Story helps families build a living archive through conversation. Guided calls become memory cards to read and full transcripts. Photographs and family contributions add context, and you can turn part of the archive into a hardcover book.",
+        a: "A Story helps families build a living archive through conversation. Guided calls become memory cards to read and full transcripts. Photographs and family contributions add context, and you can turn the archive into a book, to read in the app or keep as a free PDF.",
       },
       {
         q: "Who asks the questions?",
@@ -126,8 +126,8 @@ export const groups = [
         a: `${WHO_HEARS} ${WHO_OWNS} They decide who can see, hear or download anything.`,
       },
       {
-        q: "What happens if I cancel?",
-        a: "Your account returns to Free. Your recordings, transcripts, and photographs remain yours, your archive stays open, and invited family members retain access. Paid guided calls stop; you can keep writing and export your archive.",
+        q: "What if I stop using A Story?",
+        a: "Nothing is taken away. Your recordings, transcripts and photographs remain yours, your archive stays open, and the family you invited can still read it. There is no plan to cancel in this version.",
       },
       {
         q: "Can I take the archive with me?",

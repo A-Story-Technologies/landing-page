@@ -199,7 +199,7 @@ const REASONS: ReasonCard[] = [
     /* Round 3 (B2, Tuan): one rule for code and link. The six-letter code
        and the link that carries it are the same door (index.html:80-81,
        lib/app.ts:17: /join/CODE and ?ref=CODE both open the family tree). */
-    text: "Invite the family at no extra cost. Your six-letter code, or the link that carries it, brings anyone into the family tree, and up to four iPhones can share one call in the app. Each version is kept in the teller’s name, and nobody’s replaces anybody else’s.",
+    text: "Invite the family at no extra cost. Your six-letter code, or the link that carries it, brings anyone into the family tree. Each version is kept in the teller’s name, and nobody’s replaces anybody else’s.",
     action: (
       <TextLink to="/how-it-works">See what the family adds</TextLink>
     ),
