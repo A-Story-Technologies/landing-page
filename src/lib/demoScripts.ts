@@ -200,7 +200,7 @@ const faith: Scenario = {
             depth: 2,
             method: 'It follows the aside',
             stay: 'She answered the question in her first sentence and then added eight words to the end of it. A question list takes the answer and moves on. The eight words are the thing she actually put in front of me.',
-            text: 'Rosa - you slipped something in at the end there. The winter she wouldn’t look at Father Dolan. I’d much rather stay with that than move on. What happened that winter?',
+            text: 'Rosa, you slipped something in at the end there. The winter she wouldn’t look at Father Dolan. I’d much rather stay with that than move on. What happened that winter?',
             delay: 2700,
         },
         {
@@ -307,7 +307,7 @@ const faith: Scenario = {
         {
             who: 'A Story',
             at: '02:14',
-            text: 'Rosa - you slipped something in at the end there. The winter she wouldn’t look at Father Dolan. I’d much rather stay with that than move on. What happened that winter?',
+            text: 'Rosa, you slipped something in at the end there. The winter she wouldn’t look at Father Dolan. I’d much rather stay with that than move on. What happened that winter?',
         },
         {
             who: 'Rosa',

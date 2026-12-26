@@ -1,7 +1,7 @@
 /**
  * /get-the-app - the one action's page (phone-first plan, 2026-11-04).
  *
- * Every primary button on the site ("Get the iPhone app", lib/app.ts) ends
+ * Every primary button on the site (START_LABEL, lib/app.ts) ends
  * here. One screen on a phone: what the beta is, in lines the site already
  * says (faqData.ts:69), a two-question form, and the privacy promise from
  * the policy's own summary (privacy.tsx:101-102). The form writes to
@@ -28,7 +28,7 @@ import { SITE } from "../../lib/seo";
 import { CONTACT } from "../../lib/contact";
 import { WRITE_TO_DANIEL } from "./orgQuestions";
 import { route } from "../../lib/nav";
-import { Phone } from "./app/Phone";
+import AppScreen from "./kit/AppScreen";
 import { ArrowIcon } from "./kit/kit";
 import {
   Chapter,
@@ -244,9 +244,6 @@ const Opening = styled(Chapter)`
     mask-image: linear-gradient(to bottom, #000 97%, transparent 100%);
   }
   .device img {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: auto;
     display: block;
@@ -454,7 +451,7 @@ export default function GetTheApp() {
   return (
     <>
       <EditorialSeo
-        title="Get the iPhone app - A Story"
+        title="Ask for an invite - A Story"
         path="/get-the-app"
         description="Ask for an invite to the A Story iPhone app. A Story calls your parent, asks about their life, and keeps what they tell in a private book the whole family can add to."
       />
@@ -465,12 +462,11 @@ export default function GetTheApp() {
               {gift ? "A gift, on iPhone" : "On iPhone"}
             </p>
             <h1 id="page-title">
-              Get the A Story <em>iPhone app.</em>
+              Ask for <em>an invite.</em>
             </h1>
             <p className="lead">
-              A Story rings your parent in the A Story app on their iPhone, asks
-              about their life, and keeps what they tell in a private book the
-              whole family can add to.
+              A Story is free, and in private beta on iPhone. Tell us where to
+              write, and we’ll help you and your parent set up the first call.
             </p>
             <ul className="doors" aria-label="Other ways in">
               <li>
@@ -612,17 +608,10 @@ export default function GetTheApp() {
 
           <figure className="shot">
             <div className="device">
-              <Phone
-                width="100%"
-                lightStatus
-                label="The A Story app during a call. On screen: the question “What’s something you remember Rose always doing?”, a button “Rose is here with me”, and “Listening — just start talking”."
-              >
-                <img src="/app/talk.webp" alt="" loading="lazy" decoding="async" />
-              </Phone>
+              <AppScreen name="talk" sizes="320px" priority />
             </div>
             <figcaption>
-              A call in the A Story app: it asks, then listens. Someone can sit
-              beside them.
+              A call in the A Story app: it asks, then listens.
             </figcaption>
           </figure>
         </Frame>
@@ -654,8 +643,8 @@ export default function GetTheApp() {
                 decoding="async"
               />
               <span>
-                Write to <a href={CONTACT.general}>{SITE.email}</a>; Daniel,
-                who started A Story, answers himself.
+                Write to <a href={CONTACT.general}>{SITE.email}</a>; you hear
+                back from Daniel, who started A Story.
               </span>
             </p>
             <p className="more">
@@ -687,7 +676,7 @@ export default function GetTheApp() {
             </ol>
             <p className="also">
               To read or add to the archive, no app is needed: any browser
-              works. There is no fee per relative.
+              works. It is free for every relative.
             </p>
             <p className="invited">
               Already invited by your family?{" "}

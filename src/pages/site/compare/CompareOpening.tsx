@@ -117,7 +117,7 @@ export default function CompareOpening() {
           The whole family’s <em>story.</em>
         </>
       }
-      lead="Most products help one storyteller finish a book. A Story keeps everyone’s version of the same moment, side by side, and keeps growing after the book is printed."
+      lead="Most products help one storyteller finish a book. A Story keeps everyone’s version of the same moment, side by side, and keeps growing after the book is made."
       object={
         <Leaf>
           <h2>Four reasons to choose A Story</h2>

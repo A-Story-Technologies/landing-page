@@ -435,6 +435,6 @@ export const SWITCH = [
   },
   {
     title: "A book shouldn’t be the end.",
-    body: "Print any chapter when you’re ready. The archive stays open, and the family keeps adding to it.",
+    body: "Have the book emailed to you when you’re ready. The archive stays open, and the family keeps adding to it.",
   },
 ] as const;

@@ -8,7 +8,7 @@
  * touch, Write to us, How A Story is different, More, Families (bare), Also
  * for, Explore.
  */
-import { APP } from "./app";
+import { APP, START_LABEL } from "./app";
 
 export type RouteInfo = {
   /** The page's name, everywhere it is linked. */
@@ -26,7 +26,7 @@ export type RouteInfo = {
 export const ROUTES = {
   "/how-it-works": {
     label: "How it works",
-    hint: "The call, then the card and the book.",
+    hint: "Six steps, from the first ring to the book.",
   },
   "/samples": {
     label: "Sample books",
@@ -94,8 +94,8 @@ export const ROUTES = {
      faqData.ts:69 ("The calls ring in the A Story iPhone app, which is in a
      private beta"), shortened. */
   "/get-the-app": {
-    label: "Get the iPhone app",
-    hint: "The calls ring in the A Story iPhone app.",
+    label: START_LABEL,
+    hint: "Free on iPhone, while A Story is in private beta.",
   },
 } as const satisfies Record<string, RouteInfo>;
 

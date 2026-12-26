@@ -47,8 +47,7 @@ const Scene = styled.section`
       transparent 70%
     ),
     ${color.ivoryDeep};
-  padding: calc(clamp(80px, 9vw, 160px) * var(--sy)) 0
-    calc(clamp(64px, 7vw, 120px) * var(--sy));
+  padding: clamp(64px, 6vw, 104px) 0;
   overflow: hidden;
 
   .lead {
@@ -63,7 +62,7 @@ const Scene = styled.section`
   /* Height-aware: the open book is 1.5 : 1 and always fits the window. */
   .stage {
     position: relative;
-    width: min(1240px, 100%, calc((100svh - 210px) * 1.5));
+    width: min(1040px, 100%, calc((100svh - 330px) * 1.5));
     margin: 0 auto;
   }
   /* The shadow the open book casts on the table. */
@@ -96,7 +95,8 @@ const Scene = styled.section`
     bottom: 0;
     width: 50%;
     ${clothBoard("15cqw")}
-    box-shadow: 0 2px 0 color-mix(in srgb, ${color.teal} 55%, ${color.black});
+    background-color: ${color.chocolate};
+    box-shadow: 0 2px 0 color-mix(in srgb, ${color.chocolate} 55%, ${color.black});
   }
   .board.l {
     left: 0;
@@ -260,7 +260,7 @@ const Scene = styled.section`
     float: left;
     margin: 0.3cqw 0.9cqw 0 0;
     font: 600 6.6cqw/0.8 ${font.display};
-    color: ${color.teal};
+    color: ${color.chocolate};
   }
   .by {
     margin-top: 1.6cqw;
@@ -275,7 +275,7 @@ const Scene = styled.section`
   }
   .also p {
     font: italic 500 max(18px, 2cqw) / 1.35 ${font.display};
-    color: ${color.teal};
+    color: ${color.chocolate};
   }
   .also cite {
     display: block;
@@ -314,7 +314,7 @@ const Scene = styled.section`
       aspect-ratio: 3 / 4;
       container-type: inline-size;
       background: ${color.paperPure};
-      border: 8px solid ${color.teal};
+      border: 8px solid ${color.chocolate};
     }
     .single > div + div {
       border-top-width: 0;
@@ -453,12 +453,12 @@ export default function FamilyBook() {
     <Scene ref={ref} id="book" aria-labelledby="book-title">
       <Frame>
         <SplitHead>
-          <Statement id="book-title" $size="xl">
-            Seventy years, <em>still being written.</em>
+          <Statement id="book-title" $size="lg">
+            And then you can <em>hold it.</em>
           </Statement>
           <p className="lead">
-            One page from the Hartleys’ book, a sample family: a memory one of
-            them told on a call, with what someone else remembers beside it.
+            One spread from a sample family’s book: what Ruth told on a call, and
+            what Dan remembers beside it.
           </p>
         </SplitHead>
 

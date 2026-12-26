@@ -57,19 +57,19 @@ const Card = styled.div`
   }
   .us {
     width: var(--us-w, 16%);
-    background: color-mix(in srgb, ${color.teal} 7%, ${color.paperPure});
+    background: color-mix(in srgb, ${color.accentText} 7%, ${color.paperPure});
   }
   thead .us {
-    border-bottom: 2px solid ${color.teal};
+    border-bottom: 2px solid ${color.accentText};
     font: 500 22px/1 ${font.display};
-    color: ${color.teal};
+    color: ${color.accentText};
   }
   .m {
     display: inline-block;
     font: 400 22px/1 ${font.text};
   }
   .m2 {
-    color: ${color.teal};
+    color: ${color.accentText};
   }
   .m2 svg {
     width: 22px;
@@ -185,7 +185,7 @@ const Card = styled.div`
     }
     ${IN_MAIN} & td.us::before {
       font-weight: 600;
-      color: ${color.teal};
+      color: ${color.accentText};
     }
   }
 `;
@@ -206,7 +206,7 @@ const Legend = styled.p`
     gap: 8px;
   }
   .m2 {
-    color: ${color.teal};
+    color: ${color.accentText};
   }
   .m1 {
     color: ${color.accentText};

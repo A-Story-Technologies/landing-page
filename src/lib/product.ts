@@ -154,6 +154,6 @@ export const MEMORY_LAYERS = [
     },
     {
         name: 'The call audio',
-        blurb: 'The call itself, kept as it was recorded. Short clips in their own voice, to play from the card, are in development.',
+        blurb: 'The call itself, kept as it was recorded.',
     },
 ];

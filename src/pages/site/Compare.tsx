@@ -195,7 +195,7 @@ export default function Compare() {
         </Frame>
       </Matrix>
 
-      <Moment ref={moment} $ground="teal" aria-labelledby="moment-title">
+      <Moment ref={moment} $ground="cloth" aria-labelledby="moment-title">
         <Frame className="grid">
           <div>
             <h2 id="moment-title" data-lines>

@@ -256,7 +256,7 @@ const WAYS: [string, string][] = [
 function KeptRoom() {
   const ref = useReveals<HTMLElement>();
   return (
-    <Kept ref={ref} $ground="teal" aria-labelledby="kept-title">
+    <Kept ref={ref} $ground="cloth" aria-labelledby="kept-title">
       <Frame>
         <Statement id="kept-title" $size="lg" data-lines>
           Future you will want to know what this felt like.

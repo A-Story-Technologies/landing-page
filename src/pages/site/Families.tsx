@@ -165,7 +165,7 @@ const REASONS: ReasonCard[] = [
     ),
     text: "You may know where they grew up without knowing what it felt like. They install A Story on their iPhone once, you choose a comfortable hour, and the call rings in the app.",
     action: (
-      <TextLink to="/how-it-works#calls">See a sample call</TextLink>
+      <TextLink to="/how-it-works#calls">Read a sample call</TextLink>
     ),
     photo: {
       id: "09",
@@ -539,14 +539,6 @@ function OccasionsRoom() {
               {DANIEL}{" "}
               <TextLink to="/our-story">Our story</TextLink>
             </p>
-            <div className="gift-actions">
-              {/* The film, written for the gift buyer (spec §2.1: in-section
-                  links are written for their reader; the /pricing form,
-                  Pricing.tsx:1433). 49 s: CHIEF-LOG film table, 49.408 s. */}
-              <TextLink to="/how-it-works#film">
-                Watch the 49-second film
-              </TextLink>
-            </div>
           </div>
         </div>
       </Frame>

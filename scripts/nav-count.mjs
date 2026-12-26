@@ -55,7 +55,7 @@ const TABS = [
     ['Pricing', '/pricing'],
     ['For organizations', '/organizations'],
 ];
-const BUTTON = ['Get the iPhone app', '/get-the-app'];
+const BUTTON = ['Ask for an invite', '/get-the-app'];
 
 const results = [];
 const check = (name, ok, detail = '') => {
@@ -188,7 +188,7 @@ if (doFooter) {
     const missing = wanted.filter((p) => !f.reach.includes(p));
     check(`1.3 ${wanted.length} routes reachable from footer or bar`, missing.length === 0, JSON.stringify(missing));
     check('1.3 footer has Privacy, in short', f.footer.includes('/privacy/#legal-short'));
-    check('1.3 footer has Get the iPhone app', f.footer.includes('/get-the-app'));
+    check('1.3 footer has the invite page', f.footer.includes('/get-the-app'));
     check('1.3 footer page links = 19 + 1 email', f.footer.filter((h) => h.startsWith('/')).length === 19 && f.footer.filter((h) => h.startsWith('mailto:')).length === 1 && f.footer.includes('/how-it-works#being-asked'), String(f.footer.length));
     check('1.3 no create-account link in the chrome', !f.chrome.some((h) => /create-account/.test(h)), JSON.stringify(f.chrome.filter((h) => /create-account/.test(h))));
     await open('/pricing/', 390, 844);

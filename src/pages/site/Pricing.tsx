@@ -30,7 +30,7 @@ export default function Pricing() {
         eyebrow="Free"
         title={
           <>
-            A Story is free in <em>this version.</em>
+            Nothing <em>to buy.</em>
           </>
         }
         lead={

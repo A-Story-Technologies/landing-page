@@ -19,13 +19,22 @@ export const APP = {
 } as const;
 
 /**
- * What the one primary action says, everywhere it appears (phone-first
- * plan, 2026-11-04). The moat is the iPhone app: strangers ask for an
- * invite on /get-the-app; the web app's create-account page is no longer
- * advertised. `APP.createAccount` stays only for the doors of people who
- * already belong to a family (AppDoor, /join).
+ * True only when the app can be downloaded from the App Store. It cannot
+ * today: Apple's lookup for id 6787438875 returned nothing on 26 Dec 2026.
+ * On release day set this to true and point START_HREF at the store page;
+ * every button and the lines below change with it.
  */
-export const START_LABEL = "Get the iPhone app";
+export const APP_IN_STORE: boolean = false;
+
+/**
+ * What the one primary action says, everywhere it appears. While the app is
+ * in private beta the button leads to a form, so it says so.
+ */
+export const START_LABEL = APP_IN_STORE ? "Get the iPhone app" : "Ask for an invite";
+/** One line on what it costs and how it is reached today. */
+export const AVAILABLE_LINE = APP_IN_STORE
+    ? "Free, on iPhone."
+    : "Free. On iPhone, by invite while A Story is in private beta.";
 /** Where it goes: the invite page on this site. */
 export const START_HREF = "/get-the-app";
 

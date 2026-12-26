@@ -37,6 +37,7 @@ import styled from "styled-components";
 import { SCENARIOS } from "../../../lib/demoScripts";
 import { CALLS } from "../app/calls";
 import { ArrowIcon, Picture } from "../kit/kit";
+import { chocolateCloth } from "../kit/cloth";
 import { Frame, Statement, TextLink, grounds } from "../kit/kit.styles";
 import {
   gsap,
@@ -68,13 +69,13 @@ const CALL = CALLS.map((c) => {
 });
 
 const Scene = styled.section`
-  --ink: ${grounds.teal.ink};
-  --focus: ${grounds.teal.focus};
-  --focus-halo: ${grounds.teal.focusHalo};
-  --mark: ${grounds.teal.mark};
-  --label: ${grounds.teal.label};
-  --muted: ${grounds.teal.muted};
-  background: ${color.teal};
+  --ink: ${grounds.cloth.ink};
+  --focus: ${grounds.cloth.focus};
+  --focus-halo: ${grounds.cloth.focusHalo};
+  --mark: ${grounds.cloth.mark};
+  --label: ${grounds.cloth.label};
+  --muted: ${grounds.cloth.muted};
+  ${chocolateCloth};
   color: ${color.ivory};
   padding: calc(clamp(72px, 8vw, 132px) * var(--sy)) 0;
   overflow: hidden;

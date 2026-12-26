@@ -46,6 +46,18 @@ export const MOTION = {
 
 export type Conditions = { [K in keyof typeof MOTION]: boolean };
 
+const firstAddress = typeof location === "undefined" ? "" : location.pathname;
+
+/**
+ * True when the prerendered page was already readable for most of a second
+ * before React woke up (a slow phone: 6 s, measured 26 Dec 2026). An opening
+ * that hides its words to bring them in again must then stay still.
+ */
+export function alreadyRead() {
+  const paint = performance.getEntriesByName("first-contentful-paint")[0];
+  return location.pathname === firstAddress && !!paint && performance.now() - paint.startTime > 800;
+}
+
 /**
  * Builds a section's scroll scene against its own root, and tears all of it
  * down — triggers, pins, split text — when the section unmounts or a media

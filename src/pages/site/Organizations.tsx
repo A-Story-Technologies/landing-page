@@ -1087,8 +1087,7 @@ export default function Organizations() {
                 </ul>
               </details>
               {/* Phone-first fix 3 (items 1b, 1d): "Book a demo" is said in
-                  the opening and at the form only; the film (a family
-                  story) stays on /how-it-works#film. */}
+                  the opening and at the form only; the film’s place is on Home (lib/film.ts). */}
               {/* Phone-first fix 2 (item 3, Priya #3, Denise #7): the
                   agenda (orgQuestions.ts DEMO_AGENDA) moved from here to
                   the form below, so it is said once. */}

@@ -16,7 +16,7 @@
  * No dates, no counts, no devices beyond the iPhone.
  */
 import styled from "styled-components";
-import { START_HREF, START_LABEL } from "../../lib/app";
+import { APP_IN_STORE, START_HREF, START_LABEL } from "../../lib/app";
 import { color, display, font, media, space, type } from "../../styles/theme";
 import { Chapter, Frame, TextAnchor } from "./kit/kit.styles";
 import type { Ground } from "./kit/kit.styles";
@@ -24,8 +24,8 @@ import type { Ground } from "./kit/kit.styles";
 const TODAY_ROWS: { k: string; when: string; d: string }[] = [
   {
     k: "The calls",
-    when: "On iPhone",
-    d: "A Story rings in its iPhone app, at the hour you choose, and we help you set it up.",
+    when: APP_IN_STORE ? "On iPhone" : "By invite, on iPhone",
+    d: "A Story rings in its iPhone app at the hour you choose. Five minutes a day, free, and we help you set it up.",
   },
   {
     k: "The family",
@@ -34,8 +34,8 @@ const TODAY_ROWS: { k: string; when: string; d: string }[] = [
   },
   {
     k: "The book",
-    when: "Works now",
-    d: "Read it in the app, or have the whole book and its cover emailed to you as a free PDF.",
+    when: "As a PDF",
+    d: "Read it in the app, or have the whole book emailed to you, free. Printed copies are not on sale yet.",
   },
 ];
 
@@ -120,7 +120,10 @@ export default function TodayNow({
       <Frame className="today">
         <div>
           <h2 id="today-title">Where A Story is today</h2>
-          <p>A Story is free in this version, with no purchases.</p>
+          <p>
+            {APP_IN_STORE ? "On the App Store." : "In private beta."} Free, with
+            nothing to buy.
+          </p>
           {action && (
             <p className="act">
               <TextAnchor href={START_HREF}>{START_LABEL}</TextAnchor>

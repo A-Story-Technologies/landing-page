@@ -1,31 +1,19 @@
 /**
- * The first screen (2026-10-24, back from the past home, bd23f2f, at Bao's
- * request: "the home page is much stronger in the past ver").
- *
- * Photograph 27 fills the window under the bar: someone mid-story at Sunday
- * dinner, everyone listening, nobody writing it down - the thing A Story is
- * trying to catch. The headline is the app's own line ("Every life holds a
- * story worth keeping.", Bao 2026-10-23), then one sentence on what A Story
- * is, the door (Get the iPhone app, lib/app.ts), and the honest small print:
- * the calls ring in the A Story iPhone app, in private beta, and the family
- * reads and adds in any browser (faqData.ts:69).
- *
- * Type floor (Bao, 2026-10-24: "i despised the small text everywhere"): the
- * sentence is EB Garamond at 20px or more (18px on a phone), the small print
- * 16px, the buttons 16px.
- *
- * Motion: the photograph settles from a slight scale, the headline rises by
- * line and the rest follows, about a second and a half, with nothing waiting
- * on a 5-second cover (Intro.tsx stays off Home). Scrolling away, the
- * photograph drifts slower than the page. Under reduced motion the screen is
- * simply there.
+ * The first screen (26 Dec 2026, plan 2026-12-26-site-better). A stranger
+ * should know in ten seconds what A Story is, so the first line is the
+ * company's own ("The AI biographer for families", the App Store subtitle)
+ * and the app is in the picture: the December call screen in front of the
+ * Sunday dinner. On a phone the words sit on the cloth and the call rises
+ * from the foot of the screen.
  */
 import styled from "styled-components";
 import { ArrowIcon, Picture } from "../kit/kit";
 import { Frame, PrimaryLink, onDarkActions } from "../kit/kit.styles";
-import { gsap, openMasks, SplitText, useScene } from "../../../lib/scrollMotion";
+import { alreadyRead, gsap, openMasks, SplitText, useScene } from "../../../lib/scrollMotion";
 import { color, font, media } from "../../../styles/theme";
-import { START_HREF, START_LABEL } from "../../../lib/app";
+import { chocolateCloth } from "../kit/cloth";
+import { AVAILABLE_LINE, START_HREF, START_LABEL } from "../../../lib/app";
+import AppScreen from "../kit/AppScreen";
 
 const Scene = styled.section`
   --ink: ${color.onDark};
@@ -33,9 +21,9 @@ const Scene = styled.section`
   --focus-halo: ${color.chocolateDeep};
   --mark: ${color.gold};
   position: relative;
-  min-height: max(calc(100svh - var(--nav-total, 88px)), 640px);
+  min-height: clamp(620px, calc(100svh - var(--nav-total, 88px)), 1000px);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   color: ${color.onDark};
   background: ${color.chocolate};
   overflow: hidden;
@@ -47,10 +35,13 @@ const Scene = styled.section`
     overflow: hidden;
   }
   .hero-photo img {
-    width: 100%;
-    height: 116%;
+    position: absolute;
+    left: -30%;
+    width: 130%;
+    max-width: none;
+    height: 112%;
     object-fit: cover;
-    object-position: 50% 34%;
+    object-position: 50% 30%;
   }
   /* Legibility comes from the brand chocolate, never a neutral black wash. */
   .hero-photo::after {
@@ -74,15 +65,25 @@ const Scene = styled.section`
 
   .hero-body {
     position: relative;
-    padding: clamp(96px, 14svh, 180px) 0 clamp(56px, 8svh, 112px);
+    z-index: 2;
+    padding-block: 48px;
+  }
+  .hero-call {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: max(4vw, calc(50vw - 800px));
+    height: min(calc(100% - 72px), 760px);
+    width: auto;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 26px 34px rgba(20, 12, 6, 0.5));
   }
   h1 {
-    margin: 0 0 clamp(22px, 2.6vw, 40px) -0.02em;
-    font: 600 clamp(3.2rem, 1.1rem + 5.4vw, 9.5rem) / 0.98 ${font.display};
+    margin: 0 0 clamp(20px, 2vw, 34px) -0.02em;
+    font: 600 clamp(3.4rem, 1.4rem + 4vw, 7rem) / 0.98 ${font.display};
     letter-spacing: -0.02em;
     color: ${color.onDark};
-    max-width: 22ch;
-    text-wrap: balance;
+    max-width: 11ch;
   }
   h1 em {
     font-style: normal;
@@ -92,7 +93,7 @@ const Scene = styled.section`
   .hero-lead {
     font: 400 clamp(1.25rem, 1.05rem + 0.5vw, 1.75rem) / 1.5 ${font.text};
     color: ${color.onDark};
-    max-width: 40ch;
+    max-width: 34ch;
     text-wrap: pretty;
   }
   .hero-actions {
@@ -114,21 +115,53 @@ const Scene = styled.section`
     color: ${color.onDarkMuted};
   }
 
-  ${media.md} {
+  @media (max-width: 1100px) and (min-width: 861px) {
     .hero-photo img {
-      object-position: 70% 30%;
+      left: -10%;
+      width: 110%;
+    }
+  }
+  ${media.md} {
+    display: block;
+    min-height: 0;
+    ${chocolateCloth};
+    .hero-photo {
+      display: none;
     }
     .hero-body {
-      padding-top: clamp(220px, 34svh, 320px);
+      padding-block: 30px 0;
     }
     h1 {
-      font-size: clamp(2.5rem, 10.2vw, 3.6rem);
+      font-size: clamp(2.7rem, 11.4vw, 3.8rem);
+      margin-bottom: 16px;
     }
     .hero-lead {
-      font-size: 18px;
+      font-size: 19px;
+      line-height: 1.45;
+    }
+    .hero-actions {
+      margin-top: 22px;
     }
     .hero-actions a:first-child {
       flex: 1 1 100%;
+    }
+    .hero-small {
+      margin-top: 14px;
+      font-size: 15px;
+    }
+    /* The call rises from the foot of the screen, cut below its photograph. */
+    .hero-call {
+      position: relative;
+      top: auto;
+      right: auto;
+      display: block;
+      width: 258px;
+      height: 400px;
+      margin: 26px auto 0;
+      object-fit: cover;
+      object-position: top;
+      transform: none;
+      filter: none;
     }
   }
 `;
@@ -136,7 +169,15 @@ const Scene = styled.section`
 export default function Hero() {
   const ref = useScene<HTMLElement>((root) => {
     const photo = root.querySelector(".hero-photo img");
+    // Leaving: the photograph drifts slower than the page.
+    gsap.to(photo, {
+      yPercent: 10,
+      ease: "none",
+      scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
+    });
+    if (alreadyRead()) return;
     const title = root.querySelector("h1")!;
+    gsap.from(".hero-call", { opacity: 0, duration: 1.1, ease: "house-out", delay: 0.15 });
     gsap.fromTo(photo, { scale: 1.12 }, { scale: 1, duration: 2.4, ease: "house-out" });
     /* Phone-first fix 2 (item 13, Maya #8): the lead and the small print
        fade in; the action only slides, at full strength from the first
@@ -170,12 +211,6 @@ export default function Hero() {
         });
       },
     });
-    // Leaving: the photograph drifts slower than the page.
-    gsap.to(photo, {
-      yPercent: 10,
-      ease: "none",
-      scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-    });
   });
 
   return (
@@ -190,12 +225,12 @@ export default function Hero() {
       </div>
       <Frame className="hero-body">
         <h1 id="hero-title">
-          Every life holds a story <em>worth keeping.</em>
+          The AI biographer <em>for families.</em>
         </h1>
         <p className="hero-lead">
-          A Story is an AI biographer that calls your parents and grandparents,
-          asks about their lives, and keeps what they tell in a private book the
-          whole family can add to.
+          A Story calls your parent on their iPhone, asks about their life, and
+          keeps every answer in their own voice, in a private book the whole
+          family can add to.
         </p>
         <div className="hero-actions">
           <PrimaryLink to={START_HREF}>
@@ -203,9 +238,10 @@ export default function Hero() {
           </PrimaryLink>
         </div>
         <p className="hero-small">
-          The calls ring in the A Story app on your parent’s iPhone. The family reads and adds in any browser.
+          {AVAILABLE_LINE}
         </p>
       </Frame>
+      <AppScreen name="call" className="hero-call" sizes="350px" priority />
     </Scene>
   );
 }
