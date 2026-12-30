@@ -214,7 +214,7 @@ DATA.raymond = {
             by: "Marisol Ortiz, his daughter" }
         ],
         voice: { rec: "Oct 2, 2025", len: "0:58", quote: "Your grandmother was the most important person in that company, and nobody knew it." },
-        plate: { kind: "ledger", photo: { img: "/samples/photos/raymond/ledgers.webp", ratio: 1, caption: "Twenty-one of them." }, heading: "Ortiz Precision · 1983",
+        plate: { kind: "ledger", photo: { img: "/samples/photos/raymond/ledgers.webp", ratio: 1, caption: "Nineteen of the twenty-one. Marisol borrowed two." }, heading: "Ortiz Precision · 1983",
           rows: [["Aug","Savings + loan","11,000"],["Aug","Mill, used","−2,300"],["Aug","Rent ×3, Godfrey","−540"],["Aug","Deposit","−180"],["Aug","Tooling","−900"],["Sep","First order","+412"],["Dec","Our draw","0"]],
           sub: "The first page of Elena’s first ledger." }
       },
@@ -290,8 +290,7 @@ DATA.raymond = {
             "In January 1991 their purchasing manager called to say volumes were being cut in half, effective immediately. No warning. No appeal. He was sorry, and he was reading it off a sheet. I put the phone down and went out on the floor and ran a part myself. I didn’t trust myself to talk to anybody.",
             "After that Elena drew a line in pencil across the front page of every ledger. One customer, no more than a quarter of us. We turned down work to stay under that line, good work, more than once. Tomás runs his own shop by it now. He calls it Dad’s quarter. It should be called Mom’s."
           ]
-        ],
-        photos: [ { img: "/mission/32-1200.webp", ratio: 1.5, pos: "50% 50%", caption: "Clay Avenue, 1988, the day we went to look at it. Offices in front. The floor was behind.", face: 0 } ]
+        ]
       },
       { id: "m9", title: "The Friday I couldn’t make payroll", dateline: "February 8, 1991 · aged 39",
         photos: [ { img: "/samples/photos/raymond/pallet.webp", ratio: 1, caption: "The back of the floor, three o’clock.", set: true } ],
