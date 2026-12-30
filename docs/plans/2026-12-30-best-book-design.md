@@ -1,0 +1,100 @@
+# Carolyn’s book should show her life in photographs and full stories
+
+30 December 2026 · Internal · Waiting for Daniel’s approval · Follows [the review](2026-12-30-best-book-review.md)
+
+**Ask (verbatim):** “actually review the book we have on the website. Design the best version for it, and also find realistic problems from our product to that book, feel like a lot is still missing.” Then, with a video of a book: “Check on this kind of quality”.
+
+**The answer.** The book in the video is *Ăn: To Eat* by Helene and Jacqueline An (Running Press, 2016). It feels rich because a photograph or a full page of story meets you at every turn. Ours has 4 photographs and many half-empty pages. We should keep our linen and typeface, and rebuild Carolyn’s book around large photographs and whole stories.
+
+![Today’s spread, then five proposed spreads](../../qa/best-book/design-spreads.jpg)
+
+*Top left: the live sample. The other five are a first drawing, using Carolyn’s existing words. The lake, dough and mixing-bowl photographs are stand-ins from our approved library.*
+
+## Six things that book does, and what ours does
+
+| *Ăn: To Eat* | Our sample today | The new Carolyn |
+|---|---|---|
+| Opens on one old street photograph across both pages, with no words | Opens on type | One photograph of her place across both pages, no words |
+| A chapter opens on a full dark page with one word | Cream page, large blue number, label, list | Full-page photograph with the chapter’s name |
+| The daughter’s essay starts with a larger, indented paragraph, then smaller text in columns | Same small size throughout; some last lines spill onto an empty page | Same idea in our typeface; every story ends on its own page or spread |
+| Recipes sit beside a full-page photograph | Recipe card, no photograph | Recipe beside a full-page photograph |
+| Four family photographs, old and new, fill one page | One small photograph at a time | One page of family photographs across the years |
+| Titles, dates and captions are quiet | Date, “asked by”, scene line, highlight, bar and code on one story | Title and date. The code moves to the end of each chapter |
+
+**What we leave alone.** Its black cover, lowercase modern lettering and green pattern belong to that book. Ours stays linen, cream paper and EB Garamond. We copy none of its words, photographs or artwork.
+
+## Goal
+A visitor turns ten pages of Carolyn’s book and feels they know her, and wants the same for their own parent.
+
+## Not doing
+- Raymond and Tom, until Carolyn is approved.
+- App or server code. The gaps go to the app team as a list.
+- “We asked”, lesson boxes or stats. “What Carolyn learned” goes too, because the app cannot make it.
+- Publishing, or anything outside the samples files.
+
+## Acceptance criteria
+1. Carolyn has at least 20 memories, the app’s own mark for a book (12 today), and at least 5,000 of her own words (1,889 today).
+2. She has at least 20 photographs (4 today), covering parents, childhood, wedding, work and the present day.
+3. No story leaves fewer than 60 words alone on a page, and no two pages in a row lack both a photograph and a full story.
+4. Chapters go from 8 to 5 or 6, each with at least 3 memories.
+5. No sentence longer than six words appears twice, except on the cover.
+6. At 390 px wide, story text is at least 16 px without an extra tap, and photographs fill the width.
+7. At 1440 px wide, nothing overflows and page numbers match the contents.
+8. The book is clearly labelled as a sample with AI-made photographs.
+9. Every page type is marked “the app can print this today” or “the app must learn this”.
+10. Daniel approves the before and after pictures.
+
+## Tasks
+- [ ] 1. Write the new memories: school, sister Anne, money, friends, faith, ordinary days, a quarrel left unresolved. Files: `public/samples/books/carolyn.js`. Done when criteria 1, 4 and 5 pass.
+- [ ] 2. Gather the photographs and show Daniel one contact sheet before they go in. Done when Daniel says yes to the faces.
+- [ ] 3. Build the page types above. Files: `public/samples/index.html`. Done when Raymond and Tom still pass their checks unchanged.
+- [ ] 4. Lay out Carolyn on a laptop. Done when criteria 3 and 7 pass.
+- [ ] 5. Make the phone version its own design: one column, one photograph or story at a time. Done when criterion 6 passes.
+- [ ] 6. Add criteria 1 and 3 to 6 to the two samples checks, so they run every time.
+- [ ] 7. Before and after pictures, laptop and phone, and the list for the app team.
+
+## Verification
+| # | Check | Where it runs | Evidence |
+|---|---|---|---|
+| 1, 4, 5 | `node scripts/qa/samples-check-data.mjs public/samples/books/carolyn.js`, extended in task 6 | Local | Script output |
+| 2, 8 | Count in the data file; look at the page | Local | Contact sheet |
+| 3, 6, 7 | `node scripts/qa/samples-overflow.mjs <url>`, extended in task 6 | Local, 1440 and 390 px | Script output, pictures |
+| 9 | Compare with `legacyBook.js` | App code, read only | Table in this plan |
+| 10 | Daniel looks | Laptop and phone | Daniel’s yes |
+
+The real target is astoryapp.com. Until Daniel approves publishing, results are “passed only locally”.
+
+## What the app would have to learn
+| Page | Today |
+|---|---|
+| Whole photograph on its own page | Small, or cropped to a strip when there are two |
+| Photograph across two pages | No |
+| Captions and page numbers | No |
+| A page of family photographs | No |
+| Larger first paragraph, two columns | No |
+| Recipe page | No; a photograph of the card comes close |
+
+The first row matters most: large, uncropped photographs would lift every real family’s book.
+
+## Claims that need a source
+- “Laid out the way yours will be” is live and not yet true. Daniel decides whether to change it now.
+- Carolyn is fictional. New dates and ages must agree with her birth year; the data check covers this.
+
+## Risks
+- **Faces that do not match.** Four photographs of Carolyn exist. New ones must look like the same person at each age. Task 2 stops for Daniel’s yes.
+- **Photographs too small.** The beach pictures are 371 and 440 px wide, too small for a full page on a good screen. A printed page 8.5 in wide needs about 2,550 px at 300 dots per inch. We need larger originals or replacements.
+- **A better sample widens the gap with the app.** The page-type list in criterion 9 keeps it honest.
+
+## Assumptions
+- Carolyn goes first.
+- **Photographs.** Places, hands and objects come from our approved library. Her family needs new AI-made pictures, which `docs/photo-library.md` forbids today, so **approving this plan approves that one exception**. A real family’s photographs, with permission, would be better still.
+- The video shows about a dozen pages clearly. The rest is flicked through, so this plan learns from layout and rhythm, not from reading the text.
+
+## Sources
+Daniel’s video (33 seconds, 30 December 2026). Publisher and year: Internet Archive catalogue record. Word, page and photograph counts: `public/samples/books/carolyn.js` and the review.
+
+## Next steps
+| What | Who | When |
+|---|---|---|
+| Change at least one thing, then approve | Daniel | Next |
+| Tasks 1 and 2, then stop at the photograph sheet | This session | After approval |
