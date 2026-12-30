@@ -1,0 +1,498 @@
+[
+ {
+  "path": "/",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/account",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://app.astoryapp.com/welcome",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/account",
+  "name": "phone",
+  "status": 200,
+  "url": "https://app.astoryapp.com/welcome",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/care-communities",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/care-communities/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/care-communities",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/care-communities/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/compare",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/compare/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/compare",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/compare/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/contact",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/contact/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/contact",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/contact/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/for-families",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/for-families/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/for-families",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/for-families/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/get-the-app",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/get-the-app/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/get-the-app",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/get-the-app/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/care-community-participation",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/care-community-participation/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/care-community-participation",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/care-community-participation/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/different-versions",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/different-versions/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/different-versions",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/different-versions/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/interview-a-parent",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/interview-a-parent/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/interview-a-parent",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/interview-a-parent/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/knowledge-before-retirement",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/knowledge-before-retirement/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/knowledge-before-retirement",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/knowledge-before-retirement/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/ordinary-life-questions",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/ordinary-life-questions/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/ordinary-life-questions",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/ordinary-life-questions/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/sensitive-family-stories",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/sensitive-family-stories/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/sensitive-family-stories",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/sensitive-family-stories/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/unlabeled-family-photographs",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/unlabeled-family-photographs/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/guides/unlabeled-family-photographs",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/guides/unlabeled-family-photographs/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/how-it-works",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/how-it-works/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/how-it-works",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/how-it-works/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/join",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/join/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/join",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/join/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/l?m=prerender&k=prerender",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/l/?m=prerender&k=prerender",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/l?m=prerender&k=prerender",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/l/?m=prerender&k=prerender",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/organizations",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/organizations/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/organizations",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/organizations/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/our-story",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/our-story/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/our-story",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/our-story/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/pricing",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/pricing/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/pricing",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/pricing/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/privacy",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/privacy/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/privacy",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/privacy/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/programs",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/programs/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/programs",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/programs/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/questions",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/questions/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/questions",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/questions/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/samples",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/samples/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/samples",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/samples/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/sign-in?next=/reserve",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/sign-in/?next=/reserve",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/sign-in?next=/reserve",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/sign-in/?next=/reserve",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/sign-up?next=/reserve",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/sign-up/?next=/reserve",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/sign-up?next=/reserve",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/sign-up/?next=/reserve",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/start",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://app.astoryapp.com/create-account",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/start",
+  "name": "phone",
+  "status": 200,
+  "url": "https://app.astoryapp.com/create-account",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/terms",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/terms/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/terms",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/terms/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/thanks",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/thanks/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/thanks",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/thanks/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/your-story",
+  "name": "desktop",
+  "status": 200,
+  "url": "https://astoryapp.com/your-story/",
+  "overflow": 0,
+  "errs": []
+ },
+ {
+  "path": "/your-story",
+  "name": "phone",
+  "status": 200,
+  "url": "https://astoryapp.com/your-story/",
+  "overflow": 0,
+  "errs": []
+ }
+]

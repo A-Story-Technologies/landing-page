@@ -6,7 +6,7 @@
  * the stage arrives, the family's additions - passed across the table like
  * notes - fly into the memory one by one and settle there as versions, each
  * in its teller's name, and the app's own banner says they wait for Walt.
- * Then the takeaway, set large: "One life. Many witnesses."
+ * (The band "One life. Many witnesses." left on 26 Dec 2026: the heading says it.)
  *
  * What changed from the past build, and why:
  * - The memory is drawn as the app's memory page at reading size, without a
@@ -31,23 +31,22 @@ import styled from "styled-components";
 import { LAKE_MONSTER as M } from "../../../lib/homeExamples";
 import { Picture } from "../kit/kit";
 import { Frame, SplitHead, Statement } from "../kit/kit.styles";
-import { chocolateCloth } from "../kit/cloth";
 import { gsap, riseLines, ScrollTrigger, useScene } from "../../../lib/scrollMotion";
-import { color, display, font, media } from "../../../styles/theme";
+import { color, font, media } from "../../../styles/theme";
 
 /** The family's additions, as shown here (Lily's is a drawing; see above). */
 const ADDED = M.added.map((a) => ({
   ...a,
   kind: a.name.startsWith("Lily") ? "A drawing of it" : a.kind,
 }));
-const TINTS = [color.teal, color.accentText, color.primaryMid];
+const TINTS = [color.ochreText, color.accentText, color.primaryMid];
 
 const Scene = styled.section`
   --ink: ${color.primary};
   --mark: ${color.accentText};
   --label: ${color.accentText};
   background: ${color.ivory};
-  padding: calc(clamp(96px, 10vw, 180px) * var(--sy)) 0 0;
+  padding: clamp(64px, 5.4vw, 96px) 0;
   overflow: hidden;
 
   .lead {
@@ -172,7 +171,7 @@ const Scene = styled.section`
   .voice b {
     display: block;
     font: 600 15px/1.3 ${font.ui};
-    color: ${color.teal};
+    color: ${color.accentText};
   }
   .told q {
     display: block;
@@ -243,15 +242,15 @@ const Scene = styled.section`
     margin-top: 16px;
     padding: 12px 12px 12px 18px;
     border-radius: 14px;
-    background: color-mix(in srgb, ${color.teal} 10%, ${color.paperPure});
+    background: color-mix(in srgb, ${color.accentText} 10%, ${color.paperPure});
     font: 500 15px/1.3 ${font.ui};
-    color: ${color.teal};
+    color: ${color.accentText};
   }
   .review strong {
     flex: none;
     padding: 8px 16px;
     border-radius: 99px;
-    background: ${color.teal};
+    background: ${color.accentText};
     color: ${color.onDark};
     font: 600 15px/1 ${font.ui};
   }
@@ -351,93 +350,6 @@ const Scene = styled.section`
   }
 `;
 
-/*
- * The takeaway, as a pure statement: the lake photograph laid into the
- * chocolate bookcloth (the A pattern still shows through), the two lines set
- * large, the namecard's ornament between them. The photograph drifts slowly
- * as you scroll past, like a film still.
- */
-const Takeaway = styled.div`
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  min-height: min(64svh, 640px);
-  margin-top: calc(clamp(72px, 8vw, 150px) * var(--sy));
-  padding: calc(clamp(80px, 9vw, 150px) * var(--sy)) var(--page-gutter, 24px);
-  ${chocolateCloth};
-  color: ${color.onDark};
-  text-align: center;
-
-  .bg {
-    position: absolute;
-    inset: -10% 0;
-    z-index: -1;
-  }
-  .bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.42;
-    mix-blend-mode: luminosity;
-  }
-  /* The cloth's shade pooled behind the words. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(
-      ellipse 48% 52% at 50% 50%,
-      color-mix(in srgb, ${color.chocolateInk} 62%, transparent),
-      transparent 85%
-    );
-    pointer-events: none;
-  }
-  h3 {
-    font: 600 ${display.hero} / 1 ${font.display};
-    letter-spacing: -0.02em;
-    color: ${color.onDark};
-  }
-  h3 > span:first-child,
-  h3 em {
-    display: block;
-  }
-  h3 em {
-    font-style: normal;
-    color: ${color.gold};
-  }
-  /* Double hairline with a lozenge - the namecard's ornament. */
-  .orn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin: clamp(18px, 2vw, 30px) auto;
-    width: min(340px, 60vw);
-  }
-  .orn::before,
-  .orn::after {
-    content: "";
-    flex: 1;
-    height: 3px;
-    border-top: 1px solid color-mix(in srgb, ${color.gold} 80%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, ${color.gold} 40%, transparent);
-  }
-  .orn i {
-    width: 10px;
-    height: 10px;
-    border: 1px solid ${color.gold};
-    transform: rotate(45deg);
-  }
-  ${media.sm} {
-    h3 {
-      font-size: 12vw;
-    }
-  }
-`;
-
 export default function EveryVoice() {
   const ref = useScene<HTMLElement>((root) => {
     riseLines(root.querySelector("h2")!);
@@ -455,36 +367,6 @@ export default function EveryVoice() {
       ease: "house-out",
       scrollTrigger: { trigger: root.querySelector(".stage"), start: "top 85%", once: true },
     });
-    // The takeaway: the lines arrive once, the ornament opens between them,
-    // and the photograph drifts slowly behind while it is on screen.
-    gsap
-      .timeline({
-        scrollTrigger: { trigger: root.querySelector(".takeaway"), start: "top 70%", once: true },
-      })
-      .from(".takeaway h3 > span:first-child, .takeaway h3 em", {
-        yPercent: 30,
-        opacity: 0,
-        duration: 1.2,
-        ease: "house-out",
-        stagger: 0.2,
-      })
-      .from(".takeaway .orn", { scaleX: 0.2, opacity: 0, duration: 1, ease: "house-out" }, 0.3);
-    gsap.fromTo(
-      ".takeaway .bg",
-      { yPercent: -6, scale: 1.08 },
-      {
-        yPercent: 6,
-        scale: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: root.querySelector(".takeaway"),
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      },
-    );
-
     // Only the wide stage plays the exchange; elsewhere the memory is complete.
     if (window.innerWidth <= 1100) return;
     const notes = gsap.utils.toArray<HTMLElement>(".note", root);
@@ -504,7 +386,9 @@ export default function EveryVoice() {
     const tl = gsap.timeline({ paused: true, defaults: { ease: "house-move" } });
     notes.forEach((n, i) => {
       const at = 0.4 + i * 0.6;
-      tl.to(n, { x: delta(n, i, "x"), y: delta(n, i, "y"), scale: 0.4, autoAlpha: 0, rotate: 0, duration: 0.8 }, at)
+      tl.to(n, { x: delta(n, i, "x"), y: delta(n, i, "y"), scale: 0.4, rotate: 0, duration: 0.8 }, at)
+        // Gone before it can cross the words of the memory itself.
+        .to(n, { autoAlpha: 0, duration: 0.3, ease: "none" }, at + 0.05)
         .to(voices[i], { autoAlpha: 1, y: 0, duration: 0.45, ease: "house-out" }, at + 0.6);
     });
     tl.to(review, { autoAlpha: 1, y: 0, duration: 0.45, ease: "house-out" }, 0.4 + notes.length * 0.6 + 0.4);
@@ -576,7 +460,7 @@ export default function EveryVoice() {
                   <span
                     key={t}
                     className="chip"
-                    style={{ ["--dot" as string]: i ? color.accent : color.teal }}
+                    style={{ ["--dot" as string]: i ? color.accent : color.accentText }}
                   >
                     {t}
                   </span>
@@ -637,18 +521,6 @@ export default function EveryVoice() {
         </div>
       </Frame>
 
-      <Takeaway className="takeaway">
-        <div className="bg" aria-hidden="true">
-          <Picture id={M.photo} alt="" sizes="100vw" />
-        </div>
-        <h3>
-          <span>One life.</span>
-          <span className="orn" aria-hidden="true">
-            <i />
-          </span>
-          <em>Many witnesses.</em>
-        </h3>
-      </Takeaway>
     </Scene>
   );
 }

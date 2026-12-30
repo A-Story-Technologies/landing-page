@@ -13,7 +13,7 @@
  *   - every page answers 200 — a 404 status with the page drawn on top still
  *     breaks search, link previews and Apple's privacy-policy URL check;
  *   - the prebuilt page is served, not the bare app shell (it is large);
- *   - the waitlist is gone from the home page and /reserve is up;
+ *   - the home page asks people to join the waitlist;
  *   - the build carries a Supabase address, without which sign-up, sign-in
  *     and the live founding counts quietly do nothing.
  *   - each public page carries its own canonical, at the address that
@@ -68,8 +68,10 @@ for (const from of Object.keys(redirects)) {
 }
 
 const home = await (await fetch(origin + '/')).text();
-if (/join the waitlist/i.test(home)) fail('home page still says "Join the waitlist"');
-else pass('no waitlist on the home page');
+/* Coming soon (30 December 2026). On release day flip this with APP_IN_STORE. */
+if (!/join the waitlist/i.test(home)) fail('home page does not say "Join the waitlist"');
+else if (/get the iphone app|ask for an invite/i.test(home)) fail('home page still carries an old button');
+else pass('the home page asks people to join the waitlist');
 
 // /samples is a file in public/, not a React route: the three books must be in it.
 const samples = await (await fetch(origin + '/samples')).text();

@@ -247,7 +247,8 @@ export const HeaderShell = styled.header`
     }
   }
 
-  .gf-menu-toggle {
+  .gf-menu-toggle,
+  .gf-nav-more {
     display: none;
   }
 
@@ -391,6 +392,21 @@ export const HeaderShell = styled.header`
       .gf-nav-links > a {
         font-size: ${display.sm};
       }
+    }
+    .gf-nav-more {
+      display: grid;
+      margin-top: 16px;
+    }
+    .gf-nav-more a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      font: 400 20px / 1.3 ${font.text};
+      color: ${color.onDark};
+      text-decoration: none;
+    }
+    .gf-nav-more a[aria-current="page"] {
+      color: ${color.gold};
     }
     /* 2. Sign in as a quiet text link, for the families already in a
        book, then the one button, full width. */

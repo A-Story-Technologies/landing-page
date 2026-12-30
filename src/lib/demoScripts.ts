@@ -164,7 +164,7 @@ const faith: Scenario = {
     cover: {
         quote: 'I’d tell her they moved the wall. That’s all. I’d just want her to know they moved the wall.',
         attribution: 'Rosa, 84 - about her mother and one winter',
-        lead: 'A scripted sample call. Her grandson asked for her earliest memory of church. She gave it, and then added eight words she had not planned to say.',
+        lead: 'A scripted sample call. Her grandson asked for her earliest memory of church. She gave it, and then added nine words she had not planned to say.',
         length: '11 questions · about a minute to watch',
     },
     script: [
@@ -199,8 +199,8 @@ const faith: Scenario = {
             role: 'ai',
             depth: 2,
             method: 'It follows the aside',
-            stay: 'She answered the question in her first sentence and then added eight words to the end of it. A question list takes the answer and moves on. The eight words are the thing she actually put in front of me.',
-            text: 'Rosa - you slipped something in at the end there. The winter she wouldn’t look at Father Dolan. I’d much rather stay with that than move on. What happened that winter?',
+            stay: 'She answered the question in her first sentence and then added nine words to the end of it. A question list takes the answer and moves on. The nine words are the thing she actually put in front of me.',
+            text: 'Rosa, you slipped something in at the end there. The winter she wouldn’t look at Father Dolan. I’d much rather stay with that than move on. What happened that winter?',
             delay: 2700,
         },
         {
@@ -307,7 +307,7 @@ const faith: Scenario = {
         {
             who: 'A Story',
             at: '02:14',
-            text: 'Rosa - you slipped something in at the end there. The winter she wouldn’t look at Father Dolan. I’d much rather stay with that than move on. What happened that winter?',
+            text: 'Rosa, you slipped something in at the end there. The winter she wouldn’t look at Father Dolan. I’d much rather stay with that than move on. What happened that winter?',
         },
         {
             who: 'Rosa',

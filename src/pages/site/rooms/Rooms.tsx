@@ -192,7 +192,7 @@ const Begin = styled(Chapter)`
     width: 22px;
     height: 22px;
     margin-top: 2px;
-    color: ${color.teal};
+    color: ${color.accentText};
   }
   ${media.md} {
     .card {

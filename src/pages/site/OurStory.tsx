@@ -309,7 +309,7 @@ const Sheet = styled.article<{ $tilt: number }>`
       float: left;
       margin: 0.06em 0.1em 0 0;
       font: 400 3.5em/0.8 ${font.display};
-      color: ${color.teal};
+      color: ${color.accentText};
     }
   }
   p.body.turn {

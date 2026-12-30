@@ -19,15 +19,25 @@ export const APP = {
 } as const;
 
 /**
- * What the one primary action says, everywhere it appears (phone-first
- * plan, 2026-11-04). The moat is the iPhone app: strangers ask for an
- * invite on /get-the-app; the web app's create-account page is no longer
- * advertised. `APP.createAccount` stays only for the doors of people who
- * already belong to a family (AppDoor, /join).
+ * True only when the app can be downloaded from the App Store. It cannot
+ * today: Apple's lookup for id 6787438875 returned nothing on 26 Dec 2026.
+ * On release day set this to true and point START_HREF at the store page;
+ * every button and the lines below change with it. Until then the site asks
+ * people to join the waitlist (docs/WEBSITE-CHANGES.md).
  */
-export const START_LABEL = "Get the iPhone app";
-/** Where it goes: the invite page on this site. */
-export const START_HREF = "/get-the-app";
+export const APP_IN_STORE: boolean = false;
+
+/**
+ * What the one primary action says, everywhere it appears. Until the
+ * app is in the store the button leads to the waitlist, so it says so.
+ */
+export const START_LABEL = APP_IN_STORE ? "Get the iPhone app" : "Join the waitlist";
+/** One line on where the app is today. No date, and no Apple badge, until it is there. */
+export const AVAILABLE_LINE = APP_IN_STORE
+    ? "Free, on iPhone."
+    : "Coming soon to the App Store.";
+/** Where it goes: the waitlist on this site. */
+export const START_HREF = "/waitlist";
 
 /** A family code, as the app makes them: six letters and digits. */
 export const FAMILY_CODE = /^[A-Za-z0-9]{6}$/;

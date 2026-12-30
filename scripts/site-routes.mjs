@@ -31,6 +31,8 @@ export const privateRoutes = [
     { path: '/account' },
     { path: '/join' },
     { path: '/thanks' },
+    { path: '/waitlist/leave' },
+    { path: '/still-time' },
     { path: '/l', visit: '/l?m=prerender&k=prerender' },
 ];
 /* The address a page is known by: with a trailing slash, because that is the
@@ -48,4 +50,5 @@ export const redirects = {
     '/faq': '/questions',
     '/why-it-matters': '/#why-a-story',
     '/reserve': '/pricing',
+    '/get-the-app': '/waitlist',
 };

@@ -8,7 +8,7 @@
  * touch, Write to us, How A Story is different, More, Families (bare), Also
  * for, Explore.
  */
-import { APP } from "./app";
+import { APP, START_LABEL } from "./app";
 
 export type RouteInfo = {
   /** The page's name, everywhere it is linked. */
@@ -26,7 +26,7 @@ export type RouteInfo = {
 export const ROUTES = {
   "/how-it-works": {
     label: "How it works",
-    hint: "The call, then the card and the book.",
+    hint: "Six steps, from the first ring to the book.",
   },
   "/samples": {
     label: "Sample books",
@@ -35,11 +35,11 @@ export const ROUTES = {
   },
   /* Source: lib/pricing.ts:183. The old hint ("Only calls are paid for.")
      was false and is not used anywhere. */
-  /* App Store build, December 2026: no purchases. Kept as a route so the
-     old address answers; out of the bar and the footer. */
+  /* Coming soon, 30 December 2026: planned prices only, nothing on sale. In
+     the footer, out of the bar. */
   "/pricing": {
-    label: "Free in this version",
-    hint: "No purchases in this version of A Story.",
+    label: "Planned prices",
+    hint: "Nothing is on sale yet.",
   },
   "/our-story": { label: "Our story", hint: "Why we started, in our own words." },
   "/for-families": {
@@ -90,12 +90,10 @@ export const ROUTES = {
   /* The short version at the top of the privacy policy (privacy.tsx:89-122,
      LegalLayout's h2#legal-short). */
   "/privacy#legal-short": { label: "Privacy, in short", href: "/privacy/#legal-short" },
-  /* Phone-first plan (2026-11-04): the one action's page. The hint is
-     faqData.ts:69 ("The calls ring in the A Story iPhone app, which is in a
-     private beta"), shortened. */
-  "/get-the-app": {
-    label: "Get the iPhone app",
-    hint: "The calls ring in the A Story iPhone app.",
+  /* The one action's page. */
+  "/waitlist": {
+    label: START_LABEL,
+    hint: "Coming soon to the App Store.",
   },
 } as const satisfies Record<string, RouteInfo>;
 
@@ -143,13 +141,16 @@ export const TABS: Tab[] = [
   tab("/organizations", ORG_TAB_LABEL, ["/care-communities"]),
 ];
 
-/** The footer's four columns: 19 page links, no repeats ("Get the iPhone app" added by the phone-first plan, 2026-11-04; spec §1.3; "Privacy,
+/** Quieter rows under the tabs, in the phone drawer only. */
+export const DRAWER_MORE: Tab[] = [tab("/for-families"), tab("/questions"), tab("/our-story")];
+
+/** The footer's four columns: 20 page links, no repeats ("Join the waitlist" and "Planned prices", 30 December 2026; spec §1.3; "Privacy,
     in short" added in panel round 2, CHIEF-LOG B1.3; "Asked to tell your
     story?" above "Your own story" in round 3 fix 2, item 8, Harold). */
 export const FOOTER_GROUPS: { title: string; rooms: RoutePath[] }[] = [
   {
     title: "The product",
-    rooms: ["/how-it-works", "/samples", "/compare", "/get-the-app"],
+    rooms: ["/how-it-works", "/samples", "/compare", "/pricing", "/waitlist"],
   },
   {
     title: "Who it’s for",

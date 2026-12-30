@@ -40,3 +40,7 @@ qa/font-tools/
 # Written by `npm run check` on every run; reports, not source.
 qa/definitive/source-comparison.json
 qa/greenfield/lead-contracts.json
+
+qa/site-better/before
+qa/site-better/live
+qa/site-better/after

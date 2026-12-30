@@ -36,7 +36,7 @@ import {
   onDarkActions,
   type Ground,
 } from "./kit.styles";
-import { START_HREF, START_LABEL } from "../../../lib/app";
+import { AVAILABLE_LINE, START_HREF, START_LABEL } from "../../../lib/app";
 
 export function ArrowIcon() {
   return (
@@ -760,11 +760,6 @@ const CLOSERS: Record<string, ReactNode> = {
       Your life belongs here <em>too.</em>
     </>
   ),
-  "/questions": (
-    <>
-      Ask for an iPhone <em>invite.</em>
-    </>
-  ),
   "/programs": (
     <>
       Bring it to <em>your own family.</em>
@@ -773,7 +768,7 @@ const CLOSERS: Record<string, ReactNode> = {
 };
 const DEFAULT_CLOSER = (
   <>
-    Ask for an iPhone <em>invite.</em>
+    Join the <em>waitlist.</em>
   </>
 );
 
@@ -788,8 +783,7 @@ const DEFAULT_CLOSER = (
  * its old path and renders exactly what it did (Bond included).
  */
 export function Invitation({
-  /* Phone-first plan (2026-11-04): faqData.ts:69 and lib/pricing.ts:183. */
-  line = "The calls ring in the A Story iPhone app. A Story is free in this version, and inviting family is free.",
+  line = `${AVAILABLE_LINE} We will write to you when it is ready.`,
   title,
   next,
   startHref = START_HREF,

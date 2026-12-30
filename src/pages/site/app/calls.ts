@@ -18,7 +18,7 @@ export const CALLS = [
     answer: 3,
     follow: 4,
     detail: "Even the winter she wouldn’t look at Father Dolan.",
-    photo: "H01",
+    photo: "14",
   },
   {
     id: "childhood",

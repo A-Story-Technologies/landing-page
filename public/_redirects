@@ -6,5 +6,6 @@
 /faq  /questions  301
 /why-it-matters  /#why-a-story  301
 /reserve  /pricing  301
+/get-the-app  /waitlist  301
 # Existing prerendered files take priority; other paths use the router.
 /*  /index.html  200

@@ -83,29 +83,6 @@ const Opening = styled(Chapter)`
   .lead {
     margin-top: ${space.lg};
   }
-  /* Round 3 fix 2 (item 15): one quiet row of jump links, one per group,
-     each a 44px target, 8px apart. */
-  .jump {
-    margin-top: ${space.lg};
-  }
-  .jump ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px ${space.lg};
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .jump a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font: 600 ${type.ui} / 1.3 ${font.ui};
-    color: var(--ink, ${color.primary});
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-  }
   /* A real person to write to: Daniel, on a leaf of the book's paper (jury 1
      #20: his round portrait, not a blurred thumbnail). Flat on the paper. */
   .concierge {
@@ -203,6 +180,10 @@ const Answers = styled(Chapter)`
     padding: ${space.xs} 0;
     margin-bottom: clamp(${space.xl}, 4vw, ${space.xxxl});
     background: ${color.ivory};
+    /* The bar reaches the header above and clears the words below it. */
+    box-shadow:
+      0 -${space.lg} 0 ${color.ivory},
+      0 ${space.xs} 0 ${color.ivory};
   }
   /* The chips: a scroller (spec §3.9). Each chip takes its own width, and
      the row only scrolls when it is wider than the window. On a wide screen
@@ -450,7 +431,7 @@ export default function Questions() {
       <Seo
         title="A Story questions & answers"
         path="/questions"
-        description="Plain answers about conversations, privacy, family participation, plans and books."
+        description="Plain answers about conversations, privacy, family participation, cost and books."
         image="/og/questions.jpg"
         schema={[
           organizationSchema(),
@@ -472,23 +453,6 @@ export default function Questions() {
               What people ask before the first conversation - about calls,
               privacy, the family and the book.
             </Lead>
-            <nav className="jump" aria-label="Jump to a group of answers">
-              <ul>
-                {groups.map((g) => (
-                  <li key={g.title}>
-                    <a
-                      href={`#${anchor(g.title)}`}
-                      onClick={() => {
-                        setTopic(null);
-                        setSearch("");
-                      }}
-                    >
-                      {g.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
           <aside className="concierge" data-rise aria-label="Talk to a person">
             <img

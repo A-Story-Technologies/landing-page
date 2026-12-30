@@ -1,4 +1,4 @@
-import { FREE_LINE } from "../../lib/pricing";
+import { COST_LINE } from "../../lib/pricing";
 import { CHAPTER_COUNT, QUESTION_COUNT } from "../../lib/product";
 import { WHO_HEARS, WHO_OWNS } from "../../lib/hears";
 
@@ -33,7 +33,7 @@ export const groups = [
     items: [
       {
         q: "Who can see our stories?",
-        a: "Your archive is private by default. You decide who to invite and what to share. Public-story and contribution links are controlled by the family; contributions are reviewed before publication. See the Privacy policy for details.",
+        a: "Your archive is private by default. The storyteller decides who can see it and what is shared. Public-story and contribution links are controlled by the family; contributions are reviewed before publication. See the Privacy policy for details.",
       },
       {
         q: "Can relatives add a different version?",
@@ -45,7 +45,7 @@ export const groups = [
       },
       {
         q: "Will it ring on another phone or tablet?",
-        a: "Today, A Story rings on an iPhone. On other phones, it reminds them to write instead.",
+        a: "A Story rings on an iPhone. On other phones, it reminds them to write instead.",
       },
     ],
   },
@@ -54,7 +54,7 @@ export const groups = [
     items: [
       {
         q: "What is A Story?",
-        a: "A Story helps families build a living archive through conversation. Guided calls become memory cards to read and full transcripts. Photographs and family contributions add context, and you can turn part of the archive into a hardcover book.",
+        a: "A Story helps families build a living archive through conversation. Guided calls become memory cards to read and full transcripts. Photographs and family contributions add context, and you can turn the archive into a book, to read in the app or keep as a free PDF.",
       },
       {
         q: "Who asks the questions?",
@@ -67,11 +67,15 @@ export const groups = [
            relatives add a different version?". The old answer sent
            strangers to make an account in the browser. */
         q: "How do I start?",
-        a: "A Story starts with the A Story iPhone app, and we help you set it up. Once your family is in, everyone reads and adds through the family’s code or link, in any browser.",
+        a: "A Story is coming soon to the App Store. Join the waitlist, and we will write to you when it is ready. If your family is already in, their code or link lets you read and add in any browser.",
+      },
+      {
+        q: "When will it be ready?",
+        a: "Soon. We do not have a date to promise, so we will not guess at one. People on the waitlist hear from us when the app is on the App Store.",
       },
       {
         q: "Does my family member need to install an app?",
-        a: "To be called, yes. The calls ring in the A Story iPhone app. Your parent installs it once on their iPhone, and we help you set it up. After that, the app rings at the hour your family picked and they answer and talk. To read or add to the archive, no app is needed: any browser works, through the family’s link.",
+        a: "To be called, yes. The calls ring in the A Story iPhone app. It is coming soon to the App Store. Your parent installs it once on their iPhone, and if you get stuck you can write to us. After that, the app rings at the hour your family picked and they answer and talk. To read or add to the archive, no app is needed: any browser works, through the family’s link.",
       },
       {
         q: "Can I use A Story on a computer?",
@@ -104,7 +108,7 @@ export const groups = [
          "FREE", "A BOOK OF HER LIFE", "THE FAMILY ADDS THEIR SIDE"). */
       {
         q: "What does it cost?",
-        a: FREE_LINE,
+        a: COST_LINE + " Prices we may charge later are on the Planned prices page.",
       },
       {
         q: "Can I have the book?",
@@ -112,7 +116,7 @@ export const groups = [
       },
       {
         q: "How does giving A Story work?",
-        a: "You set up the archive for your relative and choose a good time for the first call. There is nothing to buy or redeem: your relative comes in through the family’s six-letter code, or the link that carries it. Siblings, cousins and grandchildren join free.",
+        a: "There is nothing to buy or redeem today. Once A Story is on the App Store, you set up the archive for your relative and choose a good time for the first call. Your relative comes in through the family’s six-letter code, or the link that carries it. Siblings, cousins and grandchildren join free.",
       },
     ],
   },
@@ -126,8 +130,8 @@ export const groups = [
         a: `${WHO_HEARS} ${WHO_OWNS} They decide who can see, hear or download anything.`,
       },
       {
-        q: "What happens if I cancel?",
-        a: "Your account returns to Free. Your recordings, transcripts, and photographs remain yours, your archive stays open, and invited family members retain access. Paid guided calls stop; you can keep writing and export your archive.",
+        q: "What if I stop using A Story?",
+        a: "Nothing is taken away. Your recordings, transcripts and photographs remain yours, your archive stays open, and the family you invited can still read it.",
       },
       {
         q: "Can I take the archive with me?",

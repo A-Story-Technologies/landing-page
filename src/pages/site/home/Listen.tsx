@@ -37,6 +37,7 @@ import styled from "styled-components";
 import { SCENARIOS } from "../../../lib/demoScripts";
 import { CALLS } from "../app/calls";
 import { ArrowIcon, Picture } from "../kit/kit";
+import { chocolateCloth } from "../kit/cloth";
 import { Frame, Statement, TextLink, grounds } from "../kit/kit.styles";
 import {
   gsap,
@@ -68,13 +69,13 @@ const CALL = CALLS.map((c) => {
 });
 
 const Scene = styled.section`
-  --ink: ${grounds.teal.ink};
-  --focus: ${grounds.teal.focus};
-  --focus-halo: ${grounds.teal.focusHalo};
-  --mark: ${grounds.teal.mark};
-  --label: ${grounds.teal.label};
-  --muted: ${grounds.teal.muted};
-  background: ${color.teal};
+  --ink: ${grounds.cloth.ink};
+  --focus: ${grounds.cloth.focus};
+  --focus-halo: ${grounds.cloth.focusHalo};
+  --mark: ${grounds.cloth.mark};
+  --label: ${grounds.cloth.label};
+  --muted: ${grounds.cloth.muted};
+  ${chocolateCloth};
   color: ${color.ivory};
   padding: calc(clamp(72px, 8vw, 132px) * var(--sy)) 0;
   overflow: hidden;
@@ -376,11 +377,10 @@ export default function Listen({
 
   /*
    * The exchange, played in the order it happened, each time a call is
-   * chosen (2026-10-16): the photograph is set down, her words arrive, the
-   * highlighter runs over the words she let slip, and only after that pause
-   * - A Story has heard them - does the follow-up land, from her side of the
-   * table. The CSS keyframes this replaces landed both notes 420ms apart,
-   * which read as a page loading rather than someone listening.
+   * chosen (2026-10-16): the photograph is set down, her words arrive, then
+   * the follow-up, and the highlighter runs over the words she let slip. All
+   * three notes land within half a second since 26 Dec 2026: the reply came
+   * so late that people scrolled past an empty space.
    *
    * First time through it waits for the reader to reach the table; after a
    * choice it plays at once. Under reduced motion nothing runs and the stage
@@ -423,7 +423,9 @@ export default function Listen({
         opacity: 0,
         rotation: "-=2.5",
         duration: 1,
-      }).from(".note.answer", { y: 24, opacity: 0, duration: 0.9 }, 0.3);
+      })
+        .from(".note.answer", { y: 24, opacity: 0, duration: 0.9 }, 0.15)
+        .from(".note.follow", { y: 24, x: 12, opacity: 0, duration: 0.9 }, 0.45);
       if (split?.words.length) {
         tl.fromTo(
           split.words,
@@ -432,11 +434,6 @@ export default function Listen({
           ">-0.35",
         );
       }
-      tl.from(
-        ".note.follow",
-        { y: 24, x: 12, opacity: 0, duration: 0.9 },
-        "+=0.5",
-      );
     }, stage);
     return () => {
       ctx.revert();

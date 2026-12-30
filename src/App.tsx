@@ -55,10 +55,16 @@ const YourStory = lazyRoute(
 const Story = lazyRoute("/our-story", () => import("./pages/site/OurStory"));
 const Programs = lazyRoute("/programs", () => import("./pages/site/Programs"));
 const Contact = lazyRoute("/contact", () => import("./pages/site/Contact"));
-/* Phone-first plan (2026-11-04): the one action's page, "Get the iPhone app". */
-const GetTheApp = lazyRoute(
-  "/get-the-app",
-  () => import("./pages/site/GetTheApp"),
+/* The one action's page, the way off the list, and the quiet page for a
+   memorial's guests (linked from nowhere; see StillTime.tsx). */
+const Waitlist = lazyRoute("/waitlist", () => import("./pages/site/Waitlist"));
+const WaitlistLeave = lazyRoute(
+  "/waitlist/leave",
+  () => import("./pages/site/WaitlistLeave"),
+);
+const StillTime = lazyRoute(
+  "/still-time",
+  () => import("./pages/site/StillTime"),
 );
 const Terms = lazyRoute("/terms", () => import("./components/terms"));
 const Privacy = lazyRoute("/privacy", () => import("./components/privacy"));
@@ -103,7 +109,14 @@ const RouteFallback = styled.div`
 `;
 
 /* The account doors and the thank-you page close on the slim footer (spec §1.3). */
-const SLIM_FOOTER = new Set(["/sign-in", "/sign-up", "/account", "/thanks"]);
+const SLIM_FOOTER = new Set([
+  "/sign-in",
+  "/sign-up",
+  "/account",
+  "/thanks",
+  "/waitlist/leave",
+  "/still-time",
+]);
 
 function MarketingLayout() {
   const location = useLocation();
@@ -163,6 +176,8 @@ const legacy = {
   "/why-it-matters": "/#why-a-story",
   /* The $1 reservations (and the $29 founding place, which lived on the same page) stopped on 2 November 2026; the founder asked on 3 November that the page come down. */
   "/reserve": "/pricing",
+  /* The invite page, until 30 December 2026. */
+  "/get-the-app": "/waitlist",
 };
 /** /sign-in and /sign-up: the site's own form only on the way back to /reserve. */
 function AuthDoor({ form }: { form: "sign-in" | "sign-up" }) {
@@ -219,7 +234,9 @@ function App() {
           <Route path="/our-story" element={<Story />} />
           <Route path="/programs" element={<Programs />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/get-the-app" element={<GetTheApp />} />
+          <Route path="/waitlist" element={<Waitlist />} />
+          <Route path="/waitlist/leave" element={<WaitlistLeave />} />
+          <Route path="/still-time" element={<StillTime />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/questions" element={<FAQ />} />
@@ -238,7 +255,7 @@ function App() {
           <Route path="/join/:code" element={<AppDoor door="join" path="/join" />} />
           <Route path="/c/:slug" element={<AppDoor door="contribute" path="/c" />} />
           {/* The spellings people type, and the $29-only offer's old address.
-              Kept out of `legacy` above: the contracts count those seven. */}
+              Kept out of `legacy` above: the contracts count those. */}
           <Route path="/founding" element={<Legacy to="/pricing" />} />
           <Route path="/signup" element={<Legacy to="/sign-up" />} />
           <Route path="/signin" element={<Legacy to="/sign-in" />} />

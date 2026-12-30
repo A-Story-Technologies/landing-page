@@ -48,6 +48,7 @@ var LEGACY = {
     '/faq': '/questions/',
     '/why-it-matters': '/#why-a-story',
     '/reserve': '/pricing/',
+    '/get-the-app': '/waitlist/',
 };
 
 function redirect(status, location) {

@@ -7,7 +7,6 @@
  * duplicate title or description in the document.
  */
 
-import { PRICE } from "./pricing";
 
 export const SITE = {
   name: "A Story",
@@ -231,13 +230,7 @@ export const productSchema = () => ({
   url: SITE.url,
   description:
     "An AI biographer that calls your parents, and the whole family adds their part. The calls ring in the A Story iPhone app; the family archive and the book work in any browser.",
-  offers: {
-    "@type": "Offer",
-    /* App Store build, December 2026: free, no purchases. */
-    price: "0",
-    priceCurrency: PRICE.currency,
-    description: "Free in this version, with no purchases.",
-  },
+  /* No `offers` while nothing is on sale (30 December 2026). */
 });
 
 export const breadcrumbSchema = (trail: { name: string; path: string }[]) => ({

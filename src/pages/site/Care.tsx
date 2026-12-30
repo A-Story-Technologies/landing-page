@@ -52,7 +52,7 @@ import styled from "styled-components";
 import EditorialSeo from "../../components/ui/EditorialSeo";
 import { Link } from "react-router-dom";
 import { ArrowIcon, PageOpening } from "./kit/kit";
-import { AppShot, Phone } from "./app/Phone";
+import AppScreen from "./kit/AppScreen";
 import { useReveals } from "./kit/reveals";
 import {
   Chapter,
@@ -60,7 +60,6 @@ import {
   PrimaryAnchor,
   SecondaryAnchor,
   Statement,
-  TextAnchor,
 } from "./kit/kit.styles";
 import { QuoteBand, RuledSteps } from "./rooms/Rooms";
 import DemoSection from "./kit/DemoSection";
@@ -142,21 +141,6 @@ const Call = styled.figure`
       mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
     }
   }
-`;
-
-/* The hero screen (public/app/talk.webp), drawn like the kit AppShot but
-   loaded eagerly: it is the first screen's only image, and once the
-   frame is lifted inside the crop the unloaded img sits outside the clip,
-   so a lazy load never fires (measured in headless Chromium: memory.webp
-   below requested, talk.webp never). The LCP image eager with a high
-   priority is also the taste rule (taste.md §1, vercel/commerce). */
-const HeroShot = styled.img`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: auto;
-  display: block;
 `;
 
 const Know = styled(Chapter)`
@@ -655,8 +639,8 @@ const NEED: readonly [string, string][] = [
        deal-breaker. The same three sentences as before, reordered (round 3
        fix 2 moved lib/today.ts TODAY_NOTE's first sentence here); the
        label says what the body says, and adds no claim. */
-    "An iPhone for the calls, today.",
-    "Where a resident has none, a staff member starts a conversation together with them. We help install the app. Today the calls ring in the A Story iPhone app.",
+    "An iPhone for the calls.",
+    "Where a resident has none, a staff member starts a conversation together with them. We help install the app. The calls ring in the A Story iPhone app, coming soon to the App Store.",
   ],
   ["An agreed hour.", "The app rings then, and they answer and talk."],
   [
@@ -786,23 +770,10 @@ export default function Care() {
           object={
             <Call>
               <div className="device">
-                <Phone
-                  width="100%"
-                  lightStatus
-                  label="The A Story app during a call. On screen: the question “What’s something you remember Rose always doing?”, a button “Rose is here with me”, and “Listening — just start talking”."
-                >
-                  <HeroShot
-                    src="/app/talk.webp"
-                    alt=""
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </Phone>
+                <AppScreen name="call" sizes="320px" priority />
               </div>
               <figcaption>
-                A call in the A Story app: it asks, then listens. Someone can
-                sit beside them.
+                A Story calling, with a question from a grandchild.
               </figcaption>
             </Call>
           }
@@ -841,21 +812,11 @@ export default function Care() {
         <Frame className="row">
           <figure className="shot" data-rise="settle">
             <div className="device">
-              {/* Phone-first fix 3 (item 3, Denise #4): the memory capture
-                  showed a "Public" badge on a resident's memory; this is
-                  the person page (public/app/person.webp), whose band shows
-                  "Living · Details are for the family only" and no
-                  Public, delete or save-date chrome. */}
-              <Phone
-                width="100%"
-                label="A person’s page in the A Story app: Rose Miller, your grandmother, born 1945, marked “Details are for the family only”, with a few lines about her life."
-              >
-                <AppShot name="person" />
-              </Phone>
+              <AppScreen name="memories" sizes="320px" />
             </div>
             <figcaption>
-              A person’s page in the app: who she is, with details kept for
-              the family only.
+              A resident’s stories in the app, kept chapter by chapter.
+              Rose is a sample.
             </figcaption>
           </figure>
           <div className="words">
@@ -882,11 +843,6 @@ export default function Care() {
                 ],
               ]}
             />
-            <p className="film">
-              <TextAnchor href="/how-it-works#film">
-                See a call become a book&nbsp;·&nbsp;49&nbsp;s
-              </TextAnchor>
-            </p>
           </div>
         </Frame>
       </Know>

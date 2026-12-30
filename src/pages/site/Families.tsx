@@ -53,7 +53,7 @@ import {
   space,
   type,
 } from "../../styles/theme";
-import { START_HREF, START_LABEL } from "../../lib/app";
+import { AVAILABLE_LINE, START_HREF, START_LABEL } from "../../lib/app";
 
 /* ── The reasons ───────────────────────────────────────────────────────── */
 
@@ -165,7 +165,7 @@ const REASONS: ReasonCard[] = [
     ),
     text: "You may know where they grew up without knowing what it felt like. They install A Story on their iPhone once, you choose a comfortable hour, and the call rings in the app.",
     action: (
-      <TextLink to="/how-it-works#calls">See a sample call</TextLink>
+      <TextLink to="/how-it-works#calls">Read a sample call</TextLink>
     ),
     photo: {
       id: "09",
@@ -199,7 +199,7 @@ const REASONS: ReasonCard[] = [
     /* Round 3 (B2, Tuan): one rule for code and link. The six-letter code
        and the link that carries it are the same door (index.html:80-81,
        lib/app.ts:17: /join/CODE and ?ref=CODE both open the family tree). */
-    text: "Invite the family at no extra cost. Your six-letter code, or the link that carries it, brings anyone into the family tree, and up to four iPhones can share one call in the app. Each version is kept in the teller’s name, and nobody’s replaces anybody else’s.",
+    text: "Invite the family at no extra cost. Your six-letter code, or the link that carries it, brings anyone into the family tree. Each version is kept in the teller’s name, and nobody’s replaces anybody else’s.",
     action: (
       <TextLink to="/how-it-works">See what the family adds</TextLink>
     ),
@@ -309,15 +309,15 @@ const TILTS = [-1.2, 0, 0.8, 0, -0.9];
    plans that renew is left out; /questions keeps the whole answer. No gift
    button, card, note or date (blocked on Daniel). */
 const GIFT_STEPS = [
-  /* Phone-first plan task 4: the first step is the invite (plan :13, :16);
+  /* Phone-first plan task 4: the first step is the waitlist;
      the other two are faqData.ts "How does giving A Story work?". */
-  "Ask for an invite to the A Story iPhone app.",
-  "Set up the archive for your relative, free.",
+  "Join the waitlist. We write to you when A Story is on the App Store.",
+  "Set up the archive for your relative.",
   "Choose a good time for the first call.",
 ];
 /* App Store build, December 2026: no purchases (phone-app
    docs/APP-STORE-TEXT.md, "FREE" and "THE FAMILY ADDS THEIR SIDE"). */
-const GIFT_ONCE = "There is nothing to buy. Siblings, cousins and grandchildren join free.";
+const GIFT_ONCE = "Nothing is on sale yet. The book comes as a PDF; printed copies are not on sale yet.";
 /** Questions.tsx:431, word for word. */
 const DANIEL = "Daniel answers every email himself.";
 
@@ -507,7 +507,7 @@ function OccasionsRoom() {
         </div>
         <div className="gift" id="giving" data-rise>
           <div className="gift-card">
-            <h3>Giving it today</h3>
+            <h3>Giving A Story</h3>
             <ol>
               {GIFT_STEPS.map((s) => (
                 <li key={s}>{s}</li>
@@ -539,14 +539,6 @@ function OccasionsRoom() {
               {DANIEL}{" "}
               <TextLink to="/our-story">Our story</TextLink>
             </p>
-            <div className="gift-actions">
-              {/* The film, written for the gift buyer (spec §2.1: in-section
-                  links are written for their reader; the /pricing form,
-                  Pricing.tsx:1433). 49 s: CHIEF-LOG film table, 49.408 s. */}
-              <TextLink to="/how-it-works#film">
-                Watch the 49-second film
-              </TextLink>
-            </div>
           </div>
         </div>
       </Frame>
@@ -620,14 +612,13 @@ function PhoneRoom() {
             <dt>Yes</dt>
             <dd>
               The calls ring in the A Story app on it, at the hour your family
-              picked. They install it once, and we help you set it up.
+              picked. They install it once, when A Story is on the App Store. If you get stuck, write to us.
             </dd>
           </div>
           <div>
             <dt>No</dt>
             <dd>
-              Today, A Story rings on an iPhone. On other phones
-              it reminds them to write instead, and the family reads and adds
+              A Story rings on an iPhone. On other phones it reminds them to write instead, and the family reads and adds
               in any browser.
             </dd>
           </div>
@@ -725,7 +716,7 @@ export default function Families() {
               {/* Phone-first plan task 4 (sources: lib/today.ts:13,
                   faqData.ts:40 and :44, plan :16). */}
               A Story rings them in its iPhone app and asks about their life.
-              The whole family reads and adds, free.
+              The whole family reads and adds. {AVAILABLE_LINE}
             </>
           }
           actions={
@@ -753,7 +744,7 @@ export default function Families() {
               alt="A grandmother unwrapping an A Story book beside her granddaughter"
               sizes="(max-width: 860px) 92vw, 52vw"
               tilt={-1.4}
-              caption="Her birthday, and the first question"
+              caption="Her birthday. The book is a PDF today"
               priority
             />
           }

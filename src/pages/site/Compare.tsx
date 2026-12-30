@@ -182,6 +182,10 @@ export default function Compare() {
             From each company’s public pages, {AS_OF}. Features change; we
             update this as they do.
           </p>
+          <p className="note">
+            What A Story does not do yet: ring a phone that is not an iPhone,
+            or sell a printed book.
+          </p>
           <Actions>
             <PrimaryAnchor href={START_HREF}>
               {START_LABEL} <ArrowIcon />
@@ -195,7 +199,7 @@ export default function Compare() {
         </Frame>
       </Matrix>
 
-      <Moment ref={moment} $ground="teal" aria-labelledby="moment-title">
+      <Moment ref={moment} $ground="cloth" aria-labelledby="moment-title">
         <Frame className="grid">
           <div>
             <h2 id="moment-title" data-lines>

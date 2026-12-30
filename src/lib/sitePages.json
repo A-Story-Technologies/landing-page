@@ -5,8 +5,8 @@
     "og": "home",
     "photo": "34",
     "phrase": [
-      "Every family has",
-      "more to tell."
+      "The AI biographer",
+      "for families."
     ]
   },
   {
@@ -15,8 +15,8 @@
     "og": "how-it-works",
     "photo": "33",
     "phrase": [
-      "What happens after you",
-      "send the link."
+      "A Story calls.",
+      "They just talk."
     ]
   },
   {
@@ -51,12 +51,12 @@
   },
   {
     "path": "/pricing",
-    "name": "Free in this version",
-    "og": "home",
+    "name": "Planned prices",
+    "og": "pricing",
     "photo": "38",
     "phrase": [
-      "A Story is free",
-      "in this version."
+      "Planned prices.",
+      "Nothing is on sale yet."
     ]
   },
   {
@@ -65,8 +65,8 @@
     "og": "compare",
     "photo": "S01",
     "phrase": [
-      "Not a diary.",
-      "A documentary."
+      "A Story, beside",
+      "the others."
     ]
   },
   {
@@ -129,13 +129,13 @@
     ]
   },
   {
-    "path": "/get-the-app",
-    "name": "Get the iPhone app",
-    "og": "get-the-app",
+    "path": "/waitlist",
+    "name": "Join the waitlist",
+    "og": "waitlist",
     "photo": "27",
     "phrase": [
-      "Every life holds a story",
-      "worth keeping."
+      "Coming soon to",
+      "the App Store."
     ]
   },
   {

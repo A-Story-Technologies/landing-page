@@ -151,7 +151,8 @@ const upcomingDays = (now = new Date()): string[] => {
   while (out.length < 8) {
     d.setDate(d.getDate() + 1);
     const wd = d.getDay();
-    if (wd === 0 || wd === 6) continue;
+    const day = `${d.getMonth() + 1}/${d.getDate()}`;
+    if (wd === 0 || wd === 6 || ["1/1", "12/24", "12/25"].includes(day)) continue;
     if (skip > 0) {
       skip -= 1;
       continue;
