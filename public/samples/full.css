@@ -49,6 +49,10 @@
 .fb-toc i{font-size:2.3cqw;color:#6B5446;margin-left:1.4cqw}
 .fb-rec{display:grid;grid-template-columns:27cqw 1fr;gap:5cqw;margin-top:6cqw;font-size:2.75cqw;line-height:1.72}
 .fb-rec .how{font-size:3.3cqw;line-height:1.46}
+.fb-led{width:100%;border-collapse:collapse;margin-top:6cqw;font-size:3.3cqw;line-height:1.2;font-variant-numeric:lining-nums tabular-nums}
+.fb-led td{padding:1.75cqw 0;border-top:1px solid rgba(43,33,23,.22);vertical-align:baseline}
+.fb-led td:first-child{width:11cqw;font-style:italic;color:#6B5446}
+.fb-led td:last-child{text-align:right}
 .fb-qa{columns:2;column-gap:5cqw;margin-top:4cqw;font-size:2.4cqw;line-height:1.4}
 .fb-qa div{break-inside:avoid;padding-bottom:2.5cqw}
 .fb-qa i{display:block;color:#6B5446}
@@ -57,6 +61,9 @@
 .fb-fam h4{font:500 3.1cqw/1.2 var(--f-body);margin:0 0 .8cqw}
 .fb-fam h4 i{font-weight:400;font-size:2.2cqw;color:#6B5446;margin-left:1cqw}
 .fb-fam p+p{text-indent:1.3em}
+.fb-solo .fb-fam{margin-top:0;font-size:2.9cqw;line-height:1.46}
+.fb-solo .fb-fam h4{font-size:5.6cqw;line-height:1.06;margin-bottom:3.2cqw}
+.fb-solo .fb-fam h4 i{display:block;font-size:2.35cqw;line-height:1.3;margin:1.1cqw 0 0}
 .fb-letter{font-size:2.72cqw;line-height:1.5}
 .fb-letter .to{font-size:3.4cqw;padding-bottom:2.4cqw}
 .fb-letter .txt p+p{text-indent:1.3em}
@@ -100,12 +107,18 @@
 .flow .fb-toc i{font-size:17px;margin:0;white-space:nowrap}
 .flow .fb-rec{display:block;margin-top:22px;font-size:20px;line-height:1.7}
 .flow .fb-rec .how{font-size:22px;line-height:1.5;margin-top:22px}
+.flow .fb-led{margin-top:22px;font-size:21px}
+.flow .fb-led td{padding:12px 0}
+.flow .fb-led td:first-child{width:58px}
 .flow .fb-qa{columns:1;margin-top:20px;font-size:20px;line-height:1.45}
 .flow .fb-qa div{padding-bottom:20px}
 .flow .fb-fam{margin-top:22px;font-size:19px;line-height:1.55}
 .flow .fb-fam section+section{margin-top:30px}
 .flow .fb-fam h4{font-size:24px;margin-bottom:8px}
 .flow .fb-fam h4 i{display:block;font-size:18px;margin:2px 0 0}
+.flow .fb-solo .fb-fam{margin-top:0;font-size:19px;line-height:1.55}
+.flow .fb-solo .fb-fam h4{font-size:34px;line-height:1.08;margin-bottom:22px}
+.flow .fb-solo .fb-fam h4 i{font-size:18px;margin-top:8px}
 .flow .fb-letter{font-size:20px}
 .flow .fb-letter .to{font-size:25px;padding-bottom:16px}
 .flow .fb-end{text-align:center;padding-block:56px}
