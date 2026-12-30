@@ -141,6 +141,9 @@ export default function Footer({ variant }: { variant?: "slim" }) {
             <p className="footer-contact">
               <a href={CONTACT.general}>{SITE.email}</a>
             </p>
+            <p className="footer-contact">
+              For an organization? <Link to="/contact">Write to us</Link>
+            </p>
           </div>
 
           <nav className="gf-footer-links" aria-label="Site">
