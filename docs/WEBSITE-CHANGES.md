@@ -3,7 +3,7 @@
 The site now says one thing: A Story is coming soon to the App Store, and you can join the waitlist.
 
 - **Before:** tag `website-full-2026-12-29` and branch `website-full-launch`, commit 6c256a7, Amplify job 26. Pictures of every page are in `docs/website-2026-12-29/`.
-- **After:** branch `waitlist`. It starts from `claude/site-better` (26 December), which adds the December app screens and takes out claims we could not prove. Daniel had not yet approved that branch, so please look at it as well.
+- **After:** branch `waitlist`, merged to `main` on 30 December. Preview: https://preview.d2wz8ykswetaqq.amplifyapp.com (its form writes to the real list). It starts from `claude/site-better` (26 December), which adds the December app screens and takes out claims we could not prove. Daniel had not yet approved that branch, so please look at it as well.
 
 ## Page by page
 
