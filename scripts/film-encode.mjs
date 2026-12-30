@@ -11,7 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const VERSION = "v7.8";
+const VERSION = "v7.10";
 const POSTER_AT = "1.5";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const film = resolve(

@@ -1,7 +1,7 @@
 /**
  * The film's captions and transcript, from one source (design spec §2.4).
  *
- * Reads the timings the v7.8 render actually used (approved 29 Dec 2026),
+ * Reads the timings the v7.10 render actually used (29 Dec 2026),
  * a-story-demo-video/studio/src/v7/vo-words.json, and the music
  * credit from a-story-demo-video/brief/credits.md ("Video description").
  *
@@ -38,7 +38,7 @@ if (!credit?.startsWith("Music:")) {
 /* emma is A Story's own voice in the film; ava is the narrator. */
 const VOICE = { emma: "A Story" };
 
-/** Spoken lines in v7.8. A new cut changes this on purpose. */
+/** Spoken lines in v7.10. A new cut changes this on purpose. */
 const LINES = 11;
 
 const lines = vo.lines.map((l) => ({
@@ -55,6 +55,15 @@ if (lines.length !== LINES) {
 if (lines.some((l) => /coming soon/i.test(l.text))) {
   throw new Error("vo-words.json still contains the removed v18 line");
 }
+
+/* Words the film only shows, which a listener or reader must get too:
+ * printed books cannot be ordered yet, and the app is by invite. Times and
+ * words from Film7.tsx (PrintNote, end card) and cta.ts in the film repo. */
+lines.push(
+  { id: "s1", speaker: "On screen", text: "Printing opens soon.", start: 35.49, end: 37.4 },
+  { id: "s2", speaker: "On screen", text: "Ask for an invite. astoryapp.com", start: 41.25, end: 44.2 },
+);
+lines.sort((a, b) => a.start - b.start);
 
 const stamp = (s) => {
   const ms = Math.round(s * 1000);
@@ -74,7 +83,7 @@ const vtt =
     .map(
       (l) =>
         `${l.id}\n${stamp(l.start)} --> ${stamp(l.end)}\n` +
-        (l.speaker ? `<v ${l.speaker}>${esc(l.text)}` : esc(l.text)),
+        (l.speaker ? `<v ${l.speaker}>${l.id.startsWith("s") ? `[${esc(l.text)}]` : esc(l.text)}` : esc(l.text)),
     )
     .join("\n\n") +
   "\n";

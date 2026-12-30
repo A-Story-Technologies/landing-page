@@ -72,11 +72,25 @@
       "end": 35.485
     },
     {
+      "id": "s1",
+      "speaker": "On screen",
+      "text": "Printing opens soon.",
+      "start": 35.49,
+      "end": 37.4
+    },
+    {
       "id": "v17",
       "speaker": null,
       "text": "A Story. Your family's living memories.",
       "start": 38.085,
       "end": 41.249
+    },
+    {
+      "id": "s2",
+      "speaker": "On screen",
+      "text": "Ask for an invite. astoryapp.com",
+      "start": 41.25,
+      "end": 44.2
     }
   ],
   "credit": "Music: original score for A Story. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0, creativecommons.org/licenses/by/3.0), via FreePats (freepats.zenvoid.org)."
