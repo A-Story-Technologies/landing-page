@@ -13,7 +13,6 @@ function fail(m) { console.log("FAIL  " + m); errors++; }
 function warn(m) { console.log("warn  " + m); }
 const words = (s) => String(s || "").replace(/<[^>]+>/g, "").trim().split(/\s+/).filter(Boolean).length;
 const fold = (s) => String(s || "").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
-const IMG = ["paint", "paintd", "kiss", "beach", "beachd"];
 const ERAS = ["Where we come from","Childhood","Growing up","Love & family","Work & making a living","The world we lived through","When everything changed","Faith & what carried me","Looking back"];
 const BANNED = /(legacy|memoir|we asked|a story asked|nine minutes|going deeper|the lesson|still alive|testament to|not just .* but|tapestry|pivotal|summary)/i;
 
@@ -36,12 +35,12 @@ for (const c of B.chapters || []) {
       let budget = i === 0 ? 140 : 220;
       if (photosOn(i)) budget = i === 0 ? 90 : 140;
       if (i === m.faces.length - 1) { budget -= 60 * (m.sides || []).length; if (m.voice) budget -= 40; }
-      if (w > budget) fail(`${m.id} face ${i + 1}: ${w} words > budget ${budget}`);
+      if (B.standard !== "full" && w > budget) fail(`${m.id} face ${i + 1}: ${w} words > budget ${budget}`);
       for (const p of f) if (BANNED.test(p)) fail(`${m.id}: banned phrase in "${p.slice(0, 60)}…"`);
       for (const p of f) if (/^\s*[“"]?(What|Why|How|When|Where|Who|Did|Was|Were|Is|Do|Does)\b[^.]*\?\s*$/.test(p)) fail(`${m.id}: a paragraph that is only a question`);
     });
     if (m.headnote && BANNED.test(m.headnote)) fail(`${m.id}: banned phrase in headnote`);
-    for (const p of m.photos || []) { nPhotos++; if (String(p.img).startsWith("/mission/")) { if (!fs.existsSync("public" + p.img)) fail(`${m.id}: no file public${p.img}`); if (!(p.ratio > 0)) fail(`${m.id}: a library photo needs ratio (width/height)`); } else if (!IMG.includes(p.img)) fail(`${m.id}: unknown photo key ${p.img}`); if (!p.caption) fail(`${m.id}: photo without caption`); }
+    for (const p of m.photos || []) { nPhotos++; if (/^\/(mission|samples\/photos)\//.test(p.img)) { if (!fs.existsSync("public" + p.img)) fail(`${m.id}: no file public${p.img}`); if (!(p.ratio > 0)) fail(`${m.id}: a library photo needs ratio (width/height)`); } else fail(`${m.id}: unknown photo key ${p.img}`); if (!p.caption) fail(`${m.id}: photo without caption`); }
     for (const s of m.sides || []) { nSides++; if (!s.heading || !s.body || !s.by) fail(`${m.id}: side needs heading, body, by`); if (words(s.body) > 80) fail(`${m.id}: side ${words(s.body)} words > 80`); if (!/^[A-Z][^,]+, (his|her) .+/.test(s.by)) warn(`${m.id}: side.by should read "Full Name, her daughter"`); if (!/ remembers it (too|differently)/.test(s.heading)) warn(`${m.id}: side.heading should be "<First name> remembers it too" or "… differently"`); }
     if (m.voice) { nVoice++; if (!m.voice.rec || !m.voice.len || !m.voice.quote) fail(`${m.id}: voice needs rec, len, quote`); }
     if (m.kept) { const all = fold(m.faces.flat().join(" ")); if (!all.includes(fold(m.kept))) fail(`${m.id}: kept line is not a verbatim span of her words`); }
@@ -70,6 +69,11 @@ if (B.standard === "full") {
   if (own < 5000) fail(`own words: ${own}, want 5,000 or more`);
   if (B.chapters.length < 5 || B.chapters.length > 6) fail(`chapters: ${B.chapters.length}, want 5 or 6`);
   for (const c of B.chapters) if (c.memories.length < 3) fail(`chapter "${c.era}" has ${c.memories.length} memories, want 3 or more`);
+  const shown = []; (function walk(o) { if (o && typeof o === "object") { if (o.img) shown.push(o); Object.values(o).forEach(walk); } })({ ...B, cover: null });
+  console.log(`photographs inside the covers ${shown.length}`);
+  if (shown.length < 20) fail(`photographs: ${shown.length}, want 20 or more`);
+  for (const p of shown) { if (!fs.existsSync("public" + p.img)) fail(`no file public${p.img}`); if (!p.caption) fail(`${p.img}: no caption`); if (shown.filter((x) => x.img === p.img).length > 1) fail(`${p.img} is printed twice`); }
+  for (const c of B.chapters) { if (!c.photo) fail(`chapter "${c.era}" has no opening photograph`); for (const m of c.memories) if ((m.photos || []).length !== 1) fail(`${m.id}: a full book prints one photograph beside each story`); }
   const seen = new Map(); // everything printed inside the covers
   const inside = [...[...mem.values()].flatMap((m) => [...m.faces.flat(), ...(m.sides || []).map((x) => x.body), ...(m.photos || []).map((p) => p.caption)].map((t) => [m.id, t])),
     ...(B.epigraph ? [["epigraph", B.epigraph.text]] : []), ["dedication", B.dedication.text], ...B.learned.flatMap((g) => g.quotes.map((x) => ["learned", x.text])),

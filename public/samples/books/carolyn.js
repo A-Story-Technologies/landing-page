@@ -2,14 +2,20 @@ DATA.carolyn = {
   id: "carolyn", standard: "full", name: "Carolyn", full: "Carolyn Bennett", family: "the Bennett family",
   pronoun: "she", poss: "her",
   born: "April 23, 1960", place: "Holland, Michigan",
-  cover: { title: "MOMENTS & MEMORIES", date: "APRIL 23, 2026", names: "Carolyn & Dylan", motto: "Finish the parade." },
+  cover: { title: "MOMENTS & MEMORIES", date: "APRIL 23, 2026", names: "Carolyn & Dylan", motto: "Finish the parade.", photo: "/samples/photos/carolyn/picnic.webp" },
   title: "Moments & Memories",
   subtitle: "The life of Carolyn Bennett",
   dedication: { text: "For Dylan, who made me a mother, and for Ellie and Sam, who made me a grandmother. The three best promotions I ever got.", sig: "Carolyn" },
   epigraph: null,
+  opening: { img: "/samples/photos/carolyn/beach.webp", ratio: 1.78, caption: "Tunnel Park." },
+  photos: {
+    little: { img: "/samples/photos/carolyn/light.webp", ratio: 1, caption: "The lighthouse at the end of the pier." },
+    family: { img: "/samples/photos/carolyn/paintings.webp", ratio: 1, caption: "The box under the bed.", set: true },
+    letter: { img: "/samples/photos/carolyn/envelope.webp", ratio: 1, caption: "The table, in Dylan’s kitchen now." }
+  },
 
   chapters: [
-    { era: "Where we come from", memories: [
+    { era: "Where we come from", photo: { img: "/samples/photos/carolyn/street.webp", ratio: 1.78, caption: "Four blocks from Lake Macatawa.", phonePos: "70% 50%" }, memories: [
       { id: "m1", title: "Bread and the lake", dateline: "1966 · aged 6",
         faces: [
           [ "Yeast and the lake. That’s the honest answer. Mom baked bread every Saturday whether we needed it or not, and our house sat four blocks from Lake Macatawa, close enough that when the wind came off the water it went right through the screen door.",
@@ -17,7 +23,7 @@ DATA.carolyn = {
           [ "Everything important in my life got decided at a kitchen table. I just didn’t know it yet. Because nobody could leave. You sat down, you ate, you talked. When Tom got in trouble, it was settled there. When I told them I was marrying Rick, that was there too. You can’t walk away from a table in the middle of dinner. That’s the whole point of it.",
             "That table is in Dylan’s kitchen now. I couldn’t let anyone throw it out. The family still eats dinner at it, and the phones go in the bread box. That one is my rule." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/kitchen.webp", ratio: 1, caption: "The kitchen, four blocks from the lake." } ],
         kept: "You can’t walk away from a table in the middle of dinner.",
         sides: [],
         voice: { rec: "Oct 9, 2025", len: "0:38", quote: "Yeast and the lake. That’s the honest answer." },
@@ -31,7 +37,7 @@ DATA.carolyn = {
           [ "Afterward the men went out on the porch and looked up at it, the actual moon, like they might see something. Grandpa stayed in his chair. I brought him his coffee and he said, ‘My father came over on a boat with a goat on it.’ I had no idea what to do with that. I still think about the goat.",
             "I cry at every school concert now. Ellie has stopped being embarrassed. I tell her to blame Grandpa Walsh." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/moon.webp", ratio: 1, caption: "Grandpa Walsh’s front room, July 1969.", set: true } ],
         kept: "I understood it was because of something good, and I didn’t know that was allowed.",
         sides: [],
         voice: null,
@@ -45,14 +51,14 @@ DATA.carolyn = {
             "I’ve thought about it a lot. He wasn’t complaining. I think he wanted somebody to have seen it. He never took Tom. Tom asked me once what it looked like in there, and I could tell it bothered him, so I said there wasn’t much to see.",
             "He bought one chair from that plant, with a nick in the back so they let it go cheap. When company came he’d turn it upside down to show them the legs. Anne has it. I’d like it, if I’m honest. I’ve never told her. I suppose she’ll read this." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/chair.webp", ratio: 1, caption: "The chair with the nick in the back." } ],
         kept: "I think he wanted somebody to have seen it.",
         sides: [],
         voice: null,
         plate: null }
     ]},
 
-    { era: "Growing up", memories: [
+    { era: "Growing up", photo: { img: "/samples/photos/carolyn/alley.webp", ratio: 1.78, caption: "The alley, and the can on a string.", phonePos: "62% 50%" }, memories: [
       { id: "m2", title: "Tulip Time, 1968", dateline: "May 1968 · aged 8",
         faces: [
           [ "Tell Ellie it was Tulip Time, 1968. I was eight. First year dancing. You know the wooden shoes? Klompen. They’re heavy and they do not bend.",
@@ -61,7 +67,7 @@ DATA.carolyn = {
           [ "I think I knew that if I stopped, I’d remember it as the day I failed. If I kept going, it would just be a story. Eight years old and I worked that out on Eighth Street. I’ve used it ever since: the first week at the bakery, the winter Mom was sick. You finish the parade.",
             "Ellie danced it in 2024, in her great-grandmother’s apron. Both shoes stayed on. I was almost disappointed." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/shoe.webp", ratio: 1, caption: "Eighth Street, after the parade." } ],
         kept: "You finish the parade.",
         sides: [],
         voice: { rec: "Oct 16, 2025", len: "0:31", quote: "Tell Ellie it was Tulip Time, 1968." },
@@ -76,7 +82,7 @@ DATA.carolyn = {
             "When I had Dylan I understood the porch. At the time I just thought, oh good, she isn’t mad.",
             "We kept the swear, the three of us, for forty-six years. I told Mom that last winter, when she was in bed. She said, ‘I had the boot, Carolyn.’" ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/ice.webp", ratio: 1, caption: "Lake Macatawa, January. The boot is still out there.", set: true } ],
         kept: "People think ice cracks, but it sings first.",
         sides: [],
         voice: null,
@@ -91,7 +97,7 @@ DATA.carolyn = {
             "The last letter is from March of 2009. She’d been sick a long while by then, and her handwriting had gone small. She asked for the rye recipe. I sent it, and it was her daughter who wrote back.",
             "I’ve got all of Patty’s in a shoebox. I don’t know what happened to mine. I’ve thought about asking the daughter. I haven’t." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/letters.webp", ratio: 1, caption: "Thirty-eight years of Patty." } ],
         kept: "We were always a little shy for the first hour.",
         sides: [],
         voice: null,
@@ -106,14 +112,14 @@ DATA.carolyn = {
             "Do I mind? Some days. I wouldn’t have had the shop, and I wouldn’t give back the shop. But I’d have liked to find out if I was any good.",
             "I still have the page. ‘Yes. More.’ I’m about seventy percent sure she wrote that on everybody’s." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/notebook.webp", ratio: 1, caption: "One of the two notebooks." } ],
         kept: "But I’d have liked to find out if I was any good.",
         sides: [],
         voice: null,
         plate: null }
     ]},
 
-    { era: "Love & family", memories: [
+    { era: "Love & family", photo: { img: "/samples/photos/carolyn/tent.webp", ratio: 1.78, caption: "The church parking lot, June 1982.", phonePos: "62% 50%" }, memories: [
       { id: "m18", title: "One cinnamon roll", dateline: "August 1980 · aged 20",
         faces: [
           [ "I was closing up at the counter, the old place on River Avenue, and this fellow came in with grease up to his elbows and asked if we had anything left. We had one cinnamon roll and it was two days old. I told him so. He bought it, ate it standing there, said, ‘That’s terrible,’ and put a dollar in the jar.",
@@ -121,7 +127,7 @@ DATA.carolyn = {
           [ "For our first date he took me to see his mother’s furnace. He’d put it in himself. I’m serious. I came home and Mom said, ‘Well, how was it?’ and I said, ‘It was a furnace,’ and she said, ‘Was it a good one?’ And it was.",
             "He isn’t a talker. I used to wish he was. There was a stretch when Dylan was small that I thought I’d go out of my mind with the quiet. We had words about it. I had words. He went out and changed the oil. We never really settled that one, to tell you the truth. He still goes out to the garage, and I still follow him out there and finish what I was saying." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/roll.webp", ratio: 1, caption: "River Avenue. Two days old." } ],
         kept: "I still follow him out there and finish what I was saying.",
         sides: [
           { heading: "Rick remembers it differently",
@@ -139,7 +145,7 @@ DATA.carolyn = {
           [ "Vows are words. Anybody can say them in a dry church. The umbrella was what he did when nobody asked and it cost him something. He was soaked. His dinner was cold. I’ve watched for that my whole life, in friends, in the boys Dylan brought home. Who holds the umbrella when it’s inconvenient.",
             "I told Dylan that the morning she married Mark. Mark has heard about the umbrella more times than he can count. It’s still in the hall closet, the white one. Ask about it." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/umbrella.webp", ratio: 1, caption: "The white one, in the hall closet." } ],
         kept: "Who holds the umbrella when it’s inconvenient.",
         sides: [
           { heading: "Rick remembers it differently",
@@ -151,18 +157,15 @@ DATA.carolyn = {
 
       { id: "m5", title: "Tunnel Park", dateline: "Summer 1986 · aged 26",
         faces: [
-          [ "The beach one. Tunnel Park, 1986. Anne took it. I’m holding Dylan and I look like I haven’t slept in a year, which I hadn’t.",
+          [ "The one on my dresser. Tunnel Park, 1986. Anne took it. I’m holding Dylan and I look like I haven’t slept in a year, which I hadn’t.",
             "We spent every summer weekend out there. Egg salad sandwiches, those terrible orange sodas Dylan loved, and we’d stay until the lifeguard went home." ],
           [ "She was two and sure she could walk into Lake Michigan and keep going. I chased her down the sand with my sandals in one hand. The second I caught her, Anne said ‘Carolyn!’ and I turned around.",
             "When I look at it now I see the happiest I have ever been. I didn’t know it then. I was tired. I was always thinking about the next thing. Happiness doesn’t announce itself. It just looks like a normal Saturday. I wish somebody had tapped me on the shoulder and said, Carolyn, this is it. Pay attention." ]
         ],
-        photos: [
-          { img: "beach", pos: "50% 30%", caption: "Me and Dylan, Tunnel Park, 1986. Anne took it. The happiest I have ever been. I didn’t know it then.", face: 0 },
-          { img: "beachd", pos: "62% 18%", caption: "The same afternoon. Sandals in one hand, Dylan in the other.", face: 1 }
-        ],
+        photos: [ { img: "/samples/photos/carolyn/picnic.webp", ratio: 1, caption: "Tunnel Park, summer 1986." } ],
         kept: "Happiness doesn’t announce itself. It just looks like a normal Saturday.",
         sides: [],
-        voice: { rec: "Nov 9, 2025", len: "2:14", quote: "The beach one. Tunnel Park, 1986. Anne took it." },
+        voice: { rec: "Nov 9, 2025", len: "2:14", quote: "Tunnel Park, 1986. Anne took it." },
         plate: null },
 
       { id: "m4", title: "The easel", dateline: "Summer 1987 · aged 27",
@@ -173,10 +176,7 @@ DATA.carolyn = {
             "Because a mother forgets. You think you’ll always remember who they were at three, and then they’re thirteen and you can’t picture it. The paintings were proof. She was a loud, messy, happy little girl who painted the dog purple. I didn’t want anyone to forget that. Including her.",
             "Dylan keeps a box for Ellie and one for Sam now, under the same kind of bed." ]
         ],
-        photos: [
-          { img: "kiss", pos: "50% 35%", caption: "Dylan at seven months, 1984. Rick took this one. He always said it was the only good photograph he ever took, and he was right.", face: 0 },
-          { img: "paint", pos: "50% 40%", caption: "Dylan at the easel Rick built, Pine Avenue, summer 1987.", face: 1 }
-        ],
+        photos: [ { img: "/samples/photos/carolyn/easel.webp", ratio: 1, caption: "The easel Rick built, and the dog.", set: true } ],
         kept: "I kept every painting in a box under our bed. I still have the box.",
         sides: [],
         voice: null,
@@ -189,7 +189,7 @@ DATA.carolyn = {
             "I learned that being scared and being brave happen at the same time. You don’t get to wait for one to finish. I was scared the whole time, and I still knew where her other sock was.",
             "And Ellie, she was fine. She’s your mother. She still hates hospitals. I grew Carol’s kind of beans for years. They never did a thing in our soil." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/hospital.webp", ratio: 1, caption: "Holland Hospital, the fourth night." } ],
         kept: "You don’t get to wait for one to finish.",
         sides: [],
         voice: { rec: "Jan 12, 2026", len: "1:52", quote: "Yes, honey. March 1989." },
@@ -202,7 +202,7 @@ DATA.carolyn = {
             "That was the first day the bakery felt like it was really ours." ],
           [ "We’ve done it in pieces every Thanksgiving since. Ellie thought that was just a recipe. It is now, honey." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/turkey.webp", ratio: 1, caption: "The bakery ovens, Thanksgiving 1996." } ],
         kept: null,
         sides: [
           { heading: "Rick remembers it differently",
@@ -227,14 +227,14 @@ DATA.carolyn = {
             "And then one morning on the way to school you said, ‘Did you and Grandma ever fight?’ Just like that, looking out the window. I had to pull over by the water tower. I said yes. I told you about the forms I never turned in, and how I’d blamed her for it when it was me. We were forty minutes late and I wrote you a note that said car trouble.",
             "I don’t know what it was really about. You’ve never said. It wasn’t the towels." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/tower.webp", ratio: 1, caption: "By the water tower." } ],
         kept: "I liked the hair.",
         sides: [],
         voice: null,
         plate: null }
     ]},
 
-    { era: "Work & making a living", memories: [
+    { era: "Work & making a living", photo: { img: "/samples/photos/carolyn/night.webp", ratio: 1.78, caption: "Four in the morning.", phonePos: "82% 50%" }, memories: [
       { id: "m6", title: "Ruth’s Table", dateline: "September 1994 · aged 34",
         faces: [
           [ "Honestly? I was tired of making someone else’s bread. I’d worked the counter at other places since I was seventeen. And Mom’s recipes were better. That’s not pride, that’s just true.",
@@ -242,12 +242,13 @@ DATA.carolyn = {
           [ "The first day we sold out of bread by ten. The second day we sold four loaves. The first day is a party and the second day is the truth. Everybody comes once to see what you are. You have to earn the second visit. So I learned every customer’s name and how they liked their bread sliced. By the end of that first year the four-loaf days were gone.",
             "I got up at four in the morning for twenty-five years, and I would do every one of them again. The last day at the counter was June of 2019. The R came home with me. It’s on the kitchen wall. The rest of the sign I let go." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/letter.webp", ratio: 1, caption: "The R, on the kitchen wall." } ],
         kept: "The first day is a party and the second day is the truth.",
         sides: [],
         voice: { rec: "Dec 7, 2025", len: "0:52", quote: "Honestly? I was tired of making someone else’s bread." },
         plate: { kind: "recipe",
           title: "Sunday Lemon Cake",
+          photo: { img: "/samples/photos/carolyn/cake.webp", ratio: 1, caption: "Card 1." },
           sub: "Card 1 of 340, from the coffee can. Mom’s kitchen, then mine, now Ellie’s.",
           ingredients: [ "2 cups flour", "1 cup buttermilk", "1 cup sugar", "½ cup soft butter", "3 eggs", "zest of 2 lemons", "2 tsp baking powder", "pinch of salt" ],
           method: "Cream butter + sugar till it looks like a cloud. Bake at 350° in a loaf pan, 50 min. Glaze while warm, not hot. You’ll know.",
@@ -262,7 +263,7 @@ DATA.carolyn = {
             "What got us out was the school. Bev, who ran the lunchroom, came in and asked could I do four hundred rolls by Thursday. I said sure. I had no idea. We were up two nights. I’d love to tell you it was grit. It was Bev.",
             "I paid off the last of it in 2003, and I went and stood in the walk-in cooler and screamed." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/toaster.webp", ratio: 1, caption: "The third pile.", set: true } ],
         kept: "I’d love to tell you it was grit. It was Bev.",
         sides: [],
         voice: null,
@@ -277,7 +278,7 @@ DATA.carolyn = {
             "His son came in after the funeral, years later, and asked was I the roll lady. That’s what he called me, apparently. I don’t know that he ever knew my name.",
             "The son wrote me a check, for all the rolls, he said. I never cashed it. It’s in the coffee can, behind the gelatin." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/rye.webp", ratio: 1, caption: "Half a rye, sliced thin." } ],
         kept: "Rick said the first thing out of him was that he was late.",
         sides: [],
         voice: null,
@@ -292,14 +293,14 @@ DATA.carolyn = {
             "For about a month I still woke up at twenty to four. I’d lie there and hear the furnace. So I started getting up and baking two loaves and leaving them on porches, all down Pine Avenue, until the woman on the corner told me, very kindly, that she couldn’t have wheat.",
             "Now I sleep till six. It feels like cheating." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/shop.webp", ratio: 1, caption: "The last day." } ],
         kept: "I know people wanted a better one.",
         sides: [],
         voice: null,
         plate: null }
     ]},
 
-    { era: "When everything changed", memories: [
+    { era: "When everything changed", photo: { img: "/samples/photos/carolyn/bedroom.webp", ratio: 1.78, caption: "Mom’s room, February.", phonePos: "50% 50%" }, memories: [
       { id: "m7", title: "Mom’s last loaf", dateline: "February 2017 · aged 56",
         faces: [
           [ "That winter I took Mom a loaf every morning before we opened. Rye, if it was warm; she could manage rye. One morning in January she didn’t eat any. She held it in her lap like a cat. I cried in the van after and I didn’t tell Rick.",
@@ -308,7 +309,7 @@ DATA.carolyn = {
             "So I give the missing her a job. Every Saturday I take out the next card and bake whatever is on it, in order. I’ve been through all 340 once. I’m on card 125 the second time around. Some of them are terrible. Mom made a lot of gelatin salads. For two hours the house smells like her, and I talk to her out loud, and that’s enough.",
             "Ellie bakes with me every other Saturday. The can goes to her. I’ve written it on the lid." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/can.webp", ratio: 1, caption: "Mom’s cards, in the coffee can.", set: true } ],
         kept: "For two hours the house smells like her, and I talk to her out loud, and that’s enough.",
         sides: [],
         voice: { rec: "Jan 18, 2026", len: "0:42", quote: "That winter I took Mom a loaf every morning before we opened." },
@@ -323,7 +324,7 @@ DATA.carolyn = {
             "We talk on birthdays. We do the weather. He says it’s a hundred and eight out there, and I say, well, we’ve got rain. I’ve had the telephone in my hand to say the other thing.",
             "I’m not going to tie a ribbon on it for you. He’ll be sixty-nine in May. I ought to call him on a day that isn’t a birthday." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/emptykitchen.webp", ratio: 1, caption: "Where the table was." } ],
         kept: "I ought to call him on a day that isn’t a birthday.",
         sides: [],
         voice: null,
@@ -337,14 +338,14 @@ DATA.carolyn = {
             "I would have asked what she was afraid of. Whether she liked her life. You think there’s time.",
             "Dylan asks me one question every Sunday now, and I answer all of it, even the parts I’d rather not. Ellie and Sam will know more about me than I ever knew about Ida. That much I can do something about." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/church.webp", ratio: 1, caption: "Easter, 2018. Coffee hour." } ],
         kept: "My hands knew what to do even when I didn’t.",
         sides: [],
         voice: null,
         plate: null }
     ]},
 
-    { era: "Looking back", memories: [
+    { era: "Looking back", photo: { img: "/samples/photos/carolyn/porch.webp", ratio: 1.78, caption: "The porch.", phonePos: "45% 50%" }, memories: [
       { id: "m23", title: "Tuesday", dateline: "November 2025 · aged 65",
         faces: [
           [ "You want a regular day? Yesterday was Tuesday. I’ll give you Tuesday.",
@@ -353,7 +354,7 @@ DATA.carolyn = {
             "I had a nap I didn’t mean to have. I woke up and it was getting dark, and for a second I didn’t know what year it was, and I listened for the kids coming in. There’s only the one kid, I know. It used to sound like more.",
             "After supper we watched the program where they sell old furniture, and a chair came on, and Rick said, ‘That’s one of your dad’s.’ He got down on the floor to look at the legs on the screen. He’s sixty-seven. It took the two of us to get him back up. I laughed so hard I had to hold on to the doorframe." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/buick.webp", ratio: 1, caption: "The Buick. There’s a noise." } ],
         kept: "There’s only the one kid, I know. It used to sound like more.",
         sides: [],
         voice: null,
@@ -367,7 +368,7 @@ DATA.carolyn = {
             "She’s twelve. I don’t know how many more Saturdays I get before there’s a boy or a band or she just sleeps in, and she should. I told Rick I’d be fine about it. He didn’t say anything. He went and sharpened the bread knife.",
             "She writes on the cards now, in pencil, under Mom. Next to ‘till done’ she put, ‘22 min.’ I keep meaning to put something on there myself." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/figbars.webp", ratio: 1, caption: "Till done." } ],
         kept: "I keep meaning to put something on there myself.",
         sides: [],
         voice: null,
@@ -381,7 +382,7 @@ DATA.carolyn = {
           [ "I went through my closet this week. I kept Mom’s apron and the shoes I was married in, which never did dry right. I gave away the good coat. I’d been saving it for something, and I stood there in the hall with it on, trying to think what. Then I wore it to the mailbox and back, and put it in the bag. Mrs. Hendricks at the church sale gave me a funny look, because it still had the tag in the sleeve.",
             "Ellie’s coming at ten. I should go find the next card." ]
         ],
-        photos: [],
+        photos: [ { img: "/samples/photos/carolyn/snow.webp", ratio: 1, caption: "There she goes." } ],
         kept: null,
         sides: [],
         voice: null,

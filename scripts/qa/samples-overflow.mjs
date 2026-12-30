@@ -48,7 +48,16 @@ for (const size of sizes) {
         const face = probe.firstChild;
         const fr = face.getBoundingClientRect();
         const rec = { i, t: f.t || '', cls: f.cls || '', sec: f.sec || '', problems: [], folio: '', words: 0 };
-        const fo = face.querySelector('.folio'); if (fo) rec.folio = fo.textContent.trim();
+        const fo = face.querySelector('.folio, .fb-n'); if (fo) rec.folio = fo.textContent.trim(); else if (f.page != null) rec.folio = String(f.page);
+        // a full book (public/samples/full.js): a story page ends above its number and its columns stay on the page
+        const fb = face.querySelector('.fb');
+        rec.kind = f.kind || ''; rec.story = !!f.story;
+        if (fb) {
+          rec.fbWords = fb.textContent.trim().split(/\s+/).length;
+          const last = Math.max(...[...fb.children].map(c => c.getBoundingClientRect().bottom)) - fr.top;
+          if (last > fr.height * 0.905) rec.problems.push(`words end at ${Math.round(100 * last / fr.height)}% of the page, on top of the page number`);
+          for (const c of fb.querySelectorAll('.fb-cols, .fb-qa')) if (c.scrollWidth > c.clientWidth + 2) rec.problems.push('a third column runs off the page');
+        }
         const bodyEl = face.querySelector('.pg .body');
         rec.words = bodyEl ? bodyEl.textContent.trim().split(/\s+/).filter(Boolean).length : 0;
         rec.sides = face.querySelectorAll('.side').length; rec.listen = !!face.querySelector('.listen'); rec.photos = face.querySelectorAll('.plate .photo').length;
@@ -75,7 +84,7 @@ for (const size of sizes) {
         }
         for (const el of face.querySelectorAll('*')) {
           if (skip.has(el.className && el.className.baseVal !== undefined ? '' : (el.className || '').split(' ')[0])) continue;
-          if (el.closest('svg') || el.closest('.spanphoto') || el.closest('.photo')) continue;
+          if (el.closest('svg') || el.closest('.spanphoto') || el.closest('.photo') || el.closest('.fb-photo')) continue;
           const r2 = el.getBoundingClientRect(); if (!r2.height || !r2.width) continue;
           if (r2.bottom > fr.bottom + 1 || r2.top < fr.top - 1 || r2.right > fr.right + 1 || r2.left < fr.left - 1) { rec.problems.push(`${el.className || el.tagName} leaves the page box`); break; }
         }
@@ -85,6 +94,7 @@ for (const size of sizes) {
       // colophon counts vs DATA
       const all = (D.chapters || []).flatMap(c => c.memories || []);
       const want = { memories: all.length, photographs: all.reduce((n, m) => n + (m.photos || []).length, 0) };
+      if (D.standard === 'full') { want.photographs = 0; (function walk(o) { if (o && typeof o === 'object') { if (o.img) want.photographs++; Object.values(o).forEach(walk); } })({ ...D, cover: null }); }
       const col = faces.find(f => f.t === 'Colophon');
       const tmp = document.createElement('div'); tmp.innerHTML = col ? col.html : '';
       const line = [...tmp.querySelectorAll('p')].map(p => p.textContent).find(t => /memor/.test(t)) || '';
@@ -93,10 +103,35 @@ for (const size of sizes) {
       // contents vs folios
       const toc = faces.filter(f => f.t === 'Contents');
       toc.forEach(f => { const d = document.createElement('div'); d.innerHTML = f.html;
-        d.querySelectorAll('.toc li').forEach(li => { const name = li.querySelector('.t').childNodes[0].textContent.trim(); const p = +li.querySelector('.p').textContent; out.toc.push({ name, page: p }); }); });
+        d.querySelectorAll('.toc li, .fb-toc li').forEach(li => { const name = li.querySelector('.t').childNodes[0].textContent.trim(); const p = +li.querySelector('.p').textContent; out.toc.push({ name, page: p }); }); });
       out.mode = mode; out.P = P; out.n = faces.length;
       return out;
     }, book);
+    // a full book: criterion 3 (no near-empty story page, never two pages in a row without a photograph) and, on the phone, criterion 6
+    const full = r.faces.filter(f => ['photo', 'words'].includes(f.kind));
+    full.forEach((f, k) => {
+      if (f.story && f.fbWords < 60) fail(book, size.name, f.i, f.t, `only ${f.fbWords} words on a story page`);
+      const bare = x => x.kind === 'words' && x.fbWords < 60;
+      if (k && bare(f) && bare(full[k - 1])) fail(book, size.name, f.i, f.t, 'two pages in a row with neither a photograph nor a full story');
+    });
+    if (full.length && size.name === 'phone') {
+      const ph = await page.evaluate(async () => {
+        const S = window.__samples, out = [], host = document.getElementById('stageHost'), r = document.getElementById('scrubR');
+        for (let i = 0; i < S.phone().length; i++) {
+          r.value = i; r.dispatchEvent(new Event('input'));
+          const flow = host.querySelector('.flow'), w = flow.clientWidth, t = S.phone()[i].t;
+          if (w < 300) out.push([i, t, `the page is only ${w}px wide`]);
+          if (document.documentElement.scrollWidth > innerWidth) out.push([i, t, 'the page scrolls sideways']);
+          if (flow.querySelector('.cv')) continue;
+          for (const im of flow.querySelectorAll('img')) if (Math.abs(im.getBoundingClientRect().width - w) > 1) out.push([i, t, 'a photograph does not fill the width']);
+          const walk = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT); let n;
+          while ((n = walk.nextNode())) { if (!n.textContent.trim() || n.parentElement.closest('svg')) continue; const px = parseFloat(getComputedStyle(n.parentElement).fontSize); if (px < 16) { out.push([i, t, `words at ${px}px, want 16 or more`]); break; } }
+        }
+        return { out, n: S.phone().length };
+      });
+      console.log(`${book} phone: ${ph.n} screens, one story or photograph each`);
+      for (const [i, t, m] of ph.out) fail(book, 'phone', i, t, m);
+    }
     const memInfo = f => f.cls === 'mem' ? ` [body ${f.words} words, ${f.photos} photo, ${f.sides} side, ${f.listen ? 'listen' : 'no listen'}]` : '';
     for (const f of r.faces) for (const p of f.problems) fail(book, size.name, f.i, f.t, p + memInfo(f));
     // --budget: how much room each memory face has left, in lines of body text (the phone wraps tightest)

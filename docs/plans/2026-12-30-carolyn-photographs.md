@@ -8,6 +8,8 @@
 
 *All AI-made. The four people at top right are a look test only.*
 
+**Update, same day.** Daniel has no pictures of people. Twenty more places and objects were made, and one (garage) was replaced, so the book prints 35. The six below are still wanted.
+
 ## What is ready
 In `public/samples/photos/carolyn/`: beach (opening, both pages), kitchen, moon, chair, shoe, ice, letters, roll, umbrella, toaster, rye, shop, can, cake, garage, snow. Library photo `05` (hands in dough) makes seventeen. The beach is 1536 × 864 px and the rest 1024 × 1024: fine on screen, too small for a full printed page.
 

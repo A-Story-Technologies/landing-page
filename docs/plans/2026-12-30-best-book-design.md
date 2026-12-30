@@ -47,11 +47,30 @@ A visitor turns ten pages of Carolyn’s book and feels they know her, and wants
 ## Tasks
 - [x] 1. Write the new memories: school, sister Anne, money, friends, faith, ordinary days, a quarrel left unresolved. Files: `public/samples/books/carolyn.js`. Done when criteria 1, 4 and 5 pass.
 - [ ] 2. (Places and objects done; faces waiting, see 2026-12-30-carolyn-photographs.md) Gather the photographs and show Daniel one contact sheet before they go in. Done when Daniel says yes to the faces.
-- [ ] 3. Build the page types above. Files: `public/samples/index.html`. Done when Raymond and Tom still pass their checks unchanged.
-- [ ] 4. Lay out Carolyn on a laptop. Done when criteria 3 and 7 pass.
-- [ ] 5. Make the phone version its own design: one column, one photograph or story at a time. Done when criterion 6 passes.
-- [ ] 6. Add criteria 1 and 3 to 6 to the two samples checks, so they run every time.
-- [ ] 7. Before and after pictures, laptop and phone, and the list for the app team.
+- [x] 3. Build the page types above. Files: `public/samples/index.html`. Done when Raymond and Tom still pass their checks unchanged.
+- [x] 4. Lay out Carolyn on a laptop. Done when criteria 3 and 7 pass.
+- [x] 5. Make the phone version its own design: one column, one photograph or story at a time. Done when criterion 6 passes.
+- [x] 6. Add criteria 1 and 3 to 6 to the two samples checks, so they run every time.
+- [x] 7. Before and after pictures, laptop and phone, and the list for the app team.
+
+## Built on 30 December 2026, without faces
+Daniel has no pictures of people to give, so the book is built with 35 photographs of places and objects. Faces can replace any of them later: change one line in `carolyn.js`.
+
+![Laptop, before and after](../../qa/best-book/before-after-laptop.jpg)
+![Phone, before and after](../../qa/best-book/before-after-phone.jpg)
+
+| Criterion | Result, passed only locally |
+|---|---|
+| 1, 4, 5 | Pass: 24 memories, 5,013 words, 6 chapters, no repeated sentence |
+| 2 | **Partly:** 35 photographs, none of people |
+| 3, 6, 7 | Pass at 1280 and 390 px; looked at by eye at 1440 |
+| 8 | Pass: colophon on laptop, title page on phone |
+| 9 | Pass: table below |
+| 10 | Waiting for Daniel |
+
+Three changes from the plan. Chapter photographs cross both pages. The listening code sits under its own story, because a page of codes would break the pattern of story and photograph. There is no page of family photographs until there are faces.
+
+The four undocumented photographs are out of the new book and its cover.
 
 ## Verification
 | # | Check | Where it runs | Evidence |
@@ -67,6 +86,9 @@ The real target is astoryapp.com. Until Daniel approves publishing, results are 
 ## What the app would have to learn
 | Page | Today |
 |---|---|
+| Title, dedication, contents, little questions, people | Yes, the app can print these; its contents have no page numbers |
+| A letter from the teller | Not found in the app’s book code |
+| One story on one page, with its size chosen to fit | No |
 | Whole photograph on its own page | Small, or cropped to a strip when there are two |
 | Photograph across two pages | No |
 | Captions and page numbers | No |
