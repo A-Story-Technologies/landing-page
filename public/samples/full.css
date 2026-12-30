@@ -1,0 +1,117 @@
+/* The full book (DATA.<id>.standard === "full"; docs/plans/2026-12-30-best-book-design.md).
+   On a laptop: a story on one page, its photograph on the other. On a phone: one story at a time, in reading size.
+   Loaded beside index.html; nothing here touches the other sample books. */
+.fb{font-family:var(--f-body);color:#2B2117;font-variant-numeric:lining-nums}
+.face .fb{position:absolute;inset:0;padding:8cqw 9cqw 11cqw;display:flex;flex-direction:column;box-sizing:border-box}
+.fb h3,.fb h2{font:500 5.6cqw/1.06 var(--f-body);letter-spacing:-.008em;margin:0;text-wrap:balance}
+.fb p{margin:0}
+.fb-date{font-style:italic;font-size:2.35cqw;line-height:1.3;color:#6B5446;padding-top:1.1cqw}
+.fb-lead{font-size:3.05cqw;line-height:1.36;padding:3.2cqw 0 2.4cqw 14cqw;text-wrap:pretty}
+.fb-cols{columns:2;column-gap:4cqw;font-size:2.32cqw;line-height:1.42;hyphens:manual}
+.fb-cols p+p{text-indent:1.3em}
+.fb-cols p{orphans:2;widows:2}
+.fb-big .fb-lead{font-size:3.35cqw}
+.fb-big .fb-cols{font-size:2.66cqw}
+.fb-mid .fb-lead{font-size:3.2cqw;padding-block:2.8cqw 2.2cqw}
+.fb-mid .fb-cols{font-size:2.48cqw}
+.fb-long .fb-lead{font-size:2.8cqw;padding:2.4cqw 0 1.8cqw 14cqw}
+.fb-foot{margin-top:auto;padding-top:1.8cqw}
+.fb-cols:not(:last-child){margin-bottom:1.8cqw}
+.fb-tight .fb-lead{font-size:2.7cqw;line-height:1.34;padding:2cqw 0 1.5cqw 14cqw}
+.fb-tight .fb-cols{font-size:2.24cqw;line-height:1.38}
+.fb-tight .fb-sides{font-size:2.08cqw;line-height:1.36}
+.fb-sides{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3cqw;border-top:1px solid rgba(43,33,23,.22);font-size:2.12cqw;line-height:1.4}
+.fb-sides i{display:block;color:#6B5446;margin-bottom:.6cqw}
+.fb-hear{display:flex;align-items:center;gap:2cqw;font-style:italic;font-size:2.15cqw;color:#6B5446}
+.fb-hear .qrbtn{width:7.6cqw;height:7.6cqw;flex:none}
+.fb-hear .qrbtn svg{width:100%;height:100%;display:block}
+.fb-n{position:absolute;bottom:5cqw;font:400 2.1cqw/1 var(--f-body);font-variant-numeric:lining-nums;color:#2B2117}
+.l .fb-n{left:9cqw}.r .fb-n{right:9cqw}
+/* photographs: to the edge, or set on the paper with a wide margin */
+.fb-photo{position:absolute;inset:0;margin:0;overflow:hidden}
+.fb-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fb-set{inset:14cqw 13cqw}
+.fb-wide{inset:0 auto 0 0;width:200%}
+.r .fb-wide{left:-100%}
+.fb-open::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(24,16,9,.72) 0,rgba(24,16,9,.34) 26%,rgba(24,16,9,0) 52%)}
+.fb-name{position:absolute;left:9cqw;right:6cqw;bottom:11cqw;margin:0;z-index:2;color:#FBF7EF;font:500 9cqw/1 var(--f-body);letter-spacing:-.012em;text-wrap:balance}
+/* the quiet pages */
+.fb-title{align-items:center;justify-content:center;text-align:center}
+.fb-title h2{font-size:9cqw}
+.fb-title p{font-style:italic;font-size:3.2cqw;line-height:1.4;padding-top:2.4cqw;color:#6B5446}
+.face .fb-col{justify-content:flex-end;font-size:2.1cqw;line-height:1.6;color:#6B5446}
+.fb-ded{justify-content:center}
+.fb-ded .q{font-style:italic;font-size:3.7cqw;line-height:1.42;max-width:62cqw;text-wrap:pretty}
+.fb-ded .script,.fb-letter .script{font-size:9.5cqw;line-height:1;margin-top:4cqw;font-family:var(--f-script)}
+.fb-toc{list-style:none;margin:4.4cqw 0 0;padding:0;font-size:3.1cqw;line-height:1.2}
+.fb-toc .p{font-size:2.5cqw}
+.fb-toc li{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:1.7cqw 0}
+.fb-toc i{font-size:2.3cqw;color:#6B5446;margin-left:1.4cqw}
+.fb-rec{display:grid;grid-template-columns:27cqw 1fr;gap:5cqw;margin-top:6cqw;font-size:2.75cqw;line-height:1.72}
+.fb-rec .how{font-size:3.3cqw;line-height:1.46}
+.fb-qa{columns:2;column-gap:5cqw;margin-top:4cqw;font-size:2.4cqw;line-height:1.4}
+.fb-qa div{break-inside:avoid;padding-bottom:2.5cqw}
+.fb-qa i{display:block;color:#6B5446}
+.fb-fam{margin-top:3.6cqw;font-size:2.4cqw;line-height:1.43}
+.fb-fam section+section{margin-top:3cqw}
+.fb-fam h4{font:500 3.1cqw/1.2 var(--f-body);margin:0 0 .8cqw}
+.fb-fam h4 i{font-weight:400;font-size:2.2cqw;color:#6B5446;margin-left:1cqw}
+.fb-fam p+p{text-indent:1.3em}
+.fb-letter{font-size:2.72cqw;line-height:1.5}
+.fb-letter .to{font-size:3.4cqw;padding-bottom:2.4cqw}
+.fb-letter .txt p+p{text-indent:1.3em}
+.fb-end{justify-content:center;align-items:center;text-align:center}
+.fb-end .qrbtn{width:15cqw;height:15cqw}
+.fb-end .qrbtn svg{width:100%;height:100%;display:block}
+.fb-end p{font-style:italic;font-size:2.7cqw;line-height:1.5;max-width:52cqw;padding-top:4cqw;color:#6B5446;text-wrap:balance}
+/* the cover: one print on the cloth */
+.cv-print{position:absolute;right:8.6cqw;top:34cqw;width:50cqw;height:54cqw;background:#fbf7ef;padding:2.1cqw 2.1cqw 6.1cqw;box-sizing:border-box;box-shadow:0 .9cqw 2cqw rgba(0,0,0,.34)}
+.cv-print img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- phone: its own design ---------- */
+.flow{width:100%;max-width:620px;background:var(--paper);box-shadow:0 10px 26px rgba(20,18,15,.28);border-radius:2px;overflow:hidden;animation:fbin .28s ease both}
+@keyframes fbin{from{opacity:0}}
+.flow .cv{position:relative;width:100%;aspect-ratio:1}
+.flow .fb-photo{position:relative;inset:auto;width:100%;aspect-ratio:1}
+.flow .fb-tall{aspect-ratio:4/5}
+.flow .fb-tall .fb-name{left:24px;right:20px;bottom:30px;font-size:44px}
+.flow .fb-open::after{background:linear-gradient(0deg,rgba(24,16,9,.72) 0,rgba(24,16,9,.25) 34%,rgba(24,16,9,0) 58%)}
+.flow .fb{padding:28px 24px 40px;font-size:19px;line-height:1.55}
+.flow .fb h3,.flow .fb h2{font-size:34px;line-height:1.08}
+.flow .fb-date{font-size:18px;padding-top:8px}
+.flow .fb-lead{font-size:23px;line-height:1.42;padding:22px 0 18px}
+.flow .fb-cols{columns:1;font-size:19px;line-height:1.55}
+.flow .fb-foot{padding-top:22px;margin-top:26px}
+.flow .fb-sides{display:block;font-size:18px;line-height:1.5}
+.flow .fb-sides div+div{margin-top:20px}
+.flow .fb-sides i{margin-bottom:4px}
+.flow .fb-hear{gap:16px;font-size:18px;line-height:1.35}
+.flow .fb-hear .qrbtn{width:64px;height:64px}
+.flow .fb-title{padding:0 24px 44px}
+.flow .fb-title h2{font-size:42px;padding-top:36px}
+.flow .fb-title p{font-size:20px;padding-top:10px}
+.flow .fb-title .fine{text-wrap:balance;font-style:normal;font-size:17px;line-height:1.5;padding-top:26px}
+.flow .fb-ded .q{font-size:25px;max-width:none}
+.flow .fb-ded{padding-block:56px}
+.flow .fb-ded .script,.flow .fb-letter .script{font-size:58px;margin-top:22px}
+.flow .fb-toc{margin-top:14px;font-size:22px}
+.flow .fb-toc li{display:block;padding:0}
+.flow .fb-toc button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;min-height:52px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.flow .fb-toc i{font-size:17px;margin:0;white-space:nowrap}
+.flow .fb-rec{display:block;margin-top:22px;font-size:20px;line-height:1.7}
+.flow .fb-rec .how{font-size:22px;line-height:1.5;margin-top:22px}
+.flow .fb-qa{columns:1;margin-top:20px;font-size:20px;line-height:1.45}
+.flow .fb-qa div{padding-bottom:20px}
+.flow .fb-fam{margin-top:22px;font-size:19px;line-height:1.55}
+.flow .fb-fam section+section{margin-top:30px}
+.flow .fb-fam h4{font-size:24px;margin-bottom:8px}
+.flow .fb-fam h4 i{display:block;font-size:18px;margin:2px 0 0}
+.flow .fb-letter{font-size:20px}
+.flow .fb-letter .to{font-size:25px;padding-bottom:16px}
+.flow .fb-end{text-align:center;padding-block:56px}
+.flow .fb-end .qrbtn{width:112px;height:112px}
+.flow .fb-end p{font-size:20px;max-width:none;padding-top:22px}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.single.is-flow{height:auto;width:100%;max-width:620px;perspective:none}
+.btn[hidden]{display:none}
+#stageHost:has(.is-flow){width:100%;max-width:620px}
