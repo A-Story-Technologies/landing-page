@@ -33,7 +33,7 @@ const serverKey = (() => {
 })();
 const db = createClient(Deno.env.get("SUPABASE_URL")!, serverKey, { auth: { persistSession: false } });
 
-const ORIGIN = /^https:\/\/((www\.)?astoryapp\.com|[a-z0-9-]+\.d388b4ospt3e4z\.amplifyapp\.com)$|^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
+const ORIGIN = /^https:\/\/((www\.)?astoryapp\.com|[a-z0-9-]+\.d388b4ospt3e4z\.amplifyapp\.com|preview\.d2wz8ykswetaqq\.amplifyapp\.com)$|^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
 const headers = (req: Request) => {
   const origin = req.headers.get("origin") ?? "";
   return {
