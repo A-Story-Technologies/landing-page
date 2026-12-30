@@ -22,21 +22,22 @@ export const APP = {
  * True only when the app can be downloaded from the App Store. It cannot
  * today: Apple's lookup for id 6787438875 returned nothing on 26 Dec 2026.
  * On release day set this to true and point START_HREF at the store page;
- * every button and the lines below change with it.
+ * every button and the lines below change with it. Until then the site asks
+ * people to join the waitlist (docs/WEBSITE-CHANGES.md).
  */
 export const APP_IN_STORE: boolean = false;
 
 /**
- * What the one primary action says, everywhere it appears. While the app is
- * in private beta the button leads to a form, so it says so.
+ * What the one primary action says, everywhere it appears. Until the
+ * app is in the store the button leads to the waitlist, so it says so.
  */
-export const START_LABEL = APP_IN_STORE ? "Get the iPhone app" : "Ask for an invite";
-/** One line on what it costs and how it is reached today. */
+export const START_LABEL = APP_IN_STORE ? "Get the iPhone app" : "Join the waitlist";
+/** One line on where the app is today. No date, and no Apple badge, until it is there. */
 export const AVAILABLE_LINE = APP_IN_STORE
     ? "Free, on iPhone."
-    : "Free. On iPhone, by invite while A Story is in private beta.";
-/** Where it goes: the invite page on this site. */
-export const START_HREF = "/get-the-app";
+    : "Coming soon to the App Store.";
+/** Where it goes: the waitlist on this site. */
+export const START_HREF = "/waitlist";
 
 /** A family code, as the app makes them: six letters and digits. */
 export const FAMILY_CODE = /^[A-Za-z0-9]{6}$/;

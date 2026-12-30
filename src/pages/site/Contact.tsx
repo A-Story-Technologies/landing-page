@@ -25,7 +25,7 @@ import { Link } from "react-router-dom";
 import styled from "styled-components";
 import EditorialSeo from "../../components/ui/EditorialSeo";
 import { DEMO_EMAIL, sendMessage } from "../../lib/demoRequest";
-import { START_HREF, START_LABEL } from "../../lib/app";
+import { AVAILABLE_LINE, START_HREF, START_LABEL } from "../../lib/app";
 import { looksLikeEmail } from "../../lib/leads";
 import { track } from "../../lib/analytics";
 import { ArrowIcon, PageOpening } from "./kit/kit";
@@ -58,7 +58,7 @@ const DOORS = [
      (lib/app.ts START_*; private beta: lib/today.ts:13). */
   [
     START_LABEL,
-    "Calls ring in the A Story iPhone app.",
+    AVAILABLE_LINE,
     START_HREF,
   ],
   [

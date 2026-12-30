@@ -63,10 +63,10 @@ export const CAN_SAY: readonly { lead: string; rest: string; href?: string }[] =
   {
     /* Round 3 fix 2 (item 1, Priya #1, Denise #3): the privacy policy,
        section 13 (components/privacy.tsx:522-527, "your information is
-       stored and processed in the United States"), a strict subset. The
+       stored in Mumbai, India ... and processed in the United States"), a subset. The
        rest is the link's label, to /privacy#s13. The provider is named on
        /privacy only. */
-    lead: "Stored and processed in the United States.",
+    lead: "Stored in Mumbai, India, and processed in the United States.",
     rest: "The privacy policy, section 13.",
     href: "/privacy#s13",
   },
@@ -176,7 +176,7 @@ export const ORG_GROUP = {
       /* faqData.ts "Will it ring on another phone or tablet?";
          Organizations.tsx NEED "we help them install the app"; Care.tsx
          "a staff member starts a conversation together with them". */
-      a: "Today, A Story rings on an iPhone, so each storyteller needs one, and we help install the app. Where a resident has none, a staff member can start a conversation together with them. Shared devices for a floor or a class: ask on the demo.",
+      a: "A Story rings on an iPhone, so each storyteller needs one, and we help install the app. Where a resident has none, a staff member can start a conversation together with them. Shared devices for a floor or a class: ask on the demo.",
     },
     {
       q: "Where is data stored, and what about HIPAA or a BAA?",
@@ -185,7 +185,7 @@ export const ORG_GROUP = {
          /privacy#s13. HIPAA and a BAA: no claim either way, the tail of
          this answer before fix 2 (Questions.tsx:423 "Daniel answers every
          email himself."). */
-      a: "Your information is stored and processed in the United States (privacy policy, section 13). For HIPAA and a BAA, bring them to the demo, or write to contact@astoryapp.com; Daniel answers every message himself.",
+      a: "Your information is stored in Mumbai, India, with our database company, Supabase, and processed in the United States (privacy policy, section 13). For HIPAA and a BAA, bring them to the demo, or write to contact@astoryapp.com; Daniel answers every message himself.",
       /* Questions.tsx renders this after the answer. */
       link: { to: "/privacy#s13", label: "The privacy policy, section 13" },
     },
@@ -202,8 +202,7 @@ export const ORG_GROUP = {
  *  will ask", on /care-communities and /organizations, each row shortened
  *  from an ORG_GROUP answer above (already public on /questions) and
  *  linking to it there. No new claim:
- *  - stored: "Where is data stored ...?" ("stored and processed in the
- *    United States (privacy policy, section 13)");
+ *  - stored: "Where is data stored ...?" (privacy policy, section 13);
  *  - kept: "How long is it kept?" (its first two sentences, "the account"
  *    shortened to "it");
  *  - exports: "Can we export it?" ("audio, transcripts and photographs
@@ -218,7 +217,7 @@ export const REVIEW: readonly {
 }[] = [
   {
     label: "Where data is stored",
-    answer: "In the United States (privacy policy, section 13).",
+    answer: "In Mumbai, India, and processed in the United States (privacy policy, section 13).",
     q: "Where is data stored, and what about HIPAA or a BAA?",
   },
   {

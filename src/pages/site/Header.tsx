@@ -184,12 +184,13 @@ export default function Header() {
             <a className="gf-signin" href={SIGN_IN.to} onClick={close}>
               {SIGN_IN.label}
             </a>
-            {/* The institution pages' one action is a demo (2026-10-29). */}
+            {/* The institution pages' one action is a demo (2026-10-29). The
+                quiet page carries its own form, so no button there. */}
             {onOrgPage ? (
               <a className="gf-button" href="#book" onClick={close}>
                 Book a demo <ArrowIcon />
               </a>
-            ) : (
+            ) : bare(location.pathname) === "/still-time" ? null : (
               <Link
                 className="gf-button"
                 to={START_HREF}

@@ -15,7 +15,7 @@
  *     Pricing, For organizations (-> /organizations), in that order; no
  *     other button, no menu, no "Invited?" door, no "More"; exactly one
  *     Sign in and one .gf-button, which reads "Get the iPhone app" and goes
- *     to /get-the-app (on the two org pages "Book a demo" -> #book); no
+ *     to /waitlist (on the two org pages "Book a demo" -> #book); no
  *     label wraps; the button's arrow >= 16px; the right gutter matches the
  *     left (+-2px); "For organizations" reads as current on both org pages.
  * 1.2 drawer at 390 and 320: exactly the same 4 tabs, Sign in and the one
@@ -26,7 +26,7 @@
  *     bar, no href twice in the footer, 19 page links + 1 email, including
  *     "Privacy, in short" (/privacy/#legal-short), "Asked to tell your
  *     story?" (/how-it-works#being-asked) and "Get the iPhone app"
- *     (/get-the-app); no link to the web app's create-account page in the
+ *     (/waitlist); no link to the web app's create-account page in the
  *     header or footer; at 390 the footer <= 1.3 screens with both folds
  *     closed.
  *
@@ -44,7 +44,7 @@ const arg = (name, fallback) => {
     return i > -1 ? process.argv[i + 1] : fallback;
 };
 const base = arg('base', 'http://localhost:5201').replace(/\/$/, '');
-const navPages = arg('pages', '/,/pricing/,/get-the-app/,/organizations/,/care-communities/').split(',');
+const navPages = arg('pages', '/,/pricing/,/waitlist/,/organizations/,/care-communities/').split(',');
 const shots = arg('shots', join(root, '..', 'a-story-landing-premium', 'qa', 'premium-2026-11', 'after'));
 const doFooter = !process.argv.includes('--no-footer');
 mkdirSync(shots, { recursive: true });
@@ -55,7 +55,7 @@ const TABS = [
     ['Pricing', '/pricing'],
     ['For organizations', '/organizations'],
 ];
-const BUTTON = ['Ask for an invite', '/get-the-app'];
+const BUTTON = ['Join the waitlist', '/waitlist'];
 
 const results = [];
 const check = (name, ok, detail = '') => {
@@ -188,7 +188,7 @@ if (doFooter) {
     const missing = wanted.filter((p) => !f.reach.includes(p));
     check(`1.3 ${wanted.length} routes reachable from footer or bar`, missing.length === 0, JSON.stringify(missing));
     check('1.3 footer has Privacy, in short', f.footer.includes('/privacy/#legal-short'));
-    check('1.3 footer has the invite page', f.footer.includes('/get-the-app'));
+    check('1.3 footer has the waitlist', f.footer.includes('/waitlist'));
     check('1.3 footer page links = 19 + 1 email', f.footer.filter((h) => h.startsWith('/')).length === 19 && f.footer.filter((h) => h.startsWith('mailto:')).length === 1 && f.footer.includes('/how-it-works#being-asked'), String(f.footer.length));
     check('1.3 no create-account link in the chrome', !f.chrome.some((h) => /create-account/.test(h)), JSON.stringify(f.chrome.filter((h) => /create-account/.test(h))));
     await open('/pricing/', 390, 844);

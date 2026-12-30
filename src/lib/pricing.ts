@@ -354,5 +354,10 @@ export const FOREVER = {
 /** The App Store build (December 2026) has no purchases. Word for word from
     the store description's "FREE" section (phone-app
     docs/APP-STORE-TEXT.md); change it there first. */
+/** What it costs, while A Story is coming soon (30 December 2026): the store
+    description's list, said as a plan. */
+export const COST_LINE =
+  "Nothing is on sale yet. The first version of the app is planned to be free: three guided questions a day, unlimited writing, five photos a week, the family tree, a PDF of the book, and five minutes a day of conversation with A Story.";
+
 export const FREE_LINE =
   "A Story is free in this version, with no purchases: three guided questions a day, unlimited writing, five photos a week, the family tree, the free PDF of the book, and five minutes a day of conversation with A Story.";

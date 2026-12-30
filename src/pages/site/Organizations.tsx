@@ -145,7 +145,7 @@ const NEED: readonly [string, string][] = [
        conversation together with them. Shared devices for a floor or a
        class: ask on the demo."), public on /questions; "a class or a
        team" are examples from this page's own NEED[2]. */
-    "An iPhone for the calls, today.",
+    "An iPhone for the calls.",
     "Where a person has none, a staff member can start a conversation together with them. We help install the app. Shared devices for a class or a team: ask on the demo.",
   ],
   [

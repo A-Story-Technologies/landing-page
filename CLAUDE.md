@@ -12,6 +12,7 @@ This repo (`A-Story-Technologies/landing-page`, moved from AStoryAdmin on 18 Dec
 ## Checks
 - `npm run check` (lint, contracts, routing, full build with prerender, production contracts).
 - Sample books: `node scripts/qa/samples-check-data.mjs <file>` and `node scripts/qa/samples-overflow.mjs <url>`.
+- Waitlist (Dec 2026): `node scripts/qa/waitlist-form.mjs --base <url>` (plays the server itself), `scripts/qa/words-and-links.mjs`, `scripts/qa/axe-pages.mjs`. The list lives in the app's Supabase, see `docs/launch/see-the-waitlist.md`.
 - Page checks are Playwright scripts under `qa/`; each accepts `--base` (local preview or `https://astoryapp.com`).
 
 ## Publishing
@@ -26,3 +27,4 @@ This repo (`A-Story-Technologies/landing-page`, moved from AStoryAdmin on 18 Dec
 One line per mistake that a rule would have prevented.
 - 2026-11: Before reusing a `public/mission/` photo, grep the built `dist/**/index.html`, not only `src/`; two photos were already live elsewhere.
 - 2026-11: A page offered "See a sample call" that led to written stills only. → Every Watch/See/Hear control must lead to something that plays; `qa/tester-1107/promises.mjs` checks it.
+- 2026-12: The privacy page said data is stored in the United States while the app's database is in Mumbai. → Check a storage claim against the Supabase project's region before repeating it.

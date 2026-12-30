@@ -51,12 +51,12 @@
   },
   {
     "path": "/pricing",
-    "name": "Free in this version",
-    "og": "home",
+    "name": "Planned prices",
+    "og": "pricing",
     "photo": "38",
     "phrase": [
-      "A Story",
-      "is free."
+      "Planned prices.",
+      "Nothing is on sale yet."
     ]
   },
   {
@@ -129,13 +129,13 @@
     ]
   },
   {
-    "path": "/get-the-app",
-    "name": "Ask for an invite",
-    "og": "get-the-app",
+    "path": "/waitlist",
+    "name": "Join the waitlist",
+    "og": "waitlist",
     "photo": "27",
     "phrase": [
-      "Ask for",
-      "an invite."
+      "Coming soon to",
+      "the App Store."
     ]
   },
   {

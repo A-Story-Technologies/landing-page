@@ -45,9 +45,9 @@ export default function Account() {
             {account.firstName ? `Hello, ${account.firstName}.` : "Hello."} <em>You’re in.</em>
           </>
         }
-        lead="This is the same account you will sign into in the app. We are opening A Story a few families at a time, and we will write to you when it is your turn."
+        lead="This is the same account you will sign into in the app. A Story is coming soon to the App Store, and we will write to you when it is ready."
         steps={[
-          "We get in touch when it is your turn - a person, not a system.",
+          "We write to you when A Story is ready.",
           "You get the app and sign in with this email and password.",
           "You tell it whose story this is, and choose the day their phone first rings.",
         ]}
@@ -55,8 +55,8 @@ export default function Account() {
         heading={holds ? "Your place is held." : "One more thing."}
         intro={
           holds
-            ? "Nothing more to do today. We will email you when payment opens, or when it is your turn."
-            : "A Story starts with the A Story iPhone app, by invite. We will write to you when it is your turn."
+            ? "Nothing more to do today. We will email you when A Story is ready."
+            : "A Story is coming soon to the App Store. We will write to you when it is ready."
         }
       >
         <dl className="details">

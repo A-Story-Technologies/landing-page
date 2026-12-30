@@ -230,8 +230,7 @@ export default function Hero() {
         </h1>
         <p className="hero-lead">
           A Story calls your parent on their iPhone, asks about their life, and
-          keeps every answer in their own voice, in a private book the whole
-          family can add to.
+          keeps what they tell in a private book the whole family can add to.
         </p>
         <div className="hero-actions">
           <PrimaryLink to={START_HREF}>

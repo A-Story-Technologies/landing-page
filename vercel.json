@@ -53,8 +53,8 @@
       "destination": "/contact/index.html"
     },
     {
-      "source": "/get-the-app",
-      "destination": "/get-the-app/index.html"
+      "source": "/waitlist",
+      "destination": "/waitlist/index.html"
     },
     {
       "source": "/privacy",
@@ -172,6 +172,11 @@
     {
       "source": "/reserve",
       "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/get-the-app",
+      "destination": "/waitlist",
       "permanent": true
     }
   ]

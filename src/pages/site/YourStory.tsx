@@ -29,7 +29,7 @@
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import EditorialSeo from "../../components/ui/EditorialSeo";
-import { FREE_LINE } from "../../lib/pricing";
+import { COST_LINE } from "../../lib/pricing";
 import MemoryCard from "./app/MemoryCard";
 import { ArrowIcon, Invitation, PageOpening, Picture, Print } from "./kit/kit";
 import { useReveals } from "./kit/reveals";
@@ -300,7 +300,7 @@ function KeptRoom() {
               {/* Phone-first plan task 4: the free part is what you have once
                   you are in, not the way in (pricing.ts FREE_TIER; the calls:
                   lib/today.ts:13, plan :16). */}
-              {FREE_LINE} The calls ring in the A Story iPhone app.
+              {COST_LINE}
             </p>
           </div>
         </div>

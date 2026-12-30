@@ -639,8 +639,8 @@ const NEED: readonly [string, string][] = [
        deal-breaker. The same three sentences as before, reordered (round 3
        fix 2 moved lib/today.ts TODAY_NOTE's first sentence here); the
        label says what the body says, and adds no claim. */
-    "An iPhone for the calls, today.",
-    "Where a resident has none, a staff member starts a conversation together with them. We help install the app. Today the calls ring in the A Story iPhone app.",
+    "An iPhone for the calls.",
+    "Where a resident has none, a staff member starts a conversation together with them. We help install the app. The calls ring in the A Story iPhone app, coming soon to the App Store.",
   ],
   ["An agreed hour.", "The app rings then, and they answer and talk."],
   [

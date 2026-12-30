@@ -1,5 +1,5 @@
 /**
- * "Today": what works now and what comes by invite, said once, the same way,
+ * "Today": what is coming to the App Store and what works in a browser, said once, the same way,
  * on /how-it-works, /pricing and /for-families (phone-first plan,
  * docs/plans/2026-11-04-phone-first-overnight.md task 4).
  *
@@ -16,7 +16,7 @@
  * No dates, no counts, no devices beyond the iPhone.
  */
 import styled from "styled-components";
-import { APP_IN_STORE, START_HREF, START_LABEL } from "../../lib/app";
+import { APP_IN_STORE, AVAILABLE_LINE, START_HREF, START_LABEL } from "../../lib/app";
 import { color, display, font, media, space, type } from "../../styles/theme";
 import { Chapter, Frame, TextAnchor } from "./kit/kit.styles";
 import type { Ground } from "./kit/kit.styles";
@@ -24,18 +24,18 @@ import type { Ground } from "./kit/kit.styles";
 const TODAY_ROWS: { k: string; when: string; d: string }[] = [
   {
     k: "The calls",
-    when: APP_IN_STORE ? "On iPhone" : "By invite, on iPhone",
-    d: "A Story rings in its iPhone app at the hour you choose. Five minutes a day, free, and we help you set it up.",
+    when: APP_IN_STORE ? "On iPhone" : "Coming soon, on iPhone",
+    d: "A Story rings in its iPhone app at the hour you choose, for five minutes a day.",
   },
   {
     k: "The family",
-    when: "Works now",
-    d: "Once your family is in, everyone reads and adds through the family’s code or link, in any browser, free.",
+    when: "In any browser",
+    d: "Once your family is in, everyone reads and adds through the family’s code or link. No app is needed.",
   },
   {
     k: "The book",
     when: "As a PDF",
-    d: "Read it in the app, or have the whole book emailed to you, free. Printed copies are not on sale yet.",
+    d: "Read it in the app, or have the whole book emailed to you. Printed copies are not on sale yet.",
   },
 ];
 
@@ -121,8 +121,8 @@ export default function TodayNow({
         <div>
           <h2 id="today-title">Where A Story is today</h2>
           <p>
-            {APP_IN_STORE ? "On the App Store." : "In private beta."} Free, with
-            nothing to buy.
+            {APP_IN_STORE ? "On the App Store." : AVAILABLE_LINE} Nothing is on
+            sale yet.
           </p>
           {action && (
             <p className="act">

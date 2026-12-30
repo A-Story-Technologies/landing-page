@@ -6,7 +6,7 @@ const SITE = (process.env.VITE_SITE_URL ?? 'https://astoryapp.com').replace(
 );
 /* When the pages last changed in substance — move it forward with a real
    content change, not every build, so the sitemap is not noise in every diff. */
-const lastmod = '2026-10-18';
+const lastmod = '2026-12-30';
 writeFileSync(
     'public/sitemap.xml',
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

@@ -1,6 +1,6 @@
 /**
- * What one call leaves (26 Dec 2026): the app itself, four real screens.
- * On a laptop one phone turns through them beside four lines, once, by
+ * How it works (26 Dec 2026): the app itself, three real screens.
+ * On a laptop one phone turns through them beside three lines, once, by
  * itself; a line can be chosen by pointer or keyboard. On a phone each
  * screen is a slide to swipe. Words from phone-app docs/APP-STORE-TEXT.md.
  */
@@ -11,10 +11,9 @@ import { Frame, Statement } from "../kit/kit.styles";
 import { color, font, media } from "../../../styles/theme";
 
 const LINES: { screen: AppScreenName; title: string; text: string }[] = [
-  { screen: "talk", title: "They talk.", text: "Five minutes a day, at the hour you choose. The family can talk too: here Jamie is asked about Rose." },
+  { screen: "talk", title: "A Story calls, and they talk.", text: "Five minutes a day, at the hour you choose. Here Jamie is asked about Rose." },
   { screen: "memory", title: "It becomes a memory.", text: "Their voice, the words written down and the photograph, kept together." },
-  { screen: "family", title: "The family adds their side.", text: "Siblings, cousins and grandchildren join free, each under their own name." },
-  { screen: "book", title: "It becomes a book.", text: "Read it in the app, or have the whole book emailed to you as a free PDF." },
+  { screen: "family", title: "The family adds their side.", text: "Siblings, cousins and grandchildren add what they remember, each under their own name." },
 ];
 
 const Scene = styled.section`
@@ -158,7 +157,7 @@ export default function OneCall() {
     setOn(i);
   };
 
-  /* Turns through the four once, while in view, and rests on the memory. */
+  /* Turns through the three once, while in view, and rests on the memory. */
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 860px)").matches) return;
     let timer = 0;
@@ -187,9 +186,9 @@ export default function OneCall() {
       <Frame className="grid">
         <div>
           <Statement id="one-call-title" $size="lg">
-            What one call <em>leaves behind.</em>
+            How it works, in <em>three steps.</em>
           </Statement>
-          <ol tabIndex={0} aria-label="What one call leaves behind">
+          <ol tabIndex={0} aria-label="How it works, in three steps">
             {LINES.map((l, i) => (
               <li key={l.screen} data-on={on === i}>
                 <button

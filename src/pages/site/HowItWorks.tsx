@@ -239,7 +239,7 @@ function BeingAsked() {
               openly here, not only in a closed answer on /questions
               (faqData.ts:48, turned to "you"). */}
           <li>
-            Today, A Story rings on an iPhone. On other phones,
+            A Story rings on an iPhone. On other phones,
             it reminds you to write instead.
           </li>
           {/* Round 3 fix 1 (item 4, Harold and Tuan): the storyteller's
@@ -434,7 +434,7 @@ export default function HowItWorks() {
           }
           /* Phone-first plan task 4: where the call rings and the family's
              side, in the lead (lib/today.ts:13, home/ThreeSteps.tsx:47,
-             faqData.ts:69). The private beta is said once, in "Where A
+             faqData.ts:69). That it is coming soon is said once, in "Where A
              Story is today" below (TodayNow), so the note is gone. */
           lead="You choose the hour once. A Story rings them in its iPhone app, asks about their life and follows whatever they say. The family reads and adds in any browser."
           actions={

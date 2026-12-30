@@ -47,6 +47,7 @@ const sections = [
   { id: "s16", title: "Email we send" },
   { id: "s17", title: "Changes to this policy" },
   { id: "s18", title: "Contact us" },
+  { id: "waitlist", title: "The waitlist" },
 ];
 
 const Mail = () => (
@@ -78,7 +79,7 @@ const Privacy = () => {
             The most precious things a family owns. We treat them that way.
           </HeroSub>
           <LegalMeta>
-            Last updated: December 25, 2026 &middot; A Story Technologies, Inc.
+            Last updated: December 30, 2026 &middot; A Story Technologies, Inc.
           </LegalMeta>
         </CardView>
       </HeroSection>
@@ -190,6 +191,14 @@ const Privacy = () => {
                       or ended, with any error code; never what was said. We
                       do not collect your location, your contacts or the
                       advertising identifier.
+                    </ListItem>
+                    <ListItem>
+                      <Bold>The waitlist.</Bold> If you join the waitlist on
+                      our website: your first name, your email address, your
+                      mobile number if you ask for a text, and what brought
+                      you, if you tell us. The section{" "}
+                      <LegalLink href="#waitlist">The waitlist</LegalLink> says
+                      what we do with them.
                     </ListItem>
                     <ListItem>
                       <Bold>No payment information.</Bold> A Story is free in
@@ -362,7 +371,8 @@ const Privacy = () => {
                   <List>
                     <ListItem>
                       <Bold>Supabase</Bold> stores accounts, the archive and
-                      its files, in the United States.
+                      its files, and the waitlist, on servers in Mumbai,
+                      India.
                     </ListItem>
                     <ListItem>
                       <Bold>OpenAI</Bold> transcribes and answers
@@ -522,11 +532,12 @@ const Privacy = () => {
                   <SectionNum>13</SectionNum>
                   <SectionTitle>Where your information is stored</SectionTitle>
                   <Paragraph>
-                    A Story is operated from the United States, and your
-                    information is stored and processed in the United States.
-                    If you use A Story from outside the United States, your
-                    information is transferred to and processed in the United
-                    States, where we rely on the safeguards our providers
+                    A Story is operated from the United States. Your
+                    information is stored in Mumbai, India, with our database
+                    company, Supabase, and processed in the United States by
+                    us and the other companies in section 7. Wherever you use
+                    A Story from, your information is transferred to those two
+                    countries, where we rely on the safeguards our providers
                     offer, such as standard contractual clauses, where the law
                     requires them.
                   </Paragraph>
@@ -616,7 +627,10 @@ const Privacy = () => {
                     switch in the app under Privacy. Beyond that we send the
                     emails an account needs (confirming your address,
                     resetting a password, an invitation somebody sent you, the
-                    PDF of your book when you ask for it) and nothing else.
+                    PDF of your book when you ask for it). If you joined the
+                    waitlist, we write to you about that too, as{" "}
+                    <LegalLink href="#waitlist">The waitlist</LegalLink>{" "}
+                    says. Nothing else.
                   </Paragraph>
                 </Section>
 
@@ -641,6 +655,62 @@ const Privacy = () => {
                     privacy, or want to use any of your rights, email us at{" "}
                     <Mail />. We answer every message.
                   </Paragraph>
+                </Section>
+
+                <Section id="waitlist">
+                  <SectionNum>19</SectionNum>
+                  <SectionTitle>The waitlist</SectionTitle>
+                  <Paragraph>
+                    A Story is coming soon to the App Store. On our website
+                    you can ask us to tell you when it is ready.
+                  </Paragraph>
+                  <List>
+                    <ListItem>
+                      <Bold>What we keep.</Bold> Your first name and email
+                      address; your mobile number, only if you tick the box
+                      for a text; what brought you, if you tell us; the page
+                      you were on; and the exact words you agreed to, with the
+                      date and time.
+                    </ListItem>
+                    <ListItem>
+                      <Bold>What we use it for.</Bold> To tell you about A
+                      Story becoming ready, by email if you ticked the email
+                      box, and by text if you ticked the text box. You do not
+                      have to agree to either to buy anything from us.
+                    </ListItem>
+                    <ListItem>
+                      <Bold>Texts.</Bold> Message and data rates may apply.
+                      Reply STOP to any text and we stop. We do not share
+                      mobile numbers, or your yes to texts, with anyone for
+                      their own marketing.
+                    </ListItem>
+                    <ListItem>
+                      <Bold>Who holds it.</Bold> Supabase, our database
+                      company, in Mumbai, India. We never sell it. Nobody can
+                      read the list from the website.
+                    </ListItem>
+                    <ListItem>
+                      <Bold>To stop spam,</Bold> we turn the internet address
+                      a form came from into a scrambled code, and use it to
+                      count how often the form is sent. We do not keep the
+                      address itself. Codes older than a day are deleted the
+                      next time anyone uses the form.
+                    </ListItem>
+                    <ListItem>
+                      <Bold>How to leave.</Bold> Type your email on{" "}
+                      <LegalLink href="/waitlist/leave/">
+                        Leave the waitlist
+                      </LegalLink>
+                      , or write to <Mail />. Your name, email, number and the
+                      record of what you agreed to are deleted from the list at
+                      once; copies in our backups are erased as those backups
+                      expire.
+                    </ListItem>
+                    <ListItem>
+                      <Bold>How long we keep it.</Bold> Until you leave the
+                      list or ask us to delete it.
+                    </ListItem>
+                  </List>
                 </Section>
               </div>
             </LegalLayout>

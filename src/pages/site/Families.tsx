@@ -53,7 +53,7 @@ import {
   space,
   type,
 } from "../../styles/theme";
-import { START_HREF, START_LABEL } from "../../lib/app";
+import { AVAILABLE_LINE, START_HREF, START_LABEL } from "../../lib/app";
 
 /* ── The reasons ───────────────────────────────────────────────────────── */
 
@@ -309,15 +309,15 @@ const TILTS = [-1.2, 0, 0.8, 0, -0.9];
    plans that renew is left out; /questions keeps the whole answer. No gift
    button, card, note or date (blocked on Daniel). */
 const GIFT_STEPS = [
-  /* Phone-first plan task 4: the first step is the invite (plan :13, :16);
+  /* Phone-first plan task 4: the first step is the waitlist;
      the other two are faqData.ts "How does giving A Story work?". */
-  "Ask for an invite to the A Story iPhone app.",
-  "Set up the archive for your relative, free.",
+  "Join the waitlist. We write to you when A Story is on the App Store.",
+  "Set up the archive for your relative.",
   "Choose a good time for the first call.",
 ];
 /* App Store build, December 2026: no purchases (phone-app
    docs/APP-STORE-TEXT.md, "FREE" and "THE FAMILY ADDS THEIR SIDE"). */
-const GIFT_ONCE = "There is nothing to buy. The book comes as a PDF; printed copies are not on sale yet.";
+const GIFT_ONCE = "Nothing is on sale yet. The book comes as a PDF; printed copies are not on sale yet.";
 /** Questions.tsx:431, word for word. */
 const DANIEL = "Daniel answers every email himself.";
 
@@ -507,7 +507,7 @@ function OccasionsRoom() {
         </div>
         <div className="gift" id="giving" data-rise>
           <div className="gift-card">
-            <h3>Giving it today</h3>
+            <h3>Giving A Story</h3>
             <ol>
               {GIFT_STEPS.map((s) => (
                 <li key={s}>{s}</li>
@@ -612,14 +612,13 @@ function PhoneRoom() {
             <dt>Yes</dt>
             <dd>
               The calls ring in the A Story app on it, at the hour your family
-              picked. They install it once, and we help you set it up.
+              picked. They install it once, when A Story is on the App Store. If you get stuck, write to us.
             </dd>
           </div>
           <div>
             <dt>No</dt>
             <dd>
-              Today, A Story rings on an iPhone. On other phones
-              it reminds them to write instead, and the family reads and adds
+              A Story rings on an iPhone. On other phones it reminds them to write instead, and the family reads and adds
               in any browser.
             </dd>
           </div>
@@ -717,7 +716,7 @@ export default function Families() {
               {/* Phone-first plan task 4 (sources: lib/today.ts:13,
                   faqData.ts:40 and :44, plan :16). */}
               A Story rings them in its iPhone app and asks about their life.
-              The whole family reads and adds, free.
+              The whole family reads and adds. {AVAILABLE_LINE}
             </>
           }
           actions={

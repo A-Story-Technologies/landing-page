@@ -48,9 +48,6 @@ const bare = (path: string) => path.replace(/(.)\/$/, "$1");
 const showsOn = (path: string) =>
   SHOW_ON.has(bare(path)) || path.startsWith("/guides/");
 const DEMO_ON = new Set(["/organizations", "/care-communities"]);
-/* Round 3 fix 1 (item 6): on the gift page every Start carries the gift
-   context to the account door (AppDoor.tsx, ?for=someone). */
-const FOR_SOMEONE = new Set(["/for-families"]);
 
 const Bar = styled.div`
   display: none;
@@ -162,11 +159,7 @@ export default function StickyStart() {
         </PrimaryAnchor>
       ) : (
         <PrimaryLink
-          to={
-            FOR_SOMEONE.has(bare(pathname))
-              ? `${START_HREF}?for=someone`
-              : START_HREF
-          }
+          to={START_HREF}
           tabIndex={shown ? 0 : -1}
         >
           {START_LABEL} <ArrowIcon />

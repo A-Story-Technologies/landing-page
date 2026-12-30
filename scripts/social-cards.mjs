@@ -10,7 +10,7 @@ import { brand, brandSvg } from "./brand-svg.mjs";
 import { pages, guides } from "./site-routes.mjs";
 
 /** These three say what the product is, so they show the product. */
-const CALL = new Set(["home", "how-it-works", "get-the-app"]);
+const CALL = new Set(["home", "how-it-works", "waitlist"]);
 const all = [
   ...pages,
   ...guides.map((g) => ({ og: g.slug, photo: g.image, phrase: [g.question] })),
