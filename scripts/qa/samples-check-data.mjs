@@ -62,9 +62,26 @@ for (const f of B.family_chapter || []) { if (!f.who || !f.relation || !f.title 
 if (B.letter) { const w = B.letter.faces.flat().reduce((n, p) => n + words(p), 0); if (w > 230) fail(`letter: ${w} words > 230`); if (B.letter.faces.length > 2) fail(`letter: max 2 faces`); }
 const lessons = (B.learned || []).reduce((n, g) => n + (g.quotes || []).length, 0);
 console.log(`memories ${nMem}  photos ${nPhotos}  sides ${nSides}  listen ${nVoice}  lessons ${lessons}  little ${(B.little || []).length}  people ${(B.people || []).length}  family ${(B.family_chapter || []).length}`);
-if (nMem < 11 || nMem > 15) warn(`memories: want 11–15`);
+// A book marked standard: "full" meets docs/plans/2026-12-30-best-book-design.md, criteria 1, 4 and 5.
+if (B.standard === "full") {
+  const own = [...mem.values()].reduce((n, m) => n + words(m.faces.flat().join(" ")), 0);
+  console.log(`her own words ${own}  chapters ${B.chapters.length}`);
+  if (nMem < 20) fail(`memories: ${nMem}, want 20 or more`);
+  if (own < 5000) fail(`own words: ${own}, want 5,000 or more`);
+  if (B.chapters.length < 5 || B.chapters.length > 6) fail(`chapters: ${B.chapters.length}, want 5 or 6`);
+  for (const c of B.chapters) if (c.memories.length < 3) fail(`chapter "${c.era}" has ${c.memories.length} memories, want 3 or more`);
+  const seen = new Map(); // everything printed inside the covers
+  const inside = [...[...mem.values()].flatMap((m) => [...m.faces.flat(), ...(m.sides || []).map((x) => x.body), ...(m.photos || []).map((p) => p.caption)].map((t) => [m.id, t])),
+    ...(B.epigraph ? [["epigraph", B.epigraph.text]] : []), ["dedication", B.dedication.text], ...B.learned.flatMap((g) => g.quotes.map((x) => ["learned", x.text])),
+    ...B.little.map((x) => ["little", x.a]), ...B.people.map((x) => ["people", x.line]), ...B.family_chapter.flatMap((x) => x.faces.flat().map((t) => [x.who, t])), ...B.letter.faces.flat().map((t) => ["letter", t])];
+  for (const [where, text] of inside) for (const line of fold(text).split(/(?<=[.?!]['"]?)\s+/)) {
+    const key = line.toLowerCase().replace(/[^a-z0-9' ]/g, "").trim();
+    if (words(key) <= 6) continue;
+    if (seen.has(key)) fail(`"${line.slice(0, 60)}" appears in ${seen.get(key)} and ${where}`); else seen.set(key, where);
+  }
+} else if (nMem < 11 || nMem > 15) warn(`memories: want 11–15`);
 if (nSides < 2) warn(`sides: want 2–5`);
 if (nVoice < 4) warn(`listen blocks: want 4–7`);
-if (lessons < 3 || lessons > 5) warn(`lessons: want 3–5`);
+if (B.standard !== "full" && (lessons < 3 || lessons > 5)) warn(`lessons: want 3–5`);
 console.log(errors ? `${errors} error(s)` : "OK");
 process.exit(errors ? 1 : 0);

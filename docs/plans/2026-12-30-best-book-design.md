@@ -1,6 +1,6 @@
 # Carolyn’s book should show her life in photographs and full stories
 
-30 December 2026 · Internal · Waiting for Daniel’s approval · Follows [the review](2026-12-30-best-book-review.md)
+30 December 2026 · Internal · Approved by Daniel on 30 December 2026 · Follows [the review](2026-12-30-best-book-review.md)
 
 **Ask (verbatim):** “actually review the book we have on the website. Design the best version for it, and also find realistic problems from our product to that book, feel like a lot is still missing.” Then, with a video of a book: “Check on this kind of quality”.
 
@@ -45,7 +45,7 @@ A visitor turns ten pages of Carolyn’s book and feels they know her, and wants
 10. Daniel approves the before and after pictures.
 
 ## Tasks
-- [ ] 1. Write the new memories: school, sister Anne, money, friends, faith, ordinary days, a quarrel left unresolved. Files: `public/samples/books/carolyn.js`. Done when criteria 1, 4 and 5 pass.
+- [x] 1. Write the new memories: school, sister Anne, money, friends, faith, ordinary days, a quarrel left unresolved. Files: `public/samples/books/carolyn.js`. Done when criteria 1, 4 and 5 pass.
 - [ ] 2. Gather the photographs and show Daniel one contact sheet before they go in. Done when Daniel says yes to the faces.
 - [ ] 3. Build the page types above. Files: `public/samples/index.html`. Done when Raymond and Tom still pass their checks unchanged.
 - [ ] 4. Lay out Carolyn on a laptop. Done when criteria 3 and 7 pass.

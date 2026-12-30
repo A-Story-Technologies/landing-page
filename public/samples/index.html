@@ -1739,7 +1739,7 @@ function compileBook(D, forceToc){
   ${ded.sig?`<div class="sig script">${tw(ded.sig)}</div>`:''}</div>${folio(3)}`, note:["Dedication", `In ${poss} own spoken words.`]};
   const epi = D.epigraph || {};
   const epiFrom = mem[epi.from];
-  const epiFace = {cls:"", t:"Epigraph", html:`${grain}<div class="pg epi-pg">
+  const epiFace = !epi.text ? {cls:"", t:"", html:grain, note:["",""]} : {cls:"", t:"Epigraph", html:`${grain}<div class="pg epi-pg">
   <div class="epi">${tw(epi.text)}</div>
   <div class="epi-from">— ${tw(name)}${epiFrom?`, from “${tw(epiFrom.title)}”`:''}</div></div>${folio(4)}`, note:["Epigraph", epiFrom ? `One line of ${poss} own, from “${epiFrom.title}”.` : `One line of ${poss} own.`]};
   const tocRows = chapters.length + (D.little&&D.little.length?1:0) + (D.learned&&D.learned.length?1:0) + (D.family_chapter&&D.family_chapter.length?1:0) + (D.people&&D.people.length?1:0) + (D.letter?1:0);
