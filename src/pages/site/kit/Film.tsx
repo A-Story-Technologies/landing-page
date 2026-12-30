@@ -1,5 +1,5 @@
 /**
- * The film (design spec §2): one 44-second film, on Home only.
+ * The film (design spec §2): one 50-second film, on Home only.
  *
  * A facade first: a poster button, and no <video> in the DOM, so not one
  * video byte loads before a tap. The tap swaps in the player and calls
@@ -8,9 +8,9 @@
  * autoplay, no muted loop, no loop: on `ended` the last frame (the lockup)
  * holds and "Watch again" appears.
  *
- * Files come from public/film (encoded by scripts/film-encode.mjs from the v7.10
+ * Files come from public/film (encoded by scripts/film-encode.mjs from the v7.11
  * masters in a-story-ops/a-story-demo-video/out; Daniel chose v7.8 on 29 Dec 2026
- * and asked for three fixes). Captions and the transcript come from one source,
+ * and asked for three fixes, then a voice for Rose). Captions and the transcript come from one source,
  * scripts/film-captions.mjs → a-story-film.en.vtt + lib/filmTranscript.json.
  * Captions ship OFF by default (spec D4): the film already sets its lines on
  * screen, and the transcript sits under the player.
@@ -378,7 +378,7 @@ export default function Film({
         </div>
         <div className="line">
           <Note>
-            A 44-second film. The Millers are a fictional family. Voices are
+            A 50-second film. The Millers are a fictional family. Voices are
             synthetic.
           </Note>
           <Note className="caller">{CALLER_LINE}</Note>
@@ -419,7 +419,7 @@ export default function Film({
               <Facade
                 type="button"
                 className="film-facade"
-                aria-label="Play the film, 44 seconds, with sound"
+                aria-label="Play the film, 50 seconds, with sound"
                 onClick={onPlay}
               >
                 <picture>
@@ -447,7 +447,7 @@ export default function Film({
                       <path d="M6 3.5v17l14-8.5z" />
                     </svg>
                   </span>
-                  Play the film · 44 s
+                  Play the film · 50 s
                 </span>
               </Facade>
             )}

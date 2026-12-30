@@ -32,65 +32,79 @@
     {
       "id": "v10",
       "speaker": null,
-      "text": "She just talks. She never types.",
+      "text": "She just talks.",
       "start": 14.289,
-      "end": 16.737
+      "end": 15.279
+    },
+    {
+      "id": "r1",
+      "speaker": "Rose",
+      "text": "At a dance. Walter brought me flowers he'd picked from somebody's front yard.",
+      "start": 15.53,
+      "end": 20.503
     },
     {
       "id": "v09b",
       "speaker": "A Story",
       "text": "Did you know where they came from?",
-      "start": 18.3,
-      "end": 19.99
+      "start": 20.8,
+      "end": 22.49
+    },
+    {
+      "id": "r2",
+      "speaker": "Rose",
+      "text": "I didn't know until the wedding. His mother told me, and laughed till she cried.",
+      "start": 22.78,
+      "end": 27.906
     },
     {
       "id": "v11",
       "speaker": null,
       "text": "Every answer becomes a memory, in her own words.",
-      "start": 22.943,
-      "end": 25.872
+      "start": 28.16,
+      "end": 31.089
     },
     {
       "id": "v12",
       "speaker": null,
       "text": "The whole family adds what they remember.",
-      "start": 28,
-      "end": 30.018
+      "start": 33.217,
+      "end": 35.235
     },
     {
       "id": "v13",
       "speaker": null,
       "text": "And whenever you're ready, it becomes a book.",
-      "start": 30.35,
-      "end": 32.993
+      "start": 35.567,
+      "end": 38.21
     },
     {
       "id": "v13b",
       "speaker": null,
       "text": "One call at a time.",
-      "start": 34.222,
-      "end": 35.485
+      "start": 39.439,
+      "end": 40.702
     },
     {
       "id": "s1",
       "speaker": "On screen",
       "text": "Printing opens soon.",
-      "start": 35.49,
-      "end": 37.4
+      "start": 40.71,
+      "end": 42.6
     },
     {
       "id": "v17",
       "speaker": null,
       "text": "A Story. Your family's living memories.",
-      "start": 38.085,
-      "end": 41.249
+      "start": 43.302,
+      "end": 46.466
     },
     {
       "id": "s2",
       "speaker": "On screen",
       "text": "Ask for an invite. astoryapp.com",
-      "start": 41.25,
-      "end": 44.2
+      "start": 46.47,
+      "end": 49.4
     }
   ],
   "credit": "Music: original score for A Story. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0, creativecommons.org/licenses/by/3.0), via FreePats (freepats.zenvoid.org)."

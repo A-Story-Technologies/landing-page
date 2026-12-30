@@ -47,7 +47,7 @@ async function run(label, launcher, launchOpts, ctxOpts) {
   const facade = page.locator("button.film-facade");
   check(
     `${label}: facade name`,
-    (await facade.getAttribute("aria-label")) === "Play the film, 44 seconds, with sound",
+    (await facade.getAttribute("aria-label")) === "Play the film, 50 seconds, with sound",
   );
 
   tapped = true;

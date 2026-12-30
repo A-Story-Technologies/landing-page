@@ -11,7 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const VERSION = "v7.10";
+const VERSION = "v7.11";
 const POSTER_AT = "1.5";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const film = resolve(
@@ -26,9 +26,9 @@ const ff = (args) =>
 
 const master = (shape) => resolve(film, `out/A-Story-demo-${VERSION}-${shape}.mp4`);
 const JOBS = [
-  ["16x9", "a-story-film-1080.mp4", "1920:1080", 1290],
+  ["16x9", "a-story-film-1080.mp4", "1920:1080", 1165],
   ["16x9", "a-story-film-720.mp4", "1280:720", 760],
-  ["9x16", "a-story-film-v-1080.mp4", "1080:1920", 1290],
+  ["9x16", "a-story-film-v-1080.mp4", "1080:1920", 1165],
   ["9x16", "a-story-film-v-720.mp4", "720:1280", 760],
 ];
 for (const [shape, name, size, kbps] of JOBS) {

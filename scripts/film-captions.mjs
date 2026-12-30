@@ -1,7 +1,7 @@
 /**
  * The film's captions and transcript, from one source (design spec §2.4).
  *
- * Reads the timings the v7.10 render actually used (29 Dec 2026),
+ * Reads the timings the v7.11 render actually used (30 Dec 2026),
  * a-story-demo-video/studio/src/v7/vo-words.json, and the music
  * credit from a-story-demo-video/brief/credits.md ("Video description").
  *
@@ -35,11 +35,11 @@ if (!credit?.startsWith("Music:")) {
   throw new Error("Music credit not found in brief/credits.md");
 }
 
-/* emma is A Story's own voice in the film; ava is the narrator. */
-const VOICE = { emma: "A Story" };
+/* emma is A Story's own voice in the film; rose is the sample grandmother; ava is the narrator. */
+const VOICE = { emma: "A Story", rose: "Rose" };
 
-/** Spoken lines in v7.10. A new cut changes this on purpose. */
-const LINES = 11;
+/** Spoken lines in v7.11. A new cut changes this on purpose. */
+const LINES = 13;
 
 const lines = vo.lines.map((l) => ({
   id: l.id,
@@ -60,8 +60,8 @@ if (lines.some((l) => /coming soon/i.test(l.text))) {
  * printed books cannot be ordered yet, and the app is by invite. Times and
  * words from Film7.tsx (PrintNote, end card) and cta.ts in the film repo. */
 lines.push(
-  { id: "s1", speaker: "On screen", text: "Printing opens soon.", start: 35.49, end: 37.4 },
-  { id: "s2", speaker: "On screen", text: "Ask for an invite. astoryapp.com", start: 41.25, end: 44.2 },
+  { id: "s1", speaker: "On screen", text: "Printing opens soon.", start: 40.71, end: 42.6 },
+  { id: "s2", speaker: "On screen", text: "Ask for an invite. astoryapp.com", start: 46.47, end: 49.4 },
 );
 lines.sort((a, b) => a.start - b.start);
 
