@@ -66,7 +66,7 @@ Daniel has no pictures of people to give, so the book is built with 35 photograp
 | 3, 6, 7 | Pass at 1280 and 390 px; looked at by eye at 1440 |
 | 8 | Pass: colophon on laptop, title page on phone |
 | 9 | Pass: table below |
-| 10 | Waiting for Daniel |
+| 10 | Pass: Daniel approved Carolyn’s book on 30 December 2026 |
 
 Three changes from the plan. Chapter photographs cross both pages. The listening code sits under its own story, because a page of codes would break the pattern of story and photograph. There is no page of family photographs until there are faces.
 
@@ -118,5 +118,15 @@ Daniel’s video (33 seconds, 30 December 2026). Publisher and year: Internet Ar
 ## Next steps
 | What | Who | When |
 |---|---|---|
-| Change at least one thing, then approve | Daniel | Next |
-| Tasks 1 and 2, then stop at the photograph sheet | This session | After approval |
+| Say yes or no to publishing Carolyn, and to the line “laid out the way yours will be” | Daniel | Next |
+| Raymond in the same design, in a fresh session | New session | After Daniel starts it |
+| Tom in the same design, in a fresh session | New session | After Raymond is approved |
+| Photographs of people for Carolyn, if a source is found | Daniel | Open |
+
+## Raymond, then Tom: how to repeat this
+1. Add `standard: "full"` to the book’s data file. The checks then hold it to criteria 1 to 6.
+2. Write the missing stories: Raymond has 13 and Tom 12; each needs at least 20, and at least 5,000 of their own words, in 5 or 6 chapters.
+3. Show Daniel the photograph sheet before laying the book out. Every story, chapter and closing page needs one photograph, about 35 in all. Places and objects only.
+4. `public/samples/full.js` lays out the book. It was written for Carolyn, so check that it handles their object pages (ledger, letter, calendar) and their own covers.
+5. Run both samples checks and look at every spread, laptop and phone.
+6. Show before and after, and stop for Daniel’s yes.
