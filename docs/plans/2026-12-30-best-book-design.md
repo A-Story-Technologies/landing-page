@@ -46,7 +46,7 @@ A visitor turns ten pages of Carolyn’s book and feels they know her, and wants
 
 ## Tasks
 - [x] 1. Write the new memories: school, sister Anne, money, friends, faith, ordinary days, a quarrel left unresolved. Files: `public/samples/books/carolyn.js`. Done when criteria 1, 4 and 5 pass.
-- [ ] 2. Gather the photographs and show Daniel one contact sheet before they go in. Done when Daniel says yes to the faces.
+- [ ] 2. (Places and objects done; faces waiting, see 2026-12-30-carolyn-photographs.md) Gather the photographs and show Daniel one contact sheet before they go in. Done when Daniel says yes to the faces.
 - [ ] 3. Build the page types above. Files: `public/samples/index.html`. Done when Raymond and Tom still pass their checks unchanged.
 - [ ] 4. Lay out Carolyn on a laptop. Done when criteria 3 and 7 pass.
 - [ ] 5. Make the phone version its own design: one column, one photograph or story at a time. Done when criterion 6 passes.
