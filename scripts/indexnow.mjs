@@ -1,6 +1,6 @@
 // Deployment companion: dry-run by default. Does not change account settings.
 import { writeFileSync } from 'node:fs';
-import { routes } from './site-routes.mjs';
+import { hiddenRoutes, routes } from './site-routes.mjs';
 const site = (process.env.VITE_SITE_URL ?? 'https://astoryapp.com').replace(
     /\/$/,
     '',
@@ -14,7 +14,7 @@ const payload = {
     host: new URL(site).host,
     key,
     keyLocation: site + '/' + key + '.txt',
-    urlList: routes.map((r) => site + r),
+    urlList: routes.filter((r) => !hiddenRoutes.includes(r)).map((r) => site + r),
 };
 if (process.argv.includes('--prepare-key')) {
     writeFileSync('public/' + key + '.txt', key);

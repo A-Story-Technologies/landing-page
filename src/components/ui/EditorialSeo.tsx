@@ -24,6 +24,9 @@ export default function EditorialSeo({
       title={title.includes("A Story") ? title : `${title} - A Story`}
       description={description}
       path={path}
+      /* "hidden" in sitePages.json: the page still opens, but nothing links
+         to it, it is out of the sitemap, and search engines are asked to skip it. */
+      noindex={pages.some((p) => p.path === path && p.hidden)}
       image={
         "/og/" + (pages.find((p) => p.path === path)?.og ?? "home") + ".jpg"
       }

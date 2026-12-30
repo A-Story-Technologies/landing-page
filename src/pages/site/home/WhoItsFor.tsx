@@ -1,4 +1,4 @@
-/** Who A Story is for, on Home: four rows, the same four the waitlist asks about. */
+/** Who A Story is for, on Home. The waitlist also asks about an organization; its pages are hidden for now. */
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import { ArrowIcon } from "../kit/kit";
@@ -9,7 +9,6 @@ const ROWS = [
   { who: "A parent or grandparent", what: "You set it up. They answer the phone and talk.", to: "/for-families" },
   { who: "Yourself", what: "Your own life, a few minutes at a time.", to: "/your-story" },
   { who: "Someone who has died", what: "The family writes down what each of them remembers, under their own names." },
-  { who: "An organization", what: "Schools, libraries, companies and care communities.", to: "/organizations" },
 ];
 
 const Scene = styled.section`

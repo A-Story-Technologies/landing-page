@@ -116,14 +116,12 @@ export const ORG_PAGES = new Set(["/organizations", "/care-communities"]);
 export const isOrgPage = (pathname: string) => ORG_PAGES.has(bare(pathname));
 
 /**
- * The bar (phone-first plan, 2026-11-04: "Make it only 3-4 tab"). Four
- * tabs, the same four in the laptop bar and the phone drawer, then a small
- * Sign in and the one button. "For organizations" is a single link to
- * /organizations, which links on to care communities; it reads as current
- * on both pages. Our story, For families, the /join door and the rest live
- * in the footer.
+ * The bar: two tabs, the same in the laptop bar and the phone drawer, then a
+ * small Sign in and the one button. "For organizations" left on 30 December
+ * 2026, when both organization pages were hidden: they still open, but
+ * nothing in the menu, the footer or on Home leads to them (docs/
+ * WEBSITE-CHANGES.md says when they return). Everything else is in the footer.
  */
-export const ORG_TAB_LABEL = "For organizations";
 export type Tab = { path: RoutePath; label: string; to: string; file?: boolean; current: (pathname: string) => boolean };
 const tab = (path: RoutePath, label?: string, also: string[] = []): Tab => {
   const r = route(path);
@@ -138,13 +136,12 @@ const tab = (path: RoutePath, label?: string, also: string[] = []): Tab => {
 export const TABS: Tab[] = [
   tab("/how-it-works"),
   tab("/samples"),
-  tab("/organizations", ORG_TAB_LABEL, ["/care-communities"]),
 ];
 
 /** Quieter rows under the tabs, in the phone drawer only. */
 export const DRAWER_MORE: Tab[] = [tab("/for-families"), tab("/questions"), tab("/our-story")];
 
-/** The footer's four columns: 20 page links, no repeats ("Join the waitlist" and "Planned prices", 30 December 2026; spec §1.3; "Privacy,
+/** The footer's four columns: 18 page links, no repeats ("Join the waitlist" and "Planned prices", 30 December 2026; spec §1.3; "Privacy,
     in short" added in panel round 2, CHIEF-LOG B1.3; "Asked to tell your
     story?" above "Your own story" in round 3 fix 2, item 8, Harold). */
 export const FOOTER_GROUPS: { title: string; rooms: RoutePath[] }[] = [
@@ -159,8 +156,6 @@ export const FOOTER_GROUPS: { title: string; rooms: RoutePath[] }[] = [
       "/how-it-works#being-asked",
       "/your-story",
       "/join",
-      "/care-communities",
-      "/organizations",
     ],
   },
   {

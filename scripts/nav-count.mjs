@@ -7,25 +7,26 @@
  *   node scripts/nav-count.mjs [--base http://localhost:5201] [--pages /,/pricing/,/organizations/]
  *                              [--shots qa/premium-2026-11/after] [--no-footer]
  *
- * The rule: 4 tabs + Sign in + 1 button, the same in the laptop bar and the
- * phone drawer.
+ * The rule: 2 tabs + Sign in + 1 button; the phone drawer adds three quieter
+ * rows (lib/nav.ts DRAWER_MORE). Hidden pages (sitePages.json) are linked from
+ * neither the menu nor the footer.
  *
  * 1.1 bar at 1440, 1280, 1180 (at 1179 and 1024 the drawer's Menu button
- *     shows instead): exactly the 4 tab links How it works, Sample books,
- *     Pricing, For organizations (-> /organizations), in that order; no
+ *     shows instead): exactly the 2 tab links How it works, Sample books,
+ *     in that order; no
  *     other button, no menu, no "Invited?" door, no "More"; exactly one
- *     Sign in and one .gf-button, which reads "Get the iPhone app" and goes
+ *     Sign in and one .gf-button, which reads "Join the waitlist" and goes
  *     to /waitlist (on the two org pages "Book a demo" -> #book); no
  *     label wraps; the button's arrow >= 16px; the right gutter matches the
- *     left (+-2px); "For organizations" reads as current on both org pages.
- * 1.2 drawer at 390 and 320: exactly the same 4 tabs, Sign in and the one
- *     button, nothing else, no duplicate labels, nothing nested, no label
- *     wraps, every row >= 44px tall, the 4 tabs in one font size;
+ *     left (+-2px).
+ * 1.2 drawer at 390 and 320: the same 2 tabs, the three quieter rows, Sign in and
+ *     the one button, nothing else, no duplicate labels, nothing nested, no label
+ *     wraps, every row >= 44px tall, the tabs in one font size;
  *     screenshots at 390.
  * 1.3 footer at 1440: every public route reachable from the footer or the
- *     bar, no href twice in the footer, 19 page links + 1 email, including
+ *     bar, no href twice in the footer but /contact, 18 page links + 1 email, including
  *     "Privacy, in short" (/privacy/#legal-short), "Asked to tell your
- *     story?" (/how-it-works#being-asked) and "Get the iPhone app"
+ *     story?" (/how-it-works#being-asked) and "Join the waitlist"
  *     (/waitlist); no link to the web app's create-account page in the
  *     header or footer; at 390 the footer <= 1.3 screens with both folds
  *     closed.
@@ -36,7 +37,7 @@ import { mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { pages as sitePages } from './site-routes.mjs';
+import { hiddenRoutes, pages as sitePages } from './site-routes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, fallback) => {
@@ -52,9 +53,9 @@ mkdirSync(shots, { recursive: true });
 const TABS = [
     ['How it works', '/how-it-works'],
     ['Sample books', '/samples'],
-    ['Pricing', '/pricing'],
-    ['For organizations', '/organizations'],
 ];
+/* The quieter rows under the tabs, phone drawer only (lib/nav.ts DRAWER_MORE). */
+const DRAWER_MORE = ['For families', 'Questions & answers', 'Our story'];
 const BUTTON = ['Join the waitlist', '/waitlist'];
 
 const results = [];
@@ -127,7 +128,7 @@ for (const path of navPages) {
             return { left: Math.round(logo.left), right: Math.round(innerWidth - Math.max(...ends)) };
         });
         const tag = `1.1 ${path} @${width}`;
-        check(`${tag} exactly the 4 tabs, in order`, JSON.stringify(bar.tabs.map((t) => [t.label, t.href])) === JSON.stringify(TABS), JSON.stringify(bar.tabs.map((t) => t.label)));
+        check(`${tag} exactly the 2 tabs, in order`, JSON.stringify(bar.tabs.map((t) => [t.label, t.href])) === JSON.stringify(TABS), JSON.stringify(bar.tabs.map((t) => t.label)));
         check(`${tag} no other link or button in the bar`, bar.buttons.length === 0 && bar.others.length === 0 && bar.door === 0, JSON.stringify({ buttons: bar.buttons, others: bar.others, door: bar.door }));
         check(`${tag} Sign in`, bar.signIn === 1);
         check(`${tag} 1 .gf-button`, bar.primary.length === 1, JSON.stringify(bar.primary));
@@ -138,8 +139,6 @@ for (const path of navPages) {
         check(`${tag} button arrow >= 16px`, bar.arrow === null || bar.arrow >= 16, `${bar.arrow}px`);
         check(`${tag} right gutter = left gutter`, Math.abs(gutters.left - gutters.right) <= 2, JSON.stringify(gutters));
         check(`${tag} no horizontal overflow`, !bar.overflow);
-        const orgTab = bar.tabs.find((t) => t.label === 'For organizations');
-        check(`${tag} For organizations current ${isOrg(path) ? 'on' : 'off'}`, (orgTab?.current === 'page') === isOrg(path), String(orgTab?.current));
         if (width === 1440) await page.screenshot({ path: join(shots, `nav-bar-${path.replace(/\//g, '') || 'home'}-1440.png`), clip: { x: 0, y: 0, width: 1440, height: 120 } });
     }
 }
@@ -155,8 +154,8 @@ for (const path of navPages) {
         const d = await readNav();
         const nested = await page.evaluate(() => document.querySelectorAll('#site-navigation [aria-controls], #site-navigation [hidden]').length);
         const tag = `1.2 ${path} @${width}`;
-        const want = [...TABS.map((t) => t[0]), 'Sign in', isOrg(path) ? 'Book a demo' : BUTTON[0]];
-        check(`${tag} exactly 4 tabs + Sign in + 1 button`, JSON.stringify(d.all) === JSON.stringify(want), JSON.stringify(d.all));
+        const want = [...TABS.map((t) => t[0]), ...DRAWER_MORE, 'Sign in', isOrg(path) ? 'Book a demo' : BUTTON[0]];
+        check(`${tag} exactly the tabs + the drawer rows + Sign in + 1 button`, JSON.stringify(d.all) === JSON.stringify(want), JSON.stringify(d.all));
         check(`${tag} no duplicates`, new Set(d.all).size === d.all.length);
         check(`${tag} nothing nested`, nested === 0, String(nested));
         check(`${tag} no label wraps`, d.wrapped.length === 0, JSON.stringify(d.wrapped));
@@ -183,13 +182,15 @@ if (doFooter) {
         };
     });
     const dupHrefs = f.footer.filter((h, i, a) => a.indexOf(h) !== i);
-    check('1.3 no href twice in footer @1440', dupHrefs.length === 0, JSON.stringify(dupHrefs));
-    const wanted = [...sitePages.map((p) => p.path), '/samples'].filter((p) => !['/', '/reserve', '/start'].includes(p));
+    /* /contact twice on purpose: "Contact" and "For an organization? Write to us". */
+    check('1.3 no href twice in footer @1440, except /contact', dupHrefs.join() === '/contact', JSON.stringify(dupHrefs));
+    const wanted = [...sitePages.map((p) => p.path), '/samples'].filter((p) => !['/', '/reserve', '/start'].includes(p) && !hiddenRoutes.includes(p));
+    check('1.3 nothing in the menu or footer leads to a hidden page', !f.reach.some((p) => hiddenRoutes.includes(p)));
     const missing = wanted.filter((p) => !f.reach.includes(p));
     check(`1.3 ${wanted.length} routes reachable from footer or bar`, missing.length === 0, JSON.stringify(missing));
     check('1.3 footer has Privacy, in short', f.footer.includes('/privacy/#legal-short'));
     check('1.3 footer has the waitlist', f.footer.includes('/waitlist'));
-    check('1.3 footer page links = 19 + 1 email', f.footer.filter((h) => h.startsWith('/')).length === 19 && f.footer.filter((h) => h.startsWith('mailto:')).length === 1 && f.footer.includes('/how-it-works#being-asked'), String(f.footer.length));
+    check('1.3 footer page links = 18 + 1 email', f.footer.filter((h) => h.startsWith('/')).length === 18 && f.footer.filter((h) => h.startsWith('mailto:')).length === 1 && f.footer.includes('/how-it-works#being-asked'), String(f.footer.length));
     check('1.3 no create-account link in the chrome', !f.chrome.some((h) => /create-account/.test(h)), JSON.stringify(f.chrome.filter((h) => /create-account/.test(h))));
     await open('/pricing/', 390, 844);
     const h = await page.evaluate(() => document.querySelector('footer').getBoundingClientRect().height);

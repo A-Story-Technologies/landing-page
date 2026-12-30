@@ -1,5 +1,5 @@
 import { writeFileSync, readFileSync } from 'node:fs';
-import { canonicalPath, routes, redirects, staticPages } from './site-routes.mjs';
+import { canonicalPath, hiddenRoutes, routes, redirects, staticPages } from './site-routes.mjs';
 const SITE = (process.env.VITE_SITE_URL ?? 'https://astoryapp.com').replace(
     /\/$/,
     '',
@@ -11,6 +11,7 @@ writeFileSync(
     'public/sitemap.xml',
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         [...routes, ...staticPages]
+            .filter((path) => !hiddenRoutes.includes(path))
             .map(
                 (path) =>
                     `  <url><loc>${SITE}${canonicalPath(path)}</loc><lastmod>${lastmod}</lastmod></url>`,
