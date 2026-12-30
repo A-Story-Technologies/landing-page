@@ -37,6 +37,13 @@
       "end": 15.279
     },
     {
+      "id": "s0",
+      "speaker": "On screen",
+      "text": "Or types, if she'd rather.",
+      "start": 15.5,
+      "end": 20.4
+    },
+    {
       "id": "r1",
       "speaker": "Rose",
       "text": "At a dance. Walter brought me flowers he'd picked from somebody's front yard.",
@@ -81,16 +88,9 @@
     {
       "id": "v13b",
       "speaker": null,
-      "text": "One call at a time.",
-      "start": 39.439,
-      "end": 40.702
-    },
-    {
-      "id": "s1",
-      "speaker": "On screen",
-      "text": "Printing opens soon.",
-      "start": 40.71,
-      "end": 42.6
+      "text": "Imagine having these stories, kept for your whole family.",
+      "start": 39.2,
+      "end": 42.364
     },
     {
       "id": "v17",
@@ -102,7 +102,7 @@
     {
       "id": "s2",
       "speaker": "On screen",
-      "text": "Ask for an invite. astoryapp.com",
+      "text": "Join the waitlist. astoryapp.com",
       "start": 46.47,
       "end": 49.4
     }
