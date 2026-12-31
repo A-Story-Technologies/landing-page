@@ -357,7 +357,7 @@ export const HOME_COLUMNS = [
 ] as const;
 export const HOME_ROWS: Row[] = [
   {
-    label: "They just answer when it rings - nothing to type or record",
+    label: "They just answer when it rings - nothing to record",
     cells: [2, 2, 1, 2],
   },
   {
@@ -390,7 +390,7 @@ export const COMPARE_COLUMNS = [
 ] as const;
 export const COMPARE_ROWS: Row[] = [
   {
-    label: "They just answer when it rings - nothing to type or record",
+    label: "They just answer when it rings - nothing to record",
     cells: [2, 2, 1, 2, 2, 1, 1],
   },
   {
