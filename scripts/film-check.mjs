@@ -16,7 +16,7 @@
 import { chromium, devices, webkit } from "playwright";
 
 const base = (process.argv[2] ?? "http://localhost:5202").replace(/\/$/, "");
-const url = `${base}/how-it-works/`;
+const url = `${base}/`;
 let failed = 0;
 const check = (name, ok, detail = "") => {
   if (!ok) failed++;
@@ -47,7 +47,7 @@ async function run(label, launcher, launchOpts, ctxOpts) {
   const facade = page.locator("button.film-facade");
   check(
     `${label}: facade name`,
-    (await facade.getAttribute("aria-label")) === "Play the film, 49 seconds, with sound",
+    (await facade.getAttribute("aria-label")) === "Play the film, 50 seconds, with sound",
   );
 
   tapped = true;
