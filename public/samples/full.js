@@ -69,6 +69,12 @@ function compileFull(D){
   ph1(`<div class="fb fb-ded">${dedHTML}</div>`, 'Dedication', '', 7);
   const phoneContents = phone.length; ph1('', 'Contents', '', contentsAt);
 
+  /* object pages: the object's words set in type, facing its photograph */
+  const OBJECT = {
+    recipe: r => `<h3>${tw(r.title)}</h3><p class="fb-date">${tw(r.sub)}</p><div class="fb-rec"><div>${r.ingredients.map(x => `<p>${tw(x)}</p>`).join('')}</div><p class="how">${tw(r.method)}</p></div>`,
+    ledger: r => `<h3>${tw(r.heading)}</h3><p class="fb-date">${tw(r.sub)}</p><table class="fb-led"><tbody>${r.rows.map(x => `<tr>${x.map(c => `<td>${tw(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+  };
+
   /* chapters */
   let turn = 0;
   D.chapters.forEach(c => {
@@ -79,10 +85,10 @@ function compileFull(D){
       const photo = m.photos[0], s = storyOf(m);
       ph1(`${pic(photo)}<div class="fb">${s}</div>`, m.title, photo.caption, at());
       spread(text(s, fitStory(s)), photo, turn++ % 2 === 0, {t:m.title, mid:m.id, story:true});
-      if(m.plate && m.plate.kind === 'recipe'){
-        const r = m.plate, h = `<h3>${tw(r.title)}</h3><p class="fb-date">${tw(r.sub)}</p><div class="fb-rec"><div>${r.ingredients.map(x => `<p>${tw(x)}</p>`).join('')}</div><p class="how">${tw(r.method)}</p></div>`;
-        ph1(`${pic(r.photo)}<div class="fb">${h}</div>`, r.title, r.photo.caption, at());
-        spread(text(h), r.photo, turn++ % 2 === 0, {t:r.title});
+      if(m.plate && OBJECT[m.plate.kind]){
+        const r = m.plate, objName = r.title || r.heading, h = OBJECT[r.kind](r);
+        ph1(`${pic(r.photo)}<div class="fb">${h}</div>`, objName, r.photo.caption, at());
+        spread(text(h), r.photo, turn++ % 2 === 0, {t:objName});
       }
     });
   });
@@ -96,7 +102,13 @@ function compileFull(D){
   };
   closing('Little questions', `<h3>Little questions</h3><div class="fb-qa">${D.little.map(l => `<div><i>${tw(l.q)}</i>${tw(l.a)}</div>`).join('')}</div>`, D.photos.little, '', {right:true});
   D.family_chapter.forEach((f,i) => { mem[`fam${i+1}`] = {id:`fam${i+1}`, title:f.title, dateline:f.dateline, faces:f.faces, ch:'From the family', by:f.who}; });
-  closing('From the family', `<h3>From the family</h3><div class="fb-fam">${D.family_chapter.map(f => `<section><h4>${tw(f.title)} <i>${tw(f.who)}, ${tw(f.relation)}</i></h4>${f.faces.flat().map(p => `<p>${tw(p)}</p>`).join('')}</section>`).join('')}</div>`, D.photos.family, '');
+  /* a family section with its own photograph gets its own page, facing it; the rest share the first page */
+  const famOf = fs => `<div class="fb-fam">${fs.map(f => `<section><h4>${tw(f.title)} <i>${tw(f.who)}, ${tw(f.relation)}</i></h4>${f.faces.flat().map(p => `<p>${tw(p)}</p>`).join('')}</section>`).join('')}</div>`;
+  closing('From the family', `<h3>From the family</h3>${famOf(D.family_chapter.filter(f => !f.photo))}`, D.photos.family, '');
+  D.family_chapter.filter(f => f.photo).forEach(f => {
+    ph1(`${pic(f.photo)}<div class="fb fb-solo">${famOf([f])}</div>`, f.title, f.photo.caption, at());
+    spread(text(famOf([f]), 'fb-solo'), f.photo, false, {t:f.title});
+  });
   closing('A letter', `<p class="to">${tw(D.letter.to)}</p><div class="txt">${D.letter.faces.flat().map(p => `<p>${tw(p)}</p>`).join('')}</div><div class="script">${tw(D.letter.sig)}</div>`, D.photos.letter, 'fb-letter', {right:true});
   closing('The people in this book', `<h3>The people in this book</h3><div class="fb-qa">${D.people.map(p => `<div>${tw(p.name)}, <i style="display:inline">${tw(p.relation)}</i><br>${tw(p.line)}</div>`).join('')}</div>`, null);
   const ending = `Every conversation in this book is kept in the voices that told it, in the family’s archive.`;

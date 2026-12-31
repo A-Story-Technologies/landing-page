@@ -27,7 +27,7 @@
 A visitor turns ten pages of Carolyn’s book and feels they know her, and wants the same for their own parent.
 
 ## Not doing
-- Raymond and Tom, until Carolyn is approved.
+- Tom, which gets its own session.
 - App or server code. The gaps go to the app team as a list.
 - “We asked”, lesson boxes or stats. “What Carolyn learned” goes too, because the app cannot make it.
 - Publishing, or anything outside the samples files.
@@ -71,6 +71,24 @@ Daniel has no pictures of people to give, so the book is built with 35 photograp
 Three changes from the plan. Chapter photographs cross both pages. The listening code sits under its own story, because a page of codes would break the pattern of story and photograph. There is no page of family photographs until there are faces.
 
 The four undocumented photographs are out of the new book and its cover.
+
+## Raymond’s book now matches Carolyn’s, and Daniel approved it
+Built on 31 December 2026 (UTC). Raymond went from 13 stories to 23, with 5,241 of his own words in 6 chapters. All 35 photographs are AI-made pictures of places and objects.
+
+![Raymond, laptop, before and after](../../qa/best-book/raymond-before-after-laptop.jpg)
+![Raymond, phone, before and after](../../qa/best-book/raymond-before-after-phone.jpg)
+
+| Check | Result, passed only locally |
+|---|---|
+| Data check, all three books | Pass |
+| Overflow check, all three books | Pass; Carolyn’s and Tom’s book files are unchanged |
+| Every laptop spread at 1440 px, every phone screen at 390 px | Looked at by eye |
+| Daniel’s yes | Approved on 30 December 2026; publishing not yet approved |
+
+- **Ledger page.** `full.js` now sets a ledger as a table facing its photograph. The drawn cover needed no change.
+- **Shared change.** The code on the last phone screen is now centred, in Carolyn’s book too.
+- **Older stories.** Several were trimmed to fit one page, and lines in the “not X, it’s Y” pattern were reworded.
+- **Draft number.** March 9, 1951 drew 278 and the highest number called was 125 (Selective Service, sss.gov).
 
 ## Verification
 | # | Check | Where it runs | Evidence |
@@ -119,14 +137,14 @@ Daniel’s video (33 seconds, 30 December 2026). Publisher and year: Internet Ar
 | What | Who | When |
 |---|---|---|
 | Say yes or no to publishing Carolyn, and to the line “laid out the way yours will be” | Daniel | Next |
-| Raymond in the same design, in a fresh session | New session | After Daniel starts it |
+| Say yes or no to publishing Raymond | Daniel | Next |
 | Tom in the same design, in a fresh session | New session | After Raymond is approved |
 | Photographs of people for Carolyn, if a source is found | Daniel | Open |
 
-## Raymond, then Tom: how to repeat this
+## Tom: how to repeat this
 1. Add `standard: "full"` to the book’s data file. The checks then hold it to criteria 1 to 6.
-2. Write the missing stories: Raymond has 13 and Tom 12; each needs at least 20, and at least 5,000 of their own words, in 5 or 6 chapters.
+2. Write the missing stories: Tom has 12 and needs at least 20, with at least 5,000 of his own words, in 5 or 6 chapters.
 3. Show Daniel the photograph sheet before laying the book out. Every story, chapter and closing page needs one photograph, about 35 in all. Places and objects only.
-4. `public/samples/full.js` lays out the book. It was written for Carolyn, so check that it handles their object pages (ledger, letter, calendar) and their own covers.
+4. `public/samples/full.js` lays out the book. It handles recipes, ledgers and drawn covers. Check Tom’s own object pages (letter, calendar).
 5. Run both samples checks and look at every spread, laptop and phone.
 6. Show before and after, and stop for Daniel’s yes.
