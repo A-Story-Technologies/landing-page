@@ -204,7 +204,7 @@ DATA.raymond = {
             "She was never on the payroll. She wasn’t on the incorporation papers. Customers who called the house thought she was the receptionist. She let them."
           ],
           [
-            "In 1991, when we nearly went under, it was her ledger that showed the bank a way through. Not my machines. Her pencil.",
+            "In 1991, when we nearly went under, it was her ledger, her pencil, that showed the bank a way through.",
             "She went on the papers as a partner in 2004. I was proud and I was stupid, and in 1983 those were the same thing. I thought the company was the machines. There was the money, too, and she ran the money."
           ]
         ],
