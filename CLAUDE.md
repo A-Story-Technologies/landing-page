@@ -11,7 +11,7 @@ This repo (`A-Story-Technologies/landing-page`, moved from AStoryAdmin on 18 Dec
 
 ## Checks
 - `npm run check` (lint, contracts, routing, full build with prerender, production contracts).
-- Sample books: `node scripts/qa/samples-check-data.mjs <file>` and `node scripts/qa/samples-overflow.mjs <url>`.
+- Sample books: `node scripts/qa/samples-check-data.mjs <file>` `node scripts/qa/samples-overflow.mjs <url>` and `node scripts/qa/samples-ask.mjs <url>` (the Ask A Story code; its answers are in `public/samples/asks.js`).
 - Waitlist (Dec 2026): `node scripts/qa/waitlist-form.mjs --base <url>` (plays the server itself), `scripts/qa/words-and-links.mjs`, `scripts/qa/axe-pages.mjs`. The list lives in the app's Supabase, see `docs/launch/see-the-waitlist.md`.
 - Page checks are Playwright scripts under `qa/`; each accepts `--base` (local preview or `https://astoryapp.com`).
 

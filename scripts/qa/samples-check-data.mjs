@@ -84,6 +84,16 @@ if (B.standard === "full") {
     if (seen.has(key)) fail(`"${line.slice(0, 60)}" appears in ${seen.get(key)} and ${where}`); else seen.set(key, where);
   }
 } else if (nMem < 11 || nMem > 15) warn(`memories: want 11–15`);
+// Ask A Story (public/samples/asks.js): every answer names memories this book has, and one question has no answer.
+const [ASKS, ABOUT] = new Function(fs.readFileSync("public/samples/asks.js", "utf8") + "; return [ASKS, ABOUT];")().map((x) => x[ids[0]]);
+if (ASKS.length < 3) fail(`Ask A Story: ${ASKS.length} questions, want 3 or more`);
+if (ASKS.filter((x) => x.a === null).length !== 1) fail("Ask A Story: want exactly one question the family has not recorded");
+for (const x of [...ASKS, { q: "About", a: ABOUT.text, from: ABOUT.from }]) {
+  if (BANNED.test(x.q + " " + (x.a || ""))) fail(`Ask A Story: banned phrase in "${x.q}"`);
+  if (x.a && /\b(I|my|me)\b/.test(x.a)) fail(`Ask A Story: "${x.q}" is answered as the person`);
+  if (x.a && !(x.from || []).length) fail(`Ask A Story: "${x.q}" names no memory`);
+  for (const id of x.from || []) if (!mem.has(id)) fail(`Ask A Story: "${x.q}" rests on ${id}, which is not in this book`);
+}
 if (nSides < 2) warn(`sides: want 2–5`);
 if (nVoice < 4) warn(`listen blocks: want 4–7`);
 if (B.standard !== "full" && (lessons < 3 || lessons > 5)) warn(`lessons: want 3–5`);

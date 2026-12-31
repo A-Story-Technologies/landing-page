@@ -111,15 +111,15 @@ function compileFull(D){
   });
   closing('A letter', `<p class="to">${tw(D.letter.to)}</p><div class="txt">${D.letter.faces.flat().map(p => `<p>${tw(p)}</p>`).join('')}</div><div class="script">${tw(D.letter.sig)}</div>`, D.photos.letter, 'fb-letter', {right:true});
   closing('The people in this book', `<h3>The people in this book</h3><div class="fb-qa">${D.people.map(p => `<div>${tw(p.name)}, <i style="display:inline">${tw(p.relation)}</i><br>${tw(p.line)}</div>`).join('')}</div>`, null);
-  const ending = `Every conversation in this book is kept in the voices that told it, in the family’s archive.`;
-  const endHTML = `${qrBtn('archive')}<p>${ending}</p>`;
-  push({cls:'fbk', kind:'end', t:'Final page', page:folioAt(at()), html:text(endHTML, 'fb-end'), note:['The recordings', ending]});
-  ph1(`<div class="fb fb-end">${endHTML}</div>`, 'The recordings', '', at()-1);
+  const endHTML = `${qrBtn('ask')}<h3>Ask A Story about ${tw(name)}</h3><p>Scan to read about ${tw(P.she === 'he' ? 'him' : 'her')}, ask a question, or add a memory.</p>`;
+  push({cls:'fbk', kind:'end', t:'Final page', page:folioAt(at()), html:text(endHTML, 'fb-end'), note:['Ask A Story', `About ${name}, and a way to ask, talk or add a memory.`]});
+  ph1(`<div class="fb fb-end">${endHTML}</div>`, 'Ask A Story', '', at()-1);
 
-  /* contents */
+  /* contents, with the way to ask at its foot */
+  const askLine = `<div class="fb-foot fb-hear">${qrBtn('ask')}<span>Ask A Story about ${tw(name)}</span></div>`;
   const li = r => `${tw(r.name)}${r.years ? ` <i>${r.years}</i>` : ''}`;
-  faces[contentsAt] = {cls:'fbk', kind:'front', t:'Contents', page:folioAt(contentsAt), html:text(`<h3>Contents</h3><ol class="fb-toc">${toc.map(r => `<li><span class="t">${li(r)}</span><span class="p">${r.page}</span></li>`).join('')}</ol>`), note:['Contents', 'Each chapter, its years, and its page.']};
-  phone[phoneContents].html = `<div class="fb"><h3>Contents</h3><ol class="fb-toc">${toc.map(r => `<li><button data-goto="${r.phone}"><span>${tw(r.name)}</span>${r.years ? `<i>${r.years}</i>` : ''}</button></li>`).join('')}</ol></div>`;
+  faces[contentsAt] = {cls:'fbk', kind:'front', t:'Contents', page:folioAt(contentsAt), html:text(`<h3>Contents</h3><ol class="fb-toc">${toc.map(r => `<li><span class="t">${li(r)}</span><span class="p">${r.page}</span></li>`).join('')}</ol>${askLine}`, 'fb-contents'), note:['Contents', 'Each chapter, its years, and its page.']};
+  phone[phoneContents].html = `<div class="fb"><h3>Contents</h3><ol class="fb-toc">${toc.map(r => `<li><button data-goto="${r.phone}"><span>${tw(r.name)}</span>${r.years ? `<i>${r.years}</i>` : ''}</button></li>`).join('')}</ol>${askLine}</div>`;
 
   push({...endpaper, kind:'cover', note:['','']}); push({...endpaper, kind:'cover', note:['','']});
   const back = backCover(D.back.dedicatedTo, D.back.quote);

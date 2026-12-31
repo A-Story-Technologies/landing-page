@@ -1413,7 +1413,51 @@ sup.mark{font-size:.8em;line-height:0;vertical-align:super;margin-left:.04em;col
 .a-player .a-len{font:500 14px/1 "DM Sans",sans-serif;color:var(--a-soft);font-variant-numeric:tabular-nums}
 /* contents: up to fourteen rows on one page */
 .toc.compact.tight{margin-top:2.4cqw}
-.toc.compact.tight li{padding:.85cqw 0}
+.toc.compact.tight li{padding:.62cqw 0}
+.toc-ask{position:absolute;left:10cqw;bottom:8.6cqw;display:flex;align-items:center;gap:2cqw;font:italic 400 2.4cqw/1.3 var(--f-body);color:var(--ink-soft)}
+.toc-ask .qrbtn{width:7.6cqw;height:7.6cqw;flex:none}
+.toc-ask .qrbtn svg{width:100%;height:100%;display:block}
+
+/* Ask A Story: the questions, and one answer with the memories it came from */
+.ask-q{display:block;width:100%;min-height:56px;padding:14px 0;border:0;border-bottom:1px solid var(--a-line);background:none;color:var(--a-ink);font:500 22px/1.25 "EB Garamond",Georgia,serif;text-align:left;cursor:pointer}
+@media (hover:hover){.ask-q:hover{color:var(--a-acc)}}
+.ask-q:focus-visible{outline:2px solid var(--a-acc);outline-offset:2px}
+.ask-a{margin:14px 0 8px;font:400 clamp(20px,19px + .25vw,22px)/1.55 "EB Garamond",Georgia,serif;color:var(--a-ink)}
+.ask-by{margin:0 0 26px;font:400 16px/1.5 "DM Sans",sans-serif;color:var(--a-soft)}
+.ask-more{margin-top:30px}
+/* What a code opens is a phone's screen: the whole screen on a phone, a phone-sized sheet on a laptop */
+.scan.is-phone .phone{width:390px;max-width:100%;height:min(812px,calc(100svh - 32px));border-radius:32px}
+.is-phone .ph-body{padding:0 24px 32px}
+.is-phone .ab-on{padding-bottom:172px}
+.ab-photo{display:block;width:calc(100% + 48px);max-width:none;height:clamp(170px,30svh,260px);object-fit:cover;margin:4px -24px 24px}
+.ab-on .a-h{font-size:38px;margin:0 0 8px}
+.ab-on .ask-a{margin:18px 0 10px}
+.ab-on .ask-by{margin:0}
+.is-phone .ask-a{font-size:20px;line-height:1.5}
+.is-phone .ph-x{background:none;box-shadow:none}
+.ab-on>.a-h:first-child{margin-top:22px}
+/* the A: one round button at the thumb, and what it does in a line under it */
+.ab-veil{position:absolute;inset:0;background:rgba(43,33,23,.42);opacity:0;pointer-events:none;transition:opacity .28s ease}
+.ab-dock{position:absolute;left:0;right:0;bottom:0;padding:16px 24px calc(18px + env(safe-area-inset-bottom));background:var(--a-bg);transition:box-shadow .28s ease}
+.ab-dock::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(0deg,var(--a-bg),transparent);pointer-events:none}
+.is-open .ab-dock::before{display:none}
+.ab-rows{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.3,.7,.2,1)}
+.ab-rows>div{overflow:hidden;visibility:hidden;transition:visibility .32s}
+.is-open .ab-rows{grid-template-rows:1fr}
+.is-open .ab-rows>div{visibility:visible}
+.is-open .ab-veil{opacity:1;pointer-events:auto}
+.is-open .ab-dock{border-radius:24px 24px 0 0;box-shadow:0 -14px 40px rgba(43,33,23,.22)}
+.ab-row{display:block;width:100%;min-height:72px;padding:14px 0;border:0;background:none;color:var(--a-ink);text-align:left;cursor:pointer}
+.ab-row b{display:block;font:500 23px/1.25 "EB Garamond",Georgia,serif}
+.ab-row span{display:block;margin-top:3px;font:400 16px/1.4 "DM Sans",sans-serif;color:var(--a-soft)}
+.ab-go{display:block;width:max-content;margin:0 auto;padding:0;border:0;background:none;color:var(--a-soft);font:400 16px/1.3 "DM Sans",sans-serif;cursor:pointer}
+.ab-go i{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 10px;border-radius:50%;background:var(--a-ink);color:#FBF7EF}
+.ab-go .ph-logo{width:34px;height:37px;margin:-3px 0 0}
+.is-open .ab-rows{margin-bottom:16px}
+.ab-go:focus-visible{outline:0}.ab-go:focus-visible i,.ab-row:focus-visible,.ask-all:focus-visible{outline:2px solid var(--a-acc);outline-offset:3px}
+@media (max-width:760px){.scan.is-phone{padding:0}.scan.is-phone .phone{width:100%;height:100svh;border-radius:0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.ab-veil,.ab-dock,.ab-rows,.ab-rows>div{transition:none}}
+.ask-all{display:block;min-height:44px;margin-top:22px;padding:0;border:0;background:none;color:var(--a-acc);font:500 16px/1.4 "DM Sans",sans-serif;text-align:left;cursor:pointer}
 
 </style>
 <div class="scan" id="scan" hidden role="dialog" aria-modal="true" aria-label="What opens when you scan">
@@ -1425,6 +1469,7 @@ sup.mark{font-size:.8em;line-height:0;vertical-align:super;margin-left:.04em;col
 <script src="/samples/books/carolyn.js"></script>
 <script src="/samples/books/raymond.js"></script>
 <script src="/samples/books/tom.js"></script>
+<script src="/samples/asks.js"></script>
 <script src="/samples/full.js"></script>
 <script>
 const IMG = {
@@ -1464,6 +1509,7 @@ const rhead = t => `<span class="rhead">${tw(t)}</span>`;
    listen block prints a code). Only two kinds exist: a memory's, and the archive's. */
 function qrCode(key){
   const pre = P.q || '';
+  if(key === 'ask') key = 'archive';
   if(QR[pre+key]) return QR[pre+key];
   if(!pre && QR[key] && !key.includes('_')) return QR[key];
   const pool = Object.keys(QR).filter(k => (pre ? k.startsWith(pre) : !k.includes('_')) && !/archive|family|little/.test(k));
@@ -1820,11 +1866,10 @@ function compileBook(D, forceToc){
   }
   /* the final page sits on a right-hand page: pad with a blank verso if needed */
   if((body.length + tocFaces) % 2 === 1) push({...flyleaf, note:["", ""]});
-  const ending = D.ending || `Every conversation in this book is kept in the voices that told it, in the family’s archive${(D.colophon||{}).archiveId ? `, ${(D.colophon||{}).archiveId}` : ''}.`;
   push({cls:"", t:"Final page", html:`${grain}<div class="pg final" style="justify-content:flex-start;padding-top:15cqw">
   ${logo(9,'color:var(--ink)')}
   <div class="wm">A Story</div></div>
-  <div class="archive-end">${qrBtn('archive')}<p><b>The recordings</b>${tw(ending)}</p></div>${folio(n+1)}`, note:["The archive", ending]});
+  <div class="archive-end">${qrBtn('ask')}<p><b>Ask A Story about ${tw(D.name)}</b>Scan to read about ${D.pronoun === 'he' ? 'him' : 'her'}, ask a question, or add a memory.</p></div>${folio(n+1)}`, note:["Ask A Story", `About ${D.name}, and a way to ask, talk or add a memory.`]});
 
   /* contents, now that every folio is known */
   const tocLi = r => `<li><span class="n">${r.num?String(r.num).padStart(2,'0'):''}</span><span class="t">${tw(r.name)}${r.years?` <i>${r.years}</i>`:''}</span><span class="p">${r.page}</span></li>`;
@@ -1832,7 +1877,7 @@ function compileBook(D, forceToc){
   const contentsFaces = [];
   for(let i=0;i<tocFaces;i++) contentsFaces.push({cls:"", t:"Contents", html:`${grain}<div class="pg">
   <span class="kicker">Contents${i?' (continued)':''}</span>
-  <ol class="toc compact${per > 11 ? ' tight' : ''}">${toc.slice(i*per,(i+1)*per).map(tocLi).join('')}</ol></div>${folio(5+i)}`, note:["Contents", "Each chapter, its years, and its page."]});
+  <ol class="toc compact${per > 11 ? ' tight' : ''}">${toc.slice(i*per,(i+1)*per).map(tocLi).join('')}</ol></div>${i === tocFaces-1 ? `<div class="toc-ask">${qrBtn('ask')}<span>Ask A Story about ${tw(D.name)}</span></div>` : ''}${folio(5+i)}`, note:["Contents", "Each chapter, its years, and its page."]});
   if(!forceToc && contentsFaces.some(f => !fits('', f.html))) return compileBook(D, tocFaces + 1);
 
   const front = {cls:"cover nogutter", t:"Front cover", html:cov.html(D.cover||{}), note:["Front cover", `${D.full}’s book.`]};
@@ -1860,7 +1905,7 @@ const BRAND = `<div class="ph-brand"><span class="ph-logo"></span>A Story<small>
    and a voice is never generated. A scan opens the memory, as the app does. */
 function openScan(key){
   lastFocus = document.activeElement; scanEl.hidden = false; setPhLabel('Sample · what this code opens');
-  key==='archive' ? showArchive() : showMem(key);
+  scanEl.classList.add('is-phone'); trail = []; show(key==='ask' ? 'about' : key);
   document.getElementById('phClose').focus();
 }
 function setPhLabel(t){ const el=document.getElementById('phLabel'); if(el) el.innerHTML='<i></i>'+t; scanEl.setAttribute('aria-label', t.replace(/^Sample · /,'')); }
@@ -1908,9 +1953,64 @@ function readPage(){
   phBody.innerHTML = `<h2 class="rd-h">${head}</h2>` + html + BRAND;
   phBody.scrollTop = 0; document.getElementById('phClose').focus();
 }
-function closeScan(){ scanEl.hidden = true; if(lastFocus) lastFocus.focus(); }
+function closeScan(){ scanEl.hidden = true; scanEl.classList.remove('is-phone'); if(lastFocus) lastFocus.focus(); }
+/* The code on the contents and the last page opens a page about the person, with the app's
+   A Story button: ask, talk, or add a memory (the app's lib/askCircle.js, same words).
+   A Story speaks about the person, never as them; an answer shows the memories it came from. */
+let trail = [];   /* the views behind this one, for Back */
+const VIEWS = {about:showAbout, ask:showAsk, answer:showAnswer, talk:showTalk, add:showAdd, archive:showArchive};
+function show(key){
+  const [v, i] = key.split(':'); trail.push(key); phBody.classList.toggle('ab-on', v==='about'); phBody.classList.remove('is-open');
+  VIEWS[v] ? VIEWS[v](+i) : showMem(key);
+  phBody.scrollTop = 0;
+}
+function back(){ trail.pop(); show(trail.pop() || 'archive'); }
+const backBtn = () => {
+  const from = (trail[trail.length-2] || 'archive').split(':')[0];
+  return `<button class="ph-back" data-go="back">← ${{about:`About ${tw(P.name)}`, ask:'All questions', answer:'The answer', archive:'Every memory'}[from] || 'Back'}</button>`;
+};
+const memRow = id => MEM[id] ? `<button class="aitem" data-go="${attr(id)}"><span><span class="t">${tw(MEM[id].title)}</span><span class="y">${tw(MEM[id].dateline)}</span></span></button>` : '';
+function showAbout(){
+  const pic = DATA[P.id].opening, obj = P.she === 'he' ? 'him' : 'her';
+  phBody.innerHTML = `${pic ? `<img class="ab-photo" src="${attr(pic.img)}" alt="${attr(pic.caption)}">` : ''}<h2 class="a-h">${tw(P.full)}</h2><div class="a-meta" style="color:var(--a-soft);font-weight:400">${tw(P.line)}</div>
+    <p class="ask-a">${tw(ABOUT[P.id].text)}</p><p class="ask-by">A Story’s words, from the family’s memories.</p>
+    <div class="ab-veil"></div>
+    <div class="ab-dock"><div class="ab-rows" id="abRows"><div>
+      <button class="ab-row" data-go="ask"><b>Ask about ${tw(P.name)}</b><span>Answered from what the family recorded.</span></button>
+      <button class="ab-row" data-go="talk"><b>Tell A Story about ${tw(P.name)}</b><span>A Story asks you about ${obj}, and you tell.</span></button>
+      <button class="ab-row" data-go="add"><b>Add a memory of ${tw(P.name)}</b><span>Write it or say it.</span></button>
+    </div></div>
+    <button class="ab-go" aria-expanded="false" aria-controls="abRows"><i><span class="ph-logo"></span></i><span class="ab-say">Ask, talk or add a memory</span></button></div>`;
+}
+function openChoices(on){
+  const go = phBody.querySelector('.ab-go');
+  phBody.classList.toggle('is-open', on); go.setAttribute('aria-expanded', on);
+  go.querySelector('.ab-say').textContent = on ? 'Close' : 'Ask, talk or add a memory';
+  (on ? phBody.querySelector('.ab-row') : go).focus({preventScroll:true});
+}
+/* talking and adding need the app, so the sample shows what comes of each: a family member's memory from this book */
+const example = (id, title, line) => {
+  phBody.innerHTML = `${backBtn()}<h2 class="a-h">${title}</h2><p class="ask-a">${line}</p><p class="ask-by">This is a sample, so nothing is recorded here.</p>
+    ${MEM[id] ? `<div class="a-lab">A memory from ${tw(MEM[id].by.split(' ')[0])}</div>${memRow(id)}` : ''}${BRAND}`;
+};
+function showTalk(){ example('fam1', `Tell A Story about ${tw(P.name)}`, `A Story asks you about ${P.she === 'he' ? 'him' : 'her'}, and you tell. What you say is kept in your story.`); }
+function showAdd(){ example('fam2', `Add a memory of ${tw(P.name)}`, `Write it or say it. It’s kept beside ${P.she === 'he' ? 'his' : 'her'} own, with your name on it.`); }
+const askRows = skip => (ASKS[P.id]||[]).map((x,i) => i===skip ? '' : `<button class="ask-q" data-ask="${i}">${tw(x.q)}</button>`).join('');
+function showAsk(){
+  phBody.innerHTML = `${backBtn()}<div class="a-kicker">Ask A Story</div><h2 class="a-h">What would you like to know about ${tw(P.name)}?</h2>
+    <p class="ask-by">Four sample questions. In a real book, the family can ask their own.</p>
+    ${askRows(-1)}<button class="ask-all" data-go="archive">See every memory in this book</button>${BRAND}`;
+}
+function showAnswer(i){
+  const x = ASKS[P.id][i], from = (x.from||[]).map(memRow).join('');
+  phBody.innerHTML = `${backBtn()}<h2 class="a-h" tabindex="-1">${tw(x.q)}</h2>`
+    + (x.a ? `<p class="ask-a">${tw(x.a)}</p><p class="ask-by">A Story’s words, from what the family recorded.</p><div class="a-lab">Where this comes from</div>${from}`
+           : `<p class="ask-a">The family hasn’t recorded that yet.</p><p class="ask-by">In a real book, you could send ${tw(P.name)} this question.</p>`)
+    + `<div class="ask-more"><div class="a-lab">Ask something else</div>${askRows(i)}</div>${BRAND}`;
+  phBody.querySelector('h2').focus({preventScroll:true});
+}
 function showArchive(){
-  let h = `<div class="a-kicker">The archive</div><h2 class="a-h">${tw(P.full)}</h2>
+  let h = `${trail.length > 1 ? backBtn() : ''}<div class="a-kicker">The archive</div><h2 class="a-h">${tw(P.full)}</h2>
   <div class="a-meta" style="color:var(--a-soft);font-weight:400">${tw(P.line)}</div>
   <div class="a-note"><b>Private to the family.</b> Every memory and recording in this book, kept for ${tw(P.family)}.</div>`;
   ARCHIVE.forEach(([c,ids])=>{
@@ -1925,18 +2025,20 @@ function showMem(k){
   const m = MEM[k]; if(!m) return showArchive();
   const player = m.voice ? `<div class="a-player" role="group" aria-label="Recording ${attr(m.voice.rec)}, ${attr(m.voice.len)}"><span class="play" aria-hidden="true"></span><span class="a-track"><i></i></span><span class="a-len">${tw(m.voice.len)}</span></div>
     <p class="vdemo">A sample book, so there is no recording to play. In a real one this is ${tw(P.name)}’s own voice from ${tw(m.voice.rec)}, never a synthetic one.</p>` : '';
-  phBody.innerHTML = `<button class="ph-back" data-go="archive">← Archive</button>
+  phBody.innerHTML = `${backBtn()}
     <span class="a-pill">${tw(m.ch)}</span><h2 class="a-h">${tw(m.title)}</h2><div class="a-meta">${tw(m.dateline)}</div>
     ${player}
     <div class="a-lab">${m.by ? tw(m.by) : tw(P.name)+'’s words'}</div>${(m.faces||[]).flat().map(p=>`<p class="a-p">${tw(p)}</p>`).join('')}${BRAND}`;
   phBody.scrollTop = 0;
 }
 phBody.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'); if(go){ const g = go.dataset.go; g==='archive'?showArchive():showMem(g); }
+  if(e.target.closest('.ab-go, .ab-veil')) return openChoices(!phBody.classList.contains('is-open'));
+  const ask = e.target.closest('[data-ask]'); if(ask){ if(/^answer/.test(trail[trail.length-1])) trail.pop(); show('answer:' + ask.dataset.ask); return; }
+  const go = e.target.closest('[data-go]'); if(go){ const g = go.dataset.go; g==='back' ? back() : show(g); }
 });
 document.getElementById('phClose').onclick = closeScan;
 scanEl.addEventListener('click', e => { if(e.target === scanEl) closeScan(); });
-document.addEventListener('keydown', e => { if(e.key==='Escape' && !scanEl.hidden) closeScan(); }, true);
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !scanEl.hidden) phBody.classList.contains('is-open') ? openChoices(false) : closeScan(); }, true);
 document.addEventListener('click', e => {
   const q = e.target.closest('.qrbtn'); if(!q) return;
   e.stopPropagation(); e.preventDefault(); openScan(q.dataset.scan);
@@ -2097,6 +2199,7 @@ COVERS.forEach((c,i)=>{ const b=document.createElement('button'); b.className='s
 
 /* sizing */
 function layout(){
+  if(!FACES.length) return;   /* a resize before the first book is ready */
   const vw = document.documentElement.clientWidth, vh = window.innerHeight;
   /* Round 2 (2026-10-23): the page is as tall as the window allows below the
      sticky bar, and as wide as the bench. From 1501px the families sit beside
