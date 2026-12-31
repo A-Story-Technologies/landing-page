@@ -44,15 +44,16 @@ for (const [size, opt] of [['laptop', { viewport: { width: 1440, height: 900 } }
       await code.click({ timeout: 4000 }).catch(e => no(`the code on "${s.t}" cannot be pressed: ${e.message.split('\n')[0]}`));
       const go = page.locator('#scan .ab-go');
       if (!(await go.isVisible())) { no(`the code on "${s.t}" does not open the page about ${book}`); continue; }
-      const gb = await go.boundingBox();
-      if (gb.y + gb.height > opt.viewport.height - 12) no('the A Story button is below the fold');
+      const box = await page.locator('#scan .phone').boundingBox(), by = await page.locator('#scan .ask-by').boundingBox(), dock = await page.locator('#scan .ab-dock').boundingBox();
+      if (size === 'phone' ? box.width !== opt.viewport.width || box.height !== opt.viewport.height : box.width > 400) no(`the page is ${box.width}x${box.height}, want a phone's screen`);
+      if (by.y + by.height > dock.y) no('the A covers the summary');
       if (k) { await page.keyboard.press('Escape'); continue; }
       const shot = n => shots ? page.screenshot({ path: path.join(shots, `ask-${book}-${size}-${n}.png`) }) : null;
-      await shot('about'); await go.click(); await shot('choices');
+      await shot('about'); await go.click(); await page.waitForTimeout(350); await shot('choices');
       const choices = page.locator('#abRows .ab-row');
       if ((await choices.count()) !== 3) no('the button does not offer three choices');
       const lastRow = await choices.last().boundingBox();
-      if (lastRow.y + lastRow.height > opt.viewport.height - 12) no('the third choice is below the fold');
+      if (lastRow.y + lastRow.height > (await go.boundingBox()).y) no('the A covers the third choice');
       const lead = await page.locator('#scan h2').innerText();
       for (const c of ['talk', 'add']) {
         await page.locator(`#abRows [data-go="${c}"]`).click(); await shot(c);
@@ -80,12 +81,15 @@ for (const [size, opt] of [['laptop', { viewport: { width: 1440, height: 900 } }
         await page.locator('#scan .ph-back').click();
       }
       if (none !== 1) no(`${none} questions without an answer, want 1`);
-      await page.locator('#scan .ph-back').click();
       await page.locator('#scan .ask-all').click();
       if (!(await page.locator('#scan .a-group').count())) no('the list of every memory does not open');
       const small = await page.evaluate(() => [...document.querySelectorAll('#scan .ph-back,#scan button')].filter(b => b.offsetHeight && b.offsetHeight < 44).length);
       if (small) no(`${small} buttons under 44 px tall`);
+      await page.locator('#scan .ph-back').click(); await page.locator('#scan .ph-back').click(); await go.click();
       await page.keyboard.press('Escape');
+      if (!(await go.isVisible()) || await choices.first().isVisible()) no('Escape does not close the choices first');
+      await page.keyboard.press('Escape');
+      if (await go.isVisible()) no('Escape does not close the page');
     }
   }
   await page.context().close();
