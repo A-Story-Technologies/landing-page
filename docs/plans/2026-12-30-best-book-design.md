@@ -27,7 +27,7 @@
 A visitor turns ten pages of Carolyn’s book and feels they know her, and wants the same for their own parent.
 
 ## Not doing
-- Tom, until Raymond is approved.
+- Tom, which gets its own session.
 - App or server code. The gaps go to the app team as a list.
 - “We asked”, lesson boxes or stats. “What Carolyn learned” goes too, because the app cannot make it.
 - Publishing, or anything outside the samples files.
@@ -72,7 +72,7 @@ Three changes from the plan. Chapter photographs cross both pages. The listening
 
 The four undocumented photographs are out of the new book and its cover.
 
-## Raymond’s book now matches Carolyn’s, and waits for Daniel’s yes
+## Raymond’s book now matches Carolyn’s, and Daniel approved it
 Built on 31 December 2026 (UTC). Raymond went from 13 stories to 23, with 5,241 of his own words in 6 chapters. All 35 photographs are AI-made pictures of places and objects.
 
 ![Raymond, laptop, before and after](../../qa/best-book/raymond-before-after-laptop.jpg)
@@ -83,7 +83,7 @@ Built on 31 December 2026 (UTC). Raymond went from 13 stories to 23, with 5,241 
 | Data check, all three books | Pass |
 | Overflow check, all three books | Pass; Carolyn’s and Tom’s book files are unchanged |
 | Every laptop spread at 1440 px, every phone screen at 390 px | Looked at by eye |
-| Daniel’s yes | **Waiting** |
+| Daniel’s yes | Approved on 30 December 2026; publishing not yet approved |
 
 - **Ledger page.** `full.js` now sets a ledger as a table facing its photograph. The drawn cover needed no change.
 - **Shared change.** The code on the last phone screen is now centred, in Carolyn’s book too.
@@ -137,7 +137,7 @@ Daniel’s video (33 seconds, 30 December 2026). Publisher and year: Internet Ar
 | What | Who | When |
 |---|---|---|
 | Say yes or no to publishing Carolyn, and to the line “laid out the way yours will be” | Daniel | Next |
-| Say yes or no to Raymond’s book | Daniel | Next |
+| Say yes or no to publishing Raymond | Daniel | Next |
 | Tom in the same design, in a fresh session | New session | After Raymond is approved |
 | Photographs of people for Carolyn, if a source is found | Daniel | Open |
 
