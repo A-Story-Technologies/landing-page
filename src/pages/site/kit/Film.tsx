@@ -8,7 +8,7 @@
  * autoplay, no muted loop, no loop: on `ended` the last frame (the lockup)
  * holds and "Watch again" appears.
  *
- * Files come from public/film (encoded by scripts/film-encode.mjs from the v7.11
+ * Files come from public/film (encoded by scripts/film-encode.mjs from the v7.12
  * masters in a-story-ops/a-story-demo-video/out; Daniel chose v7.8 on 29 Dec 2026
  * and asked for three fixes, then a voice for Rose). Captions and the transcript come from one source,
  * scripts/film-captions.mjs → a-story-film.en.vtt + lib/filmTranscript.json.
