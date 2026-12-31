@@ -233,7 +233,7 @@ function BeingAsked() {
               storyteller's (Harold). */}
           <li>
             It rings in the app at the hour your family picked. Nothing to
-            type or save. You just talk.
+            save. You just talk, or type if you’d rather.
           </li>
           {/* Round 3 fix 2 (item 8, Harold #5): the device line said
               openly here, not only in a closed answer on /questions
