@@ -111,8 +111,8 @@ function compileFull(D){
   });
   closing('A letter', `<p class="to">${tw(D.letter.to)}</p><div class="txt">${D.letter.faces.flat().map(p => `<p>${tw(p)}</p>`).join('')}</div><div class="script">${tw(D.letter.sig)}</div>`, D.photos.letter, 'fb-letter', {right:true});
   closing('The people in this book', `<h3>The people in this book</h3><div class="fb-qa">${D.people.map(p => `<div>${tw(p.name)}, <i style="display:inline">${tw(p.relation)}</i><br>${tw(p.line)}</div>`).join('')}</div>`, null);
-  const endHTML = `${qrBtn('ask')}<h3>Ask A Story about ${tw(name)}</h3><p>Scan, and ask a question. A Story answers from what the family has recorded.</p>`;
-  push({cls:'fbk', kind:'end', t:'Final page', page:folioAt(at()), html:text(endHTML, 'fb-end'), note:['Ask A Story', `Questions about ${name}, answered from this book.`]});
+  const endHTML = `${qrBtn('ask')}<h3>Ask A Story about ${tw(name)}</h3><p>Scan to read about ${tw(P.she === 'he' ? 'him' : 'her')}, ask a question, or add a memory.</p>`;
+  push({cls:'fbk', kind:'end', t:'Final page', page:folioAt(at()), html:text(endHTML, 'fb-end'), note:['Ask A Story', `About ${name}, and a way to ask, talk or add a memory.`]});
   ph1(`<div class="fb fb-end">${endHTML}</div>`, 'Ask A Story', '', at()-1);
 
   /* contents, with the way to ask at its foot */

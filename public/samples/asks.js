@@ -1,4 +1,4 @@
-/* Ask A Story, as the code on the contents page and the last page opens it.
+/* Ask A Story: what the code on the contents page and the last page opens.
    Every answer is A Story's own words about the person, never as them, and rests only on
    the memories named in `from` (ids in public/samples/books/<id>.js). Change a memory and
    its answers must still be true. One question per book has no answer (`a: null`), because
@@ -22,4 +22,11 @@ const ASKS = {
     { q: "What did Tom do after the war?", a: "He went to nursing school on the GI Bill, and then worked in the emergency room for thirty-six years, mostly nights. He retired in 2008.", from: ["m10"] },
     { q: "What did Tom want to be when he was a boy?", a: null }
   ]
+};
+
+/* The page the code opens: who this is, in A Story's words. Same rule: only what `from` holds. */
+const ABOUT = {
+  carolyn: { text: "Carolyn grew up four blocks from Lake Macatawa. She ran her own bakery, Ruth’s Table, for twenty-five years, and she has been married to Rick since 1982. Every Saturday she still bakes from her mother’s recipe cards.", from: ["m1", "m6", "m3", "m7"] },
+  raymond: { text: "Raymond grew up in San Antonio, where his father fixed cars. He moved to Michigan in 1974, and in 1983 he started Ortiz Precision in a rented garage, with Elena keeping the books. In 2022 he sold it to the people who worked there.", from: ["m1", "m2", "m6", "m4", "m11"] },
+  tom: { text: "Tom grew up in Saginaw and served as an Army medic in Vietnam in 1968. He married Diane, who had written to him every week, and he was an emergency room nurse for thirty-six years. In 2025 he began telling his granddaughter Hannah about the war.", from: ["m1", "m4", "m6", "m8", "m10", "m11"] }
 };

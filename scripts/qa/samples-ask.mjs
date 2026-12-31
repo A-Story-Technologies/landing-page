@@ -1,5 +1,5 @@
 // The Ask A Story code at /samples: it is printed once on the contents and once on the last page of
-// every book, opens the questions, and every answer shows the memories it came from. Laptop and phone.
+// every book, opens a page about the person with the A Story button (ask, talk, add a memory), and every answer shows the memories it came from. Laptop and phone.
 //   node scripts/qa/samples-ask.mjs [http://localhost:5179/samples/] [--shots dir]
 import { chromium } from 'playwright';
 import path from 'node:path';
@@ -42,9 +42,27 @@ for (const [size, opt] of [['laptop', { viewport: { width: 1440, height: 900 } }
       if (!code) { no(`the code on "${s.t}" cannot be reached`); continue; }
       if (shots) await page.screenshot({ path: path.join(shots, `ask-${book}-${size}-${k ? 'last' : 'contents'}.png`) });
       await code.click({ timeout: 4000 }).catch(e => no(`the code on "${s.t}" cannot be pressed: ${e.message.split('\n')[0]}`));
-      if (!(await page.locator('#scan .ask-q').first().isVisible())) { no(`the code on "${s.t}" does not open the questions`); continue; }
+      const go = page.locator('#scan .ab-go');
+      if (!(await go.isVisible())) { no(`the code on "${s.t}" does not open the page about ${book}`); continue; }
+      const gb = await go.boundingBox();
+      if (gb.y + gb.height > opt.viewport.height - 12) no('the A Story button is below the fold');
       if (k) { await page.keyboard.press('Escape'); continue; }
-      if (shots) await page.screenshot({ path: path.join(shots, `ask-${book}-${size}-questions.png`) });
+      const shot = n => shots ? page.screenshot({ path: path.join(shots, `ask-${book}-${size}-${n}.png`) }) : null;
+      await shot('about'); await go.click(); await shot('choices');
+      const choices = page.locator('#abRows .ab-row');
+      if ((await choices.count()) !== 3) no('the button does not offer three choices');
+      const lastRow = await choices.last().boundingBox();
+      if (lastRow.y + lastRow.height > opt.viewport.height - 12) no('the third choice is below the fold');
+      const lead = await page.locator('#scan h2').innerText();
+      for (const c of ['talk', 'add']) {
+        await page.locator(`#abRows [data-go="${c}"]`).click(); await shot(c);
+        const eg = page.locator('#scan .aitem');
+        if ((await eg.count()) !== 1) no(`${c} shows no example memory`); else { await eg.click(); await page.locator('#scan .ph-back').click(); }
+        await page.locator('#scan .ph-back').click();
+        if ((await page.locator('#scan h2').innerText()) !== lead) no(`${c}: back does not return to the page about them`);
+        await go.click();
+      }
+      await page.locator('#abRows [data-go="ask"]').click(); await shot('questions');
       const n = await page.locator('#scan .ask-q').count();
       let none = 0;
       for (let i = 0; i < n; i++) {
@@ -62,6 +80,7 @@ for (const [size, opt] of [['laptop', { viewport: { width: 1440, height: 900 } }
         await page.locator('#scan .ph-back').click();
       }
       if (none !== 1) no(`${none} questions without an answer, want 1`);
+      await page.locator('#scan .ph-back').click();
       await page.locator('#scan .ask-all').click();
       if (!(await page.locator('#scan .a-group').count())) no('the list of every memory does not open');
       const small = await page.evaluate(() => [...document.querySelectorAll('#scan .ph-back,#scan button')].filter(b => b.offsetHeight && b.offsetHeight < 44).length);
@@ -73,4 +92,4 @@ for (const [size, opt] of [['laptop', { viewport: { width: 1440, height: 900 } }
 }
 await browser.close();
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
-console.log('OK: Ask A Story opens from the contents and the last page of all three books, laptop and phone');
+console.log(`OK: the Ask A Story code opens each person's page, and ask, talk and add all lead somewhere (${only || 'laptop and phone'})`);

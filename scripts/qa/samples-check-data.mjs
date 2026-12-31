@@ -85,10 +85,10 @@ if (B.standard === "full") {
   }
 } else if (nMem < 11 || nMem > 15) warn(`memories: want 11–15`);
 // Ask A Story (public/samples/asks.js): every answer names memories this book has, and one question has no answer.
-const ASKS = new Function(fs.readFileSync("public/samples/asks.js", "utf8") + "; return ASKS;")()[ids[0]] || [];
+const [ASKS, ABOUT] = new Function(fs.readFileSync("public/samples/asks.js", "utf8") + "; return [ASKS, ABOUT];")().map((x) => x[ids[0]]);
 if (ASKS.length < 3) fail(`Ask A Story: ${ASKS.length} questions, want 3 or more`);
 if (ASKS.filter((x) => x.a === null).length !== 1) fail("Ask A Story: want exactly one question the family has not recorded");
-for (const x of ASKS) {
+for (const x of [...ASKS, { q: "About", a: ABOUT.text, from: ABOUT.from }]) {
   if (BANNED.test(x.q + " " + (x.a || ""))) fail(`Ask A Story: banned phrase in "${x.q}"`);
   if (x.a && /\b(I|my|me)\b/.test(x.a)) fail(`Ask A Story: "${x.q}" is answered as the person`);
   if (x.a && !(x.from || []).length) fail(`Ask A Story: "${x.q}" names no memory`);

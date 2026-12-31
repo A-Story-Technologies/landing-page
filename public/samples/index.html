@@ -1425,6 +1425,13 @@ sup.mark{font-size:.8em;line-height:0;vertical-align:super;margin-left:.04em;col
 .ask-a{margin:14px 0 8px;font:400 clamp(20px,19px + .25vw,22px)/1.55 "EB Garamond",Georgia,serif;color:var(--a-ink)}
 .ask-by{margin:0 0 26px;font:400 16px/1.5 "DM Sans",sans-serif;color:var(--a-soft)}
 .ask-more{margin-top:30px}
+.ab-photo{display:block;width:100%;height:clamp(170px,24svh,240px);object-fit:cover;border-radius:10px;margin:4px 0 20px}
+.ab-go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;padding:12px 20px;border:0;border-radius:12px;background:var(--a-ink);color:#FBF7EF;font:500 18px/1.3 "DM Sans",sans-serif;cursor:pointer}
+.ab-go .ph-logo{margin:0;flex:none}
+.ab-row{display:block;width:100%;min-height:64px;padding:14px 0;border:0;border-bottom:1px solid var(--a-line);background:none;color:var(--a-ink);text-align:left;cursor:pointer}
+.ab-row b{display:block;font:500 22px/1.25 "EB Garamond",Georgia,serif}
+.ab-row span{display:block;margin-top:4px;font:400 16px/1.45 "DM Sans",sans-serif;color:var(--a-soft)}
+.ab-go:focus-visible,.ab-row:focus-visible,.ask-all:focus-visible{outline:2px solid var(--a-acc);outline-offset:3px}
 .ask-all{display:block;min-height:44px;margin-top:22px;padding:0;border:0;background:none;color:var(--a-acc);font:500 16px/1.4 "DM Sans",sans-serif;text-align:left;cursor:pointer}
 
 </style>
@@ -1837,7 +1844,7 @@ function compileBook(D, forceToc){
   push({cls:"", t:"Final page", html:`${grain}<div class="pg final" style="justify-content:flex-start;padding-top:15cqw">
   ${logo(9,'color:var(--ink)')}
   <div class="wm">A Story</div></div>
-  <div class="archive-end">${qrBtn('ask')}<p><b>Ask A Story about ${tw(D.name)}</b>Scan, and ask a question. A Story answers from what the family has recorded.</p></div>${folio(n+1)}`, note:["Ask A Story", `Questions about ${D.name}, answered from this book.`]});
+  <div class="archive-end">${qrBtn('ask')}<p><b>Ask A Story about ${tw(D.name)}</b>Scan to read about ${D.pronoun === 'he' ? 'him' : 'her'}, ask a question, or add a memory.</p></div>${folio(n+1)}`, note:["Ask A Story", `About ${D.name}, and a way to ask, talk or add a memory.`]});
 
   /* contents, now that every folio is known */
   const tocLi = r => `<li><span class="n">${r.num?String(r.num).padStart(2,'0'):''}</span><span class="t">${tw(r.name)}${r.years?` <i>${r.years}</i>`:''}</span><span class="p">${r.page}</span></li>`;
@@ -1873,8 +1880,7 @@ const BRAND = `<div class="ph-brand"><span class="ph-logo"></span>A Story<small>
    and a voice is never generated. A scan opens the memory, as the app does. */
 function openScan(key){
   lastFocus = document.activeElement; scanEl.hidden = false; setPhLabel('Sample · what this code opens');
-  cameFrom = null;
-  key==='ask' ? showAsk() : key==='archive' ? showArchive() : showMem(key);
+  trail = []; show(key==='ask' ? 'about' : key);
   document.getElementById('phClose').focus();
 }
 function setPhLabel(t){ const el=document.getElementById('phLabel'); if(el) el.innerHTML='<i></i>'+t; scanEl.setAttribute('aria-label', t.replace(/^Sample · /,'')); }
@@ -1923,29 +1929,57 @@ function readPage(){
   phBody.scrollTop = 0; document.getElementById('phClose').focus();
 }
 function closeScan(){ scanEl.hidden = true; if(lastFocus) lastFocus.focus(); }
-/* Ask A Story, as the app will: about the person, never as them; only from what the
-   family recorded, with those memories underneath; and plain when nothing is recorded. */
-let cameFrom = null;   /* the question whose answer opened this memory */
-const askRows = skip => (ASKS[P.id]||[]).map((x,i) => i===skip ? '' : `<button class="ask-q" data-ask="${i}">${tw(x.q)}</button>`).join('');
-function showAsk(){
-  cameFrom = null;
-  phBody.innerHTML = `<div class="a-kicker">Ask A Story</div><h2 class="a-h">What would you like to know about ${tw(P.name)}?</h2>
-    <p class="ask-by">Four sample questions. In a real book, the family asks anything they like.</p>
-    ${askRows(-1)}<button class="ask-all" data-go="archive">See every memory in this book</button>${BRAND}`;
+/* The code on the contents and the last page opens a page about the person, with the app's
+   A Story button: ask, talk, or add a memory (the app's lib/askCircle.js, same words).
+   A Story speaks about the person, never as them; an answer shows the memories it came from. */
+let trail = [];   /* the views behind this one, for Back */
+const VIEWS = {about:showAbout, ask:showAsk, answer:showAnswer, talk:showTalk, add:showAdd, archive:showArchive};
+function show(key){
+  const [v, i] = key.split(':'); trail.push(key);
+  VIEWS[v] ? VIEWS[v](+i) : showMem(key);
   phBody.scrollTop = 0;
 }
+function back(){ trail.pop(); show(trail.pop() || 'archive'); }
+const backBtn = () => {
+  const from = (trail[trail.length-2] || 'archive').split(':')[0];
+  return `<button class="ph-back" data-go="back">← ${{about:`About ${tw(P.name)}`, ask:'All questions', answer:'The answer', archive:'Every memory'}[from] || 'Back'}</button>`;
+};
+const memRow = id => MEM[id] ? `<button class="aitem" data-go="${attr(id)}"><span><span class="t">${tw(MEM[id].title)}</span><span class="y">${tw(MEM[id].dateline)}</span></span></button>` : '';
+function showAbout(){
+  const pic = DATA[P.id].opening, obj = P.she === 'he' ? 'him' : 'her';
+  phBody.innerHTML = `${pic ? `<img class="ab-photo" src="${attr(pic.img)}" alt="${attr(pic.caption)}">` : ''}<h2 class="a-h">${tw(P.full)}</h2><div class="a-meta" style="color:var(--a-soft);font-weight:400">${tw(P.line)}</div>
+    <p class="ask-a">${tw(ABOUT[P.id].text)}</p><p class="ask-by">A Story’s words, from what the family recorded.</p>
+    <button class="ab-go" aria-expanded="false" aria-controls="abRows"><span class="ph-logo"></span>Ask, talk or add a memory</button>
+    <div id="abRows" hidden>
+      <button class="ab-row" data-go="ask"><b>Ask about ${tw(P.name)}</b><span>A Story looks through what the family has recorded.</span></button>
+      <button class="ab-row" data-go="talk"><b>Tell A Story about ${tw(P.name)}</b><span>A Story asks you about ${obj}, and you tell.</span></button>
+      <button class="ab-row" data-go="add"><b>Add a memory of ${tw(P.name)}</b><span>Write it or say it.</span></button>
+    </div>
+    <button class="ask-all" data-go="archive">See every memory in this book</button>${BRAND}`;
+}
+/* talking and adding need the app, so the sample shows what comes of each: a family member's memory from this book */
+const example = (id, title, line) => {
+  phBody.innerHTML = `${backBtn()}<h2 class="a-h">${title}</h2><p class="ask-a">${line}</p><p class="ask-by">This is a sample, so nothing is recorded here.</p>
+    ${MEM[id] ? `<div class="a-lab">A memory from ${tw(MEM[id].by.split(' ')[0])}</div>${memRow(id)}` : ''}${BRAND}`;
+};
+function showTalk(){ example('fam1', `Tell A Story about ${tw(P.name)}`, `A Story asks you about ${P.she === 'he' ? 'him' : 'her'}, and you tell. What you say is kept in your story.`); }
+function showAdd(){ example('fam2', `Add a memory of ${tw(P.name)}`, `Write it or say it. It’s kept beside ${P.she === 'he' ? 'his' : 'her'} own, with your name on it.`); }
+const askRows = skip => (ASKS[P.id]||[]).map((x,i) => i===skip ? '' : `<button class="ask-q" data-ask="${i}">${tw(x.q)}</button>`).join('');
+function showAsk(){
+  phBody.innerHTML = `${backBtn()}<div class="a-kicker">Ask A Story</div><h2 class="a-h">What would you like to know about ${tw(P.name)}?</h2>
+    <p class="ask-by">Four sample questions. In a real book, the family can ask their own.</p>
+    ${askRows(-1)}${BRAND}`;
+}
 function showAnswer(i){
-  const x = ASKS[P.id][i]; cameFrom = i;
-  const from = (x.from||[]).map(id => MEM[id] && `<button class="aitem" data-go="${attr(id)}"><span><span class="t">${tw(MEM[id].title)}</span><span class="y">${tw(MEM[id].dateline)}</span></span></button>`).join('');
-  phBody.innerHTML = `<button class="ph-back" data-go="ask">← All questions</button><h2 class="a-h" tabindex="-1">${tw(x.q)}</h2>`
+  const x = ASKS[P.id][i], from = (x.from||[]).map(memRow).join('');
+  phBody.innerHTML = `${backBtn()}<h2 class="a-h" tabindex="-1">${tw(x.q)}</h2>`
     + (x.a ? `<p class="ask-a">${tw(x.a)}</p><p class="ask-by">A Story’s words, from what the family recorded.</p><div class="a-lab">Where this comes from</div>${from}`
            : `<p class="ask-a">The family hasn’t recorded that yet.</p><p class="ask-by">In a real book, you could send ${tw(P.name)} this question.</p>`)
     + `<div class="ask-more"><div class="a-lab">Ask something else</div>${askRows(i)}</div>${BRAND}`;
-  phBody.scrollTop = 0; phBody.querySelector('h2').focus({preventScroll:true});
+  phBody.querySelector('h2').focus({preventScroll:true});
 }
 function showArchive(){
-  cameFrom = null;
-  let h = `<div class="a-kicker">The archive</div><h2 class="a-h">${tw(P.full)}</h2>
+  let h = `${trail.length > 1 ? backBtn() : ''}<div class="a-kicker">The archive</div><h2 class="a-h">${tw(P.full)}</h2>
   <div class="a-meta" style="color:var(--a-soft);font-weight:400">${tw(P.line)}</div>
   <div class="a-note"><b>Private to the family.</b> Every memory and recording in this book, kept for ${tw(P.family)}.</div>`;
   ARCHIVE.forEach(([c,ids])=>{
@@ -1960,15 +1994,16 @@ function showMem(k){
   const m = MEM[k]; if(!m) return showArchive();
   const player = m.voice ? `<div class="a-player" role="group" aria-label="Recording ${attr(m.voice.rec)}, ${attr(m.voice.len)}"><span class="play" aria-hidden="true"></span><span class="a-track"><i></i></span><span class="a-len">${tw(m.voice.len)}</span></div>
     <p class="vdemo">A sample book, so there is no recording to play. In a real one this is ${tw(P.name)}’s own voice from ${tw(m.voice.rec)}, never a synthetic one.</p>` : '';
-  phBody.innerHTML = `<button class="ph-back" data-go="${cameFrom===null ? 'archive' : 'answer'}">← ${cameFrom===null ? 'Archive' : 'Back to the answer'}</button>
+  phBody.innerHTML = `${backBtn()}
     <span class="a-pill">${tw(m.ch)}</span><h2 class="a-h">${tw(m.title)}</h2><div class="a-meta">${tw(m.dateline)}</div>
     ${player}
     <div class="a-lab">${m.by ? tw(m.by) : tw(P.name)+'’s words'}</div>${(m.faces||[]).flat().map(p=>`<p class="a-p">${tw(p)}</p>`).join('')}${BRAND}`;
   phBody.scrollTop = 0;
 }
 phBody.addEventListener('click', e => {
-  const ask = e.target.closest('[data-ask]'); if(ask){ showAnswer(+ask.dataset.ask); return; }
-  const go = e.target.closest('[data-go]'); if(go){ const g = go.dataset.go; g==='archive'?showArchive():g==='ask'?showAsk():g==='answer'?showAnswer(cameFrom):showMem(g); }
+  const open = e.target.closest('.ab-go'); if(open){ open.hidden = true; const r = document.getElementById('abRows'); r.hidden = false; r.firstElementChild.focus({preventScroll:true}); r.scrollIntoView({block:'end'}); return; }
+  const ask = e.target.closest('[data-ask]'); if(ask){ if(/^answer/.test(trail[trail.length-1])) trail.pop(); show('answer:' + ask.dataset.ask); return; }
+  const go = e.target.closest('[data-go]'); if(go){ const g = go.dataset.go; g==='back' ? back() : show(g); }
 });
 document.getElementById('phClose').onclick = closeScan;
 scanEl.addEventListener('click', e => { if(e.target === scanEl) closeScan(); });
