@@ -44,7 +44,7 @@ const STEPS = [
   {
     n: "II",
     title: "They answer the call.",
-    text: "It rings in the app at the hour you picked. Nothing to type or save. They just talk.",
+    text: "It rings in the app at the hour you picked. Nothing to save. They just talk, or type if they’d rather.",
     src: "/home/step-two-call-1400.webp",
     srcSet: "/home/step-two-call-800.webp 800w, /home/step-two-call-1400.webp 1400w",
     alt: "A grandmother laughing on the phone at her kitchen table, an old photograph beside her mug",

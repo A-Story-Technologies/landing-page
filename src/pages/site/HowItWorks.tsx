@@ -157,7 +157,7 @@ const HeroTop = styled.div`
  * Harold's section (spec §4A): four lines for the person being asked, made
  * only of sentences already on the site, turned to "you":
  *   home/ThreeSteps.tsx:47  "It rings in the app at the hour you picked.
- *                            Nothing to type or save. They just talk."
+ *                            Nothing to save. They just talk, or type if they’d rather."
  *   home/FamilyLoop.tsx:47  "Nothing appears until the storyteller says yes."
  *   the old nav hint        "Their story belongs to them."
  * No new facts (no call length, no device claim).
@@ -233,7 +233,7 @@ function BeingAsked() {
               storyteller's (Harold). */}
           <li>
             It rings in the app at the hour your family picked. Nothing to
-            type or save. You just talk.
+            save. You just talk, or type if you’d rather.
           </li>
           {/* Round 3 fix 2 (item 8, Harold #5): the device line said
               openly here, not only in a closed answer on /questions
